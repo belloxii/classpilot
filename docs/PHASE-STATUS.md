@@ -2,30 +2,29 @@
 
 Last updated: 2026-12-01
 
-## Completed
+## Completed and merged
 - [x] Phase 0: product requirements, application scaffold, landing page and engineering documentation.
-- [x] Phase 1: PostgreSQL/Prisma data model, migrations, authentication, workspaces, roles, tenant-scoped event APIs and dashboard.
-- [x] Phase 2: server-side AI provider adapter and secret configuration.
-- [x] Phase 2: validated curriculum, lesson plan, slide outline, teaching notes, assignment and quiz generation.
-- [x] Phase 2: tenant-scoped AI Studio projects and immutable content versions.
-- [x] Phase 2: AI Studio UI, project history, content preview and regeneration.
-- [x] Phase 2: daily per-user generation cap and audit logging.
-- [x] Phase 2: unit tests for prompt generation, schema validation and response parsing.
+- [x] Phase 1: identity, sessions, organizations, role permissions, event APIs and dashboard foundation.
+- [x] Phase 2: AI learning content studio, provider adapter, content versioning, tenant-scoped APIs and generation UI.
+- [x] Phase 2 CI: final pull request commit passed GitHub Actions before merge (PR #2, commit 3153d9364d63dfbf7e12c93f4d4617926f20f6e2).
 
-## Verification
-CI is required to pass on the final Phase 2 commit before merging to main:
-- [ ] Prisma Client generation.
-- [ ] Unit tests.
-- [ ] TypeScript type check.
-- [ ] ESLint.
-- [ ] Production Next.js build.
+## Phase 3 implementation
+- [x] Organization brand kits and media library.
+- [x] Server-side image generation and durable media storage integration.
+- [x] Validated page schema and safe renderer.
+- [x] Website editor, preview, versioning and publishing.
+- [x] Public event pages and SEO metadata.
+- [ ] Final CI verification on the Phase 3 commit.
 
-## Remaining
-- [ ] Configure a real AI provider secret and model in deployment.
-- [ ] Add live-provider contract and PostgreSQL integration tests.
-- [ ] Add durable background jobs for long-running generation.
-- [ ] Add AI token/cost metering and distributed abuse controls.
-- [ ] Add document export and secure reference-file uploads.
+## Provider configuration
+- Phase 2 AI generation requires AI_API_KEY, AI_BASE_URL and AI_MODEL.
+- Phase 3 image generation additionally requires AI_IMAGE_MODEL and Cloudinary credentials.
+- Live provider acceptance tests require deployment secrets and are not represented by unit-test success.
 
-## Important
-AI generation returns drafts, not verified facts. Review all generated materials before delivery. Phase 2 is not considered production-ready until a provider is configured and end-to-end acceptance tests have passed.
+## Production readiness gaps
+- PostgreSQL-backed integration and end-to-end tests against a provisioned database.
+- Email verification and password reset.
+- Distributed authentication and AI/image rate limiting.
+- Browser Origin/CSRF enforcement and session lifecycle hardening.
+- Dependency audit remediation and operational backup/restore validation.
+- Payment, registration, official WhatsApp Business integration and learning delivery are later phases.
