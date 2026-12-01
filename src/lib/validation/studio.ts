@@ -21,8 +21,8 @@ export const generatedContentSchema=z.object({
   lessons:z.array(z.object({
    title:z.string().min(3).max(180),
    summary:z.string().min(10).max(1200),
-   activities:z.array(z.string().min(5).max(500)).max(8),
-   teachingNotes:z.array(z.string().min(5).max(500)).max(8)
+   activities:z.array(z.string().min(5).max(500)).min(1).max(8),
+   teachingNotes:z.array(z.string().min(5).max(500)).min(1).max(8)
   })).min(1).max(8)
  })).min(1).max(16),
  assessment:z.object({

@@ -11,7 +11,7 @@ describe("AI Studio validation",()=>{
  it("rejects a response missing lesson activities",()=>{const invalid=structuredClone(validContent);invalid.modules[0].lessons[0].activities=[];expect(generatedContentSchema.safeParse(invalid).success).toBe(false);});
 });
 describe("AI prompt construction",()=>{
- it("includes audience, duration, objectives and output contract",()=>{const prompt=buildGenerationPrompt(input);expect(prompt).toContain(input.audience);expect(prompt).toContain("4 hours");expect(prompt).toContain("Create and publish");expect(prompt).toContain("valid JSON object");});
+ it("includes audience, duration, objectives and output contract",()=>{const prompt=buildGenerationPrompt(input);expect(prompt).toContain(input.audience);expect(prompt).toContain("4 hours");expect(prompt).toContain("Create a working website");expect(prompt).toContain("valid JSON object");});
  it("changes guidance for slide outline requests",()=>{const prompt=buildGenerationPrompt({...input,contentType:"SLIDE_OUTLINE"});expect(prompt).toContain("presentation-ready slide outline");});
 });
 describe("AI response parsing",()=>{
