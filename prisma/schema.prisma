@@ -7,35 +7,12 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum OrganizationRole {
-  OWNER
-  ADMIN
-  INSTRUCTOR
-  ASSISTANT
-}
-
-enum EventStatus {
-  DRAFT
-  PUBLISHED
-  CANCELLED
-  COMPLETED
-}
-
-enum DeliveryMode {
-  ONLINE
-  WHATSAPP
-  HYBRID
-  IN_PERSON
-}
-
-enum ContentType {
-  CURRICULUM
-  LESSON_PLAN
-  SLIDE_OUTLINE
-  TEACHING_NOTES
-  ASSIGNMENT
-  QUIZ
-}
+enum OrganizationRole { OWNER ADMIN INSTRUCTOR ASSISTANT }
+enum EventStatus { DRAFT PUBLISHED CANCELLED COMPLETED }
+enum DeliveryMode { ONLINE WHATSAPP HYBRID IN_PERSON }
+enum ContentType { CURRICULUM LESSON_PLAN SLIDE_OUTLINE TEACHING_NOTES ASSIGNMENT QUIZ }
+enum MediaKind { IMAGE LOGO BANNER ILLUSTRATION }
+enum PageStatus { DRAFT PUBLISHED }
 
 model User {
   id              String          @id @default(cuid())
@@ -50,6 +27,8 @@ model User {
   auditLogs       AuditLog[]      @relation("AuditActor")
   studioProjects  StudioProject[] @relation("StudioProjectCreator")
   contentVersions ContentVersion[] @relation("ContentVersionCreator")
+  mediaAssets     MediaAsset[]    @relation("MediaAssetCreator")
+  pageVersions    SitePageVersion[] @relation("SitePageVersionCreator")
 }
 
 model Session {
@@ -59,7 +38,6 @@ model Session {
   expiresAt DateTime
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-
   @@index([userId])
   @@index([expiresAt])
 }
@@ -74,7 +52,9 @@ model Organization {
   events         Event[]
   auditLogs      AuditLog[]
   studioProjects StudioProject[]
-
+  brandKit       BrandKit?
+  mediaAssets    MediaAsset[]
+  sitePages      SitePage[]
 }
 
 model Membership {
@@ -85,7 +65,6 @@ model Membership {
   createdAt      DateTime         @default(now())
   user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-
   @@unique([userId, organizationId])
   @@index([organizationId, role])
 }
@@ -105,7 +84,7 @@ model Event {
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-
+  sitePage       SitePage?
   @@unique([organizationId, slug])
   @@index([organizationId, status, startsAt])
   @@index([organizationId, updatedAt])
@@ -122,7 +101,6 @@ model AuditLog {
   createdAt      DateTime     @default(now())
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   actor          User?        @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
-
   @@index([organizationId, createdAt])
   @@index([actorId, createdAt])
 }
@@ -142,7 +120,6 @@ model StudioProject {
   organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   createdBy      User             @relation("StudioProjectCreator", fields: [createdById], references: [id], onDelete: Cascade)
   versions       ContentVersion[]
-
   @@index([organizationId, updatedAt])
   @@index([createdById, createdAt])
 }
@@ -161,8 +138,70 @@ model ContentVersion {
   createdAt   DateTime     @default(now())
   project     StudioProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
   createdBy   User          @relation("ContentVersionCreator", fields: [createdById], references: [id], onDelete: Cascade)
-
   @@unique([projectId, version])
   @@index([projectId, createdAt])
   @@index([createdById, createdAt])
+}
+
+model BrandKit {
+  id             String       @id @default(cuid())
+  organizationId String       @unique
+  logoUrl        String?
+  primaryColor   String       @default("#146b50")
+  accentColor    String       @default("#c9f36a")
+  fontFamily     String       @default("DM Sans")
+  brandVoice     String?      @db.Text
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model MediaAsset {
+  id             String       @id @default(cuid())
+  organizationId String
+  createdById    String
+  kind           MediaKind    @default(IMAGE)
+  title          String
+  url            String       @db.Text
+  mimeType       String       @default("image/png")
+  prompt         String?      @db.Text
+  provider       String?
+  width          Int?
+  height         Int?
+  createdAt      DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy      User         @relation("MediaAssetCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  @@index([organizationId, createdAt])
+  @@index([createdById, createdAt])
+}
+
+model SitePage {
+  id             String       @id @default(cuid())
+  organizationId String
+  eventId        String       @unique
+  title          String
+  description    String?      @db.Text
+  schema         Json
+  status         PageStatus   @default(DRAFT)
+  currentVersion Int          @default(1)
+  publishedAt    DateTime?
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  event          Event        @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  versions       SitePageVersion[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  @@index([organizationId, status, updatedAt])
+}
+
+model SitePageVersion {
+  id          String   @id @default(cuid())
+  sitePageId  String
+  createdById String
+  version     Int
+  schema      Json
+  createdAt   DateTime @default(now())
+  sitePage    SitePage @relation(fields: [sitePageId], references: [id], onDelete: Cascade)
+  createdBy   User     @relation("SitePageVersionCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  @@unique([sitePageId, version])
+  @@index([sitePageId, createdAt])
 }
