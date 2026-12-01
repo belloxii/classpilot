@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { PageRenderer } from "@/components/website/page-renderer";
 import type { PageDocument } from "@/lib/validation/website";
 
@@ -26,12 +26,12 @@ export function WebsiteBuilder({ organizationSlug, organizationName }: { organiz
   const endpoint = "/api/organizations/" + encodeURIComponent(organizationSlug) + "/websites";
   const selectedEvent = events.find((event) => event.id === eventId);
   const document = useMemo(() => { try { return JSON.parse(json) as PageDocument; } catch { return null; } }, [json]);
-  async function refresh() {
+  const refresh = useCallback(async () => {
     const response = await fetch(endpoint, { cache: "no-store" });
     const data = await response.json();
     if (response.ok) { setEvents(data.events); setPages(data.pages); }
-  }
-  useEffect(() => { void refresh(); }, [endpoint]);
+  }, [endpoint]);
+  useEffect(() => { void refresh(); }, [refresh]);
   function selectEvent(id: string) {
     setEventId(id); setError(""); setMessage("");
     const page = pages.find((item) => item.eventId === id);
