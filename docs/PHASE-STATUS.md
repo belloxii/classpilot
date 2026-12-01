@@ -3,26 +3,22 @@
 Last updated: 2026-12-01
 
 ## Completed
-- [x] Product requirements committed at docs/PRD.md.
-- [x] Next.js App Router, React and TypeScript scaffold.
-- [x] Responsive ClassPilot AI public landing page.
-- [x] Initial global design system and responsive styles.
-- [x] Environment variable example with placeholders only.
-- [x] README and engineering documentation.
-- [x] Initial GitHub Actions quality workflow.
+- [x] Phase 0: product requirements, application scaffold, landing page and engineering documentation.
+- [x] Phase 1: PostgreSQL/Prisma data model.
+- [x] Phase 1: account registration, login, logout and session lookup.
+- [x] Phase 1: organization workspaces and membership roles.
+- [x] Phase 1: server-side tenant authorization for event APIs.
+- [x] Phase 1: event CRUD, lifecycle fields and audit records.
+- [x] Phase 1: sign-in, sign-up and authenticated dashboard pages.
+- [x] Phase 1: unit tests for password hashing, permissions and slug generation.
 
-## In progress
-- [ ] Execute dependency installation and verify lint, TypeScript and production build in a Node.js environment.
-- [ ] Confirm GitHub Actions execution and resolve any CI failures.
-
-## Next: Phase 1 — Identity and platform foundation
-1. Add PostgreSQL and Prisma.
-2. Implement authentication and account lifecycle.
-3. Add organizations, memberships and role permissions.
-4. Enforce tenant-scoped data access.
-5. Implement authenticated workspace dashboard.
-6. Implement event CRUD and lifecycle.
-7. Add unit, integration and tenant-isolation tests.
+## Verification status
+- [ ] Dependency installation and Prisma generation.
+- [ ] Vitest unit tests.
+- [ ] TypeScript type check.
+- [ ] ESLint.
+- [ ] Production Next.js build.
+- [ ] PostgreSQL integration and end-to-end tests against a provisioned database.
 
 ## Important
-The current landing page is a public product shell. It is not an authenticated SaaS dashboard, and the event, payment, AI, WhatsApp and classroom workflows are not yet implemented. Do not use it to collect real payments or participant data until those workflows pass their acceptance tests.
+Phase 1 is a functional account, workspace and event API foundation. Email verification, password reset, distributed authentication rate limiting, browser-origin/CSRF enforcement and PostgreSQL-backed integration tests remain production hardening tasks. Do not collect real payments or participant data until subsequent workflows and acceptance tests are complete.
