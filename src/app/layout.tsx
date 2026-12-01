@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./auth.css";
+import "./studio.css";
 export const metadata: Metadata = {
  title: "ClassPilot AI — Plan. Create. Teach. Grow.",
  description: "Create, promote, manage and deliver professional masterclasses with AI.",
