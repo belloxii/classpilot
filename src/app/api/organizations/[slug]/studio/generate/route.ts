@@ -17,7 +17,7 @@ export async function POST(request:Request,context:Context){
  const dayStart=new Date();dayStart.setHours(0,0,0,0);
  const generatedToday=await db.contentVersion.count({where:{createdById:access.user.id,createdAt:{gte:dayStart}}});
  if(generatedToday>=20)return NextResponse.json({error:"Daily AI generation limit reached. Try again tomorrow."},{status:429});
- let projectId=input.projectId;
+ const projectId=input.projectId;
  if(projectId){
   const existing=await db.studioProject.findFirst({where:{id:projectId,organizationId:access.organization.id},select:{id:true}});
   if(!existing)return NextResponse.json({error:"Studio project not found."},{status:404});
