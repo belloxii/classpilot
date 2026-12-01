@@ -25,8 +25,9 @@ export async function POST(request: Request, context: Context) {
   if (!access.ok) return NextResponse.json({ error: access.message }, { status: access.status });
   const parsed = saveSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid website document.", details: parsed.error.flatten() }, { status: 400 });
-  const event = await db.event.findFirst({ where: { id: parsed.data.eventId, organizationId: access.organization.id }, select: { id: true, title: true, slug: true } });
+  const event = await db.event.findFirst({ where: { id: parsed.data.eventId, organizationId: access.organization.id }, select: { id: true, title: true, slug: true, status: true } });
   if (!event) return NextResponse.json({ error: "Event not found in this workspace." }, { status: 404 });
+  if (parsed.data.publish && event.status !== "PUBLISHED") return NextResponse.json({ error: "Publish the event before publishing its public website." }, { status: 409 });
   const existing = await db.sitePage.findUnique({ where: { eventId: event.id }, select: { id: true, currentVersion: true } });
   const version = (existing?.currentVersion ?? 0) + 1;
   const page = await db.$transaction(async (tx) => {
