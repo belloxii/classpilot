@@ -14,7 +14,8 @@ Last updated: 2026-12-01
 - [x] Validated page schema and safe renderer.
 - [x] Website editor, preview, versioning and publishing.
 - [x] Public event pages and SEO metadata.
-- [ ] Final CI verification on the Phase 3 commit.
+- [x] Final CI verification on Phase 3 commit `d93af282c0a48dc220a43e01132161ac1ee8e826`: Prisma generation, 21 unit tests, TypeScript, ESLint and production build all passed on both push and pull-request workflows.
+- [x] Phase 3 merged into `main` as `5cb329fc2012983dd1cb2e5772b0e5255596a36e` (PR #3).
 
 ## Provider configuration
 - Phase 2 AI generation requires AI_API_KEY, AI_BASE_URL and AI_MODEL.
