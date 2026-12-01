@@ -1,81 +1,115 @@
-generator client { provider = "prisma-client-js" }
-datasource db { provider = "postgresql" url = env("DATABASE_URL") }
-enum OrganizationRole { OWNER ADMIN INSTRUCTOR ASSISTANT }
-enum EventStatus { DRAFT PUBLISHED CANCELLED COMPLETED }
-enum DeliveryMode { ONLINE WHATSAPP HYBRID IN_PERSON }
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrganizationRole {
+  OWNER
+  ADMIN
+  INSTRUCTOR
+  ASSISTANT
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+  COMPLETED
+}
+
+enum DeliveryMode {
+  ONLINE
+  WHATSAPP
+  HYBRID
+  IN_PERSON
+}
+
 model User {
- id String @id @default(cuid())
- name String
- email String @unique
- passwordHash String
- emailVerified DateTime?
- createdAt DateTime @default(now())
- updatedAt DateTime @updatedAt
- memberships Membership[]
- sessions Session[]
- auditLogs AuditLog[] @relation("AuditActor")
+  id            String       @id @default(cuid())
+  name          String
+  email         String       @unique
+  passwordHash  String
+  emailVerified DateTime?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  memberships   Membership[]
+  sessions      Session[]
+  auditLogs     AuditLog[]   @relation("AuditActor")
 }
+
 model Session {
- id String @id @default(cuid())
- tokenHash String @unique
- userId String
- expiresAt DateTime
- createdAt DateTime @default(now())
- user User @relation(fields: [userId], references: [id], onDelete: Cascade)
- @@index([userId])
- @@index([expiresAt])
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
 }
+
 model Organization {
- id String @id @default(cuid())
- name String
- slug String @unique
- createdAt DateTime @default(now())
- updatedAt DateTime @updatedAt
- memberships Membership[]
- events Event[]
- auditLogs AuditLog[]
+  id          String       @id @default(cuid())
+  name        String
+  slug        String       @unique
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  memberships Membership[]
+  events      Event[]
+  auditLogs   AuditLog[]
 }
+
 model Membership {
- id String @id @default(cuid())
- userId String
- organizationId String
- role OrganizationRole @default(INSTRUCTOR)
- createdAt DateTime @default(now())
- user User @relation(fields: [userId], references: [id], onDelete: Cascade)
- organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
- @@unique([userId, organizationId])
- @@index([organizationId, role])
+  id             String           @id @default(cuid())
+  userId         String
+  organizationId String
+  role           OrganizationRole @default(INSTRUCTOR)
+  createdAt      DateTime         @default(now())
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+  @@index([organizationId, role])
 }
+
 model Event {
- id String @id @default(cuid())
- organizationId String
- title String
- slug String
- description String? @db.Text
- status EventStatus @default(DRAFT)
- deliveryMode DeliveryMode @default(ONLINE)
- timezone String @default("Africa/Lagos")
- startsAt DateTime?
- endsAt DateTime?
- capacity Int?
- createdAt DateTime @default(now())
- updatedAt DateTime @updatedAt
- organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
- @@unique([organizationId, slug])
- @@index([organizationId, status, startsAt])
- @@index([organizationId, updatedAt])
+  id             String       @id @default(cuid())
+  organizationId String
+  title          String
+  slug           String
+  description    String?      @db.Text
+  status         EventStatus  @default(DRAFT)
+  deliveryMode   DeliveryMode @default(ONLINE)
+  timezone       String       @default("Africa/Lagos")
+  startsAt       DateTime?
+  endsAt         DateTime?
+  capacity       Int?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, slug])
+  @@index([organizationId, status, startsAt])
+  @@index([organizationId, updatedAt])
 }
+
 model AuditLog {
- id String @id @default(cuid())
- organizationId String
- actorId String?
- action String
- entityType String
- entityId String?
- metadata Json?
- createdAt DateTime @default(now())
- organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
- actor User? @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
- @@index([organizationId, createdAt])
- @@index([actorId, createdAt])
+  id             String       @id @default(cuid())
+  organizationId String
+  actorId        String?
+  action         String
+  entityType     String
+  entityId       String?
+  metadata       Json?
+  createdAt      DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  actor          User?        @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, createdAt])
+  @@index([actorId, createdAt])
 }
