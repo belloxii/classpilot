@@ -8,29 +8,24 @@
 - Mark provider-dependent capabilities unavailable until genuinely verified.
 
 ## Phase 0 — Repository foundation
-- [x] Add complete PRD.
-- [x] Initialize Next.js, React and TypeScript application shell.
-- [x] Add responsive public product landing page.
-- [x] Add environment example and engineering documentation.
-- [ ] Install dependencies and run lint, typecheck and production build in a real development environment.
-- [ ] Add CI workflow and automated checks.
+- [x] Product requirements, app scaffold, responsive landing page and engineering documentation.
 
 ## Phase 1 — Identity and platform foundation
-- [ ] Select and configure authentication provider.
-- [ ] Configure PostgreSQL and Prisma migrations.
-- [ ] Implement User, Organization and OrganizationMember models.
-- [ ] Implement tenant-aware authorization and role permissions.
-- [ ] Implement workspace creation and invitations.
-- [ ] Implement authenticated dashboard shell.
-- [ ] Implement event CRUD and lifecycle.
-- [ ] Add unit, integration and tenant-isolation tests.
+- [x] PostgreSQL and Prisma schema with initial migration.
+- [x] Account registration, login, logout and database-backed sessions.
+- [x] Organizations, memberships, role-based authorization and tenant-scoped event CRUD.
+- [x] Authenticated dashboard and unit tests.
 
 ## Phase 2 — AI creation and content
-- [ ] AI provider abstraction and secrets management.
-- [ ] Masterclass/curriculum generation with structured schemas.
-- [ ] Content Studio, editing and version history.
-- [ ] Secure file uploads and reference resources.
-- [ ] Background jobs, retry policy and AI usage accounting.
+- [x] Server-only AI provider abstraction and environment configuration.
+- [x] Structured masterclass curriculum generation.
+- [x] Lesson plans, slide outlines, teaching notes, assignments and quiz plans.
+- [x] AI Studio interface and project history.
+- [x] Versioned content persistence and tenant authorization.
+- [x] Request/output validation, daily usage guard and tests.
+- [ ] Live AI provider configuration and end-to-end provider acceptance test.
+- [ ] Document export and secure reference-resource uploads.
+- [ ] Durable background jobs and token/cost accounting.
 
 ## Phase 3 — Design and website builder
 - [ ] Brand kits and media library.

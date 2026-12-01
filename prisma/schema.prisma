@@ -28,17 +28,28 @@ enum DeliveryMode {
   IN_PERSON
 }
 
+enum ContentType {
+  CURRICULUM
+  LESSON_PLAN
+  SLIDE_OUTLINE
+  TEACHING_NOTES
+  ASSIGNMENT
+  QUIZ
+}
+
 model User {
-  id            String       @id @default(cuid())
-  name          String
-  email         String       @unique
-  passwordHash  String
-  emailVerified DateTime?
-  createdAt     DateTime     @default(now())
-  updatedAt     DateTime     @updatedAt
-  memberships   Membership[]
-  sessions      Session[]
-  auditLogs     AuditLog[]   @relation("AuditActor")
+  id              String          @id @default(cuid())
+  name            String
+  email           String          @unique
+  passwordHash    String
+  emailVerified   DateTime?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  memberships     Membership[]
+  sessions        Session[]
+  auditLogs       AuditLog[]      @relation("AuditActor")
+  studioProjects  StudioProject[] @relation("StudioProjectCreator")
+  contentVersions ContentVersion[] @relation("ContentVersionCreator")
 }
 
 model Session {
@@ -54,14 +65,16 @@ model Session {
 }
 
 model Organization {
-  id          String       @id @default(cuid())
-  name        String
-  slug        String       @unique
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
-  memberships Membership[]
-  events      Event[]
-  auditLogs   AuditLog[]
+  id             String          @id @default(cuid())
+  name           String
+  slug           String          @unique
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  memberships    Membership[]
+  events         Event[]
+  auditLogs      AuditLog[]
+  studioProjects StudioProject[]
+
 }
 
 model Membership {
@@ -112,4 +125,44 @@ model AuditLog {
 
   @@index([organizationId, createdAt])
   @@index([actorId, createdAt])
+}
+
+model StudioProject {
+  id             String           @id @default(cuid())
+  organizationId String
+  createdById    String
+  title          String
+  topic          String
+  audience       String
+  level          String
+  durationHours  Int
+  objectives     String[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy      User             @relation("StudioProjectCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  versions       ContentVersion[]
+
+  @@index([organizationId, updatedAt])
+  @@index([createdById, createdAt])
+}
+
+model ContentVersion {
+  id          String       @id @default(cuid())
+  projectId   String
+  createdById String
+  version     Int
+  contentType ContentType
+  title       String
+  content     Json
+  prompt      String       @db.Text
+  provider    String
+  model       String
+  createdAt   DateTime     @default(now())
+  project     StudioProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdBy   User          @relation("ContentVersionCreator", fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, version])
+  @@index([projectId, createdAt])
+  @@index([createdById, createdAt])
 }
