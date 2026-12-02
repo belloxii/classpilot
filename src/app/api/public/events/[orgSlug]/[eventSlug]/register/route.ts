@@ -3,6 +3,7 @@ import {NextResponse} from "next/server";
 import {db} from "@/lib/db";
 import {registrationSchema} from "@/lib/validation/sales";
 import {initializePaystack} from "@/lib/payments/paystack";
+import {calculateCouponDiscount} from "@/lib/payments/pricing";
 type Context={params:Promise<{orgSlug:string;eventSlug:string}>};
 export const runtime="nodejs";
 const HOLD_MINUTES=20;
@@ -34,7 +35,7 @@ export async function POST(request:Request,context:Context){
     if(coupon.startsAt&&coupon.startsAt>now)throw Object.assign(new Error("This coupon is not active yet."),{status:400});
     if(coupon.expiresAt&&coupon.expiresAt<now)throw Object.assign(new Error("This coupon has expired."),{status:400});
     if(coupon.maxRedemptions!==null&&coupon.redeemedCount+coupon.reservedCount>=coupon.maxRedemptions)throw Object.assign(new Error("This coupon has reached its redemption limit."),{status:409});
-    discountKobo=coupon.discountType==="PERCENTAGE"?Math.floor(tier.amountKobo*coupon.discountValue/100):Math.min(tier.amountKobo,coupon.discountValue);
+    discountKobo=calculateCouponDiscount(tier.amountKobo,coupon.discountType,coupon.discountValue);
     if(coupon.maxRedemptions!==null){
      const reserved=await tx.coupon.updateMany({where:{id:coupon.id,redeemedCount:{lt:coupon.maxRedemptions},reservedCount:{lt:coupon.maxRedemptions-coupon.redeemedCount}},data:{reservedCount:{increment:1}}});
      if(!reserved.count)throw Object.assign(new Error("This coupon has reached its redemption limit."),{status:409});
