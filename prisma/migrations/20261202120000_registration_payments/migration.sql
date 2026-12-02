@@ -12,7 +12,7 @@ CREATE TABLE "PriceTier" (
 CREATE TABLE "Coupon" (
   "id" TEXT NOT NULL, "organizationId" TEXT NOT NULL, "eventId" TEXT NOT NULL, "code" TEXT NOT NULL,
   "discountType" "CouponDiscountType" NOT NULL, "discountValue" INTEGER NOT NULL,
-  "maxRedemptions" INTEGER, "redeemedCount" INTEGER NOT NULL DEFAULT 0, "startsAt" TIMESTAMP(3),
+  "maxRedemptions" INTEGER, "redeemedCount" INTEGER NOT NULL DEFAULT 0, "reservedCount" INTEGER NOT NULL DEFAULT 0, "startsAt" TIMESTAMP(3),
   "expiresAt" TIMESTAMP(3), "isActive" BOOLEAN NOT NULL DEFAULT true,
   "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "updatedAt" TIMESTAMP(3) NOT NULL,
   CONSTRAINT "Coupon_pkey" PRIMARY KEY ("id")
