@@ -1,43 +1,56 @@
-# ClassPilot AI
+# ClassPilot AI — Implementation Roadmap
 
-**Plan. Create. Teach. Grow.**
+## Delivery principles
+- Work in small phases with reviewable commits.
+- Every feature must have real persistence and server-side authorization.
+- No fake payment, AI, messaging or integration success states.
+- Add tests and documentation with each module.
+- Mark provider-dependent capabilities unavailable until genuinely verified.
 
-ClassPilot AI helps instructors create, promote, manage and deliver masterclasses, workshops, webinars, bootcamps and learning programmes.
+## Phase 0 — Repository foundation
+- [x] PRD, Next.js application scaffold, public landing page, environment and engineering docs.
+- [x] CI workflow.
 
-## Current implementation
-- Phase 0: product requirements, Next.js app foundation and public landing page.
-- Phase 1: PostgreSQL/Prisma, accounts, sessions, organization workspaces, role permissions, tenant-scoped event APIs and dashboard.
-- Phase 2: AI Studio for curriculum, lesson plans, slide outlines, teaching notes, assignments and quiz plans, with project history and versioning.
+## Phase 1 — Identity and platform foundation
+- [x] PostgreSQL/Prisma models, authentication, organization workspaces and role permissions.
+- [x] Tenant-aware event CRUD and authenticated dashboard.
+- [ ] Production email verification, password reset and distributed auth rate limiting.
 
-See docs/PRD.md, docs/PHASE-1.md, docs/PHASE-2.md and docs/PHASE-STATUS.md.
+## Phase 2 — AI creation and content
+- [x] AI provider abstraction and server-side secrets.
+- [x] Structured curriculum, lesson plan, slide outline, teaching notes, assignments and quiz generation.
+- [x] Content Studio, editing workflow and version history.
+- [ ] Secure reference uploads, durable background jobs, retry policy and token/cost accounting.
 
-## Technology
-- Next.js App Router, React and TypeScript
-- PostgreSQL and Prisma ORM
-- Zod request/response validation
-- Node.js scrypt password hashing and database-backed sessions
-- OpenAI-compatible AI provider adapter (server-only)
-- Vitest
+## Phase 3 — Design and website builder
+- [x] Brand kits and media library.
+- [x] Image generation integration (provider and Cloudinary credentials required).
+- [x] Validated page schema and safe component renderer.
+- [x] Website editor, preview, versioning and publishing.
+- [x] Public event pages and SEO metadata.
 
-## Getting started
-Requirements: Node.js 20.9+ and PostgreSQL.
-1. Copy .env.example to .env.local.
-2. Set DATABASE_URL and the AI provider variables.
-3. Install dependencies: npm install.
-4. Generate Prisma Client: npm run db:generate.
-5. Apply migrations: npm run db:migrate.
-6. Start the app: npm run dev.
+## Phase 4 — Registration and payments
+- [ ] Registration form builder and participant records.
+- [ ] Pricing tiers, coupons and capacity limits.
+- [ ] Paystack initialization, signed webhooks and server verification.
+- [ ] Idempotent payment ledger, access grants and receipts.
 
-## AI provider configuration
-Set AI_PROVIDER, AI_BASE_URL, AI_MODEL and AI_API_KEY in server-side environment variables. The default endpoint is the OpenAI-compatible /chat/completions endpoint and the default model is gpt-4o-mini. The secret is never exposed to client-side code. Generation returns a clear configuration error until a valid API key is provided.
+## Phase 5 — Communications and classroom
+- [ ] Transactional email and notification preferences.
+- [ ] Official WhatsApp Business integration, subject to provider approval.
+- [ ] Consent, templates, audit logs, session scheduling and video links.
 
-## Phase 2 endpoints
-- GET /api/organizations/:slug/studio
-- POST /api/organizations/:slug/studio/generate
-- GET /api/organizations/:slug/studio/projects/:projectId
+## Phase 6 — Learning and assessment
+- [ ] Learning portal, lessons, progress, assignments, submissions, quizzes and grading.
+- [ ] Grounded AI Teaching Assistant with instructor controls.
 
-## Scripts
-npm run dev · npm run build · npm run start · npm run lint · npm run typecheck · npm test · npm run db:generate · npm run db:migrate · npm run db:deploy
+## Phase 7 — Certificates, automation and analytics
+- [ ] Certificate templates and verification.
+- [ ] Durable automation workflows, analytics, reports and exports.
 
-## Security and responsible AI
-AI access is restricted by organization membership and role. Project lookups are scoped to the active organization. Generated content is validated before persistence and stored as immutable versions. Daily generation is capped per user. AI output is a draft: instructors must review facts, examples and timing. Do not commit secrets or private learner information.
+## Phase 8 — Billing and production hardening
+- [ ] SaaS subscriptions, plans, quotas, platform administration and support.
+- [ ] Security, accessibility, load testing, backups, monitoring, deployment and rollback verification.
+
+## Pilot milestone
+The December 6, 2026 AI Website Creation Masterclass is a pilot milestone, not a declaration that the full platform is complete. Only workflows that have passed end-to-end testing may be used as production features.
