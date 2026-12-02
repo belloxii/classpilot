@@ -33,3 +33,8 @@
 - AI responses are constrained to published course content and cite only retrieved lesson IDs; the instructor can disable the assistant.
 - Email delivery requires valid Resend credentials. Live email acceptance has not been performed in CI.
 - Add distributed request throttling for learner link requests and AI questions, durable AI usage accounting, rich media playback, learner self-service profile controls, assignment file uploads, rubric-based grading, quiz question banks/randomization, discussion forums and PostgreSQL-backed end-to-end tests in subsequent hardening.
+
+## CI and merge record
+- Final tested PR head: `c9a5b0b48411a0228b2e9fc02b8e6fc2a0d57337`.
+- GitHub Actions push and pull-request workflows both passed: Prisma Client generation, 43 unit tests, TypeScript, ESLint and production build.
+- Merged to `main` as `97d9713ec1d22e68f4ef3f85ebd7608ead4c327b` (PR #6).
