@@ -288,6 +288,7 @@ model Coupon {
   discountValue   Int
   maxRedemptions  Int?
   redeemedCount   Int                @default(0)
+  reservedCount   Int                @default(0)
   startsAt        DateTime?
   expiresAt       DateTime?
   isActive        Boolean            @default(true)
