@@ -33,7 +33,7 @@ export async function confirmPaystackPayment(reference:string,providerEvent="cal
  await db.$transaction(async tx=>{
   const current=await tx.payment.findUnique({where:{id:payment.id},include:{registration:true}});
   if(!current||current.status==="SUCCESS")return;
-  if(current.registration.status==="CANCELLED"){
+  if(current.registration.status==="CANCELLED"||current.registration.status==="REFUNDED"){
    registrationConfirmed=false;
    if(current.registration.couponId)await tx.coupon.update({where:{id:current.registration.couponId},data:{redeemedCount:{increment:1}}});
   }else if(current.registration.status!=="CONFIRMED"){
@@ -45,5 +45,6 @@ export async function confirmPaystackPayment(reference:string,providerEvent="cal
   await tx.payment.update({where:{id:current.id},data:{status:"SUCCESS",providerId:String(verified.id),paidAt:verified.paid_at?new Date(verified.paid_at):new Date(),rawResponse:verified as object}});
   await tx.auditLog.create({data:{organizationId:current.organizationId,action:registrationConfirmed?"payment.confirmed":"payment.received_after_registration_expired",entityType:"Payment",entityId:current.id,metadata:{reference,providerEvent,registrationConfirmed}}});
  });
- return {success:true,registrationConfirmed,reference,registrationId:payment.registrationId};
+ const finalRegistration=await db.registration.findUnique({where:{id:payment.registrationId},select:{status:true}});
+ return {success:true,registrationConfirmed:finalRegistration?.status==="CONFIRMED",reference,registrationId:payment.registrationId};
 }
