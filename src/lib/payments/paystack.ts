@@ -22,9 +22,9 @@ export function verifyPaystackSignature(rawBody:string,signature:string|null){
  return a.length===b.length&&timingSafeEqual(a,b);
 }
 export async function confirmPaystackPayment(reference:string,providerEvent="callback"){
- const verified=await verifyPaystack(reference);
  const payment=await db.payment.findUnique({where:{reference},include:{registration:true}});
  if(!payment)throw Object.assign(new Error("Payment reference not found."),{status:404});
+ const verified=await verifyPaystack(reference);
  if(verified.reference!==reference||verified.status!=="success"||verified.amount!==payment.amountKobo||verified.currency!==payment.currency){
   if(payment.status!=="SUCCESS")await db.payment.update({where:{id:payment.id},data:{status:"FAILED",rawResponse:verified as object}});
   throw Object.assign(new Error("Payment could not be verified. Please contact the event organiser if you were charged."),{status:402});
