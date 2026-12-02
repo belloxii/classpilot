@@ -320,6 +320,7 @@ model Registration {
   fullName       String
   email          String
   phone          String?
+  whatsappConsent Boolean @default(false)
   status         RegistrationStatus @default(PENDING_PAYMENT)
   amountKobo     Int
   discountKobo   Int                @default(0)

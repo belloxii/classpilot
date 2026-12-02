@@ -14,3 +14,5 @@ CREATE TABLE "ClassSession" ("id" TEXT PRIMARY KEY,"organizationId" TEXT NOT NUL
 CREATE INDEX "ClassSession_organizationId_startsAt_status_idx" ON "ClassSession"("organizationId","startsAt","status");
 CREATE TABLE "Attendance" ("id" TEXT PRIMARY KEY,"sessionId" TEXT NOT NULL REFERENCES "ClassSession"("id") ON DELETE CASCADE,"registrationId" TEXT NOT NULL REFERENCES "Registration"("id") ON DELETE CASCADE,"status" "AttendanceStatus" NOT NULL DEFAULT 'PRESENT',"markedById" TEXT NOT NULL,"markedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE UNIQUE INDEX "Attendance_sessionId_registrationId_key" ON "Attendance"("sessionId","registrationId");
+
+ALTER TABLE "Registration" ADD COLUMN "whatsappConsent" BOOLEAN NOT NULL DEFAULT false;
