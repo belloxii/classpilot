@@ -316,6 +316,7 @@ model Registration {
   totalKobo      Int
   currency       String             @default("NGN")
   couponCode     String?
+  couponReserved Boolean            @default(false)
   expiresAt      DateTime?
   confirmedAt    DateTime?
   createdAt      DateTime           @default(now())
