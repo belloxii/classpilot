@@ -58,14 +58,15 @@ Last updated: 2026-12-02
 - Attendance is manually recorded by workspace instructors/admins; learner self check-in is not enabled.
 
 
-## Phase 6 implementation — delivered; CI pending
+## Phase 6 implementation — completed and merged
 - [x] Event learning modules and lessons with draft/published state, release scheduling and sequential access.
 - [x] One-time email magic-link learner access for confirmed registrations; hashed access tokens and HttpOnly learner sessions.
 - [x] Learner portal, lesson progress, assignment submissions and quiz attempts.
 - [x] Server-side quiz scoring and instructor assignment grading with score validation.
 - [x] Grounded AI Teaching Assistant using published lesson content, lesson references and per-event instructor control.
 - [x] Tenant-scoped learning authoring and assessment APIs; migration and unit tests.
-- [ ] Final CI verification and merge to main.
+- [x] Final CI on commit `c9a5b0b48411a0228b2e9fc02b8e6fc2a0d57337`: Prisma Client generation, 43 unit tests, TypeScript, ESLint and production build passed on both push and pull-request workflows.
+- [x] Phase 6 merged into `main` as `97d9713ec1d22e68f4ef3f85ebd7608ead4c327b` (PR #6).
 - [ ] Live Resend learner-access email acceptance and PostgreSQL-backed end-to-end tests.
 
 ## Phase 6 acceptance limitations
