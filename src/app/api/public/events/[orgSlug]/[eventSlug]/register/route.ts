@@ -49,6 +49,7 @@ export async function POST(request:Request,context:Context){
   if(e.code==="P2002")return NextResponse.json({error:"This email address has already registered for the event."},{status:409});
   return NextResponse.json({error:e.message??"Registration could not be completed."},{status:e.status??409});
  }
+ await db.auditLog.create({data:{organizationId:event.organizationId,action:"registration.created",entityType:"Registration",entityId:registration.id,metadata:{eventId:event.id,status:registration.status,totalKobo:registration.totalKobo}}});
  if(registration.totalKobo===0){
   if(registration.couponId){await db.$transaction(async tx=>{await tx.coupon.update({where:{id:registration.couponId!},data:{reservedCount:{decrement:1},redeemedCount:{increment:1}}});await tx.registration.update({where:{id:registration.id},data:{couponReserved:false}});});}
   return NextResponse.json({success:true,free:true,registrationId:registration.id,message:"Your place is confirmed."},{status:201});
