@@ -1,5 +1,5 @@
-import Link from "next/link";
 "use client";
+import Link from "next/link";
 import {useState} from "react";
 type Question={prompt:string;options:string[]};
 type Quiz={id:string;title:string;description:string|null;questions:Question[];attempts:{score:number;maxScore:number;passed:boolean}[]};
