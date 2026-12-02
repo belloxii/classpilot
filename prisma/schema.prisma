@@ -375,10 +375,29 @@ model PaymentWebhookEvent {
   @@index([createdAt])
 }
 
-enum MessageChannel { EMAIL WHATSAPP IN_APP }
-enum MessageStatus { QUEUED SENT DELIVERED FAILED READ }
-enum SessionStatus { SCHEDULED CANCELLED COMPLETED }
-enum AttendanceStatus { PRESENT ABSENT LATE EXCUSED }
+enum MessageChannel {
+  EMAIL
+  WHATSAPP
+  IN_APP
+}
+enum MessageStatus {
+  QUEUED
+  SENT
+  DELIVERED
+  FAILED
+  READ
+}
+enum SessionStatus {
+  SCHEDULED
+  CANCELLED
+  COMPLETED
+}
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+}
 model NotificationPreference {
  id String @id @default(cuid())
  userId String
