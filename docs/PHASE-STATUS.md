@@ -56,3 +56,21 @@ Last updated: 2026-12-02
 - Session reminders require an external scheduler calling the authenticated endpoint; this is not a durable queue.
 - Meeting links are entered by instructors; Zoom/Google Meet OAuth provisioning is not included.
 - Attendance is manually recorded by workspace instructors/admins; learner self check-in is not enabled.
+
+
+## Phase 6 implementation — delivered; CI pending
+- [x] Event learning modules and lessons with draft/published state, release scheduling and sequential access.
+- [x] One-time email magic-link learner access for confirmed registrations; hashed access tokens and HttpOnly learner sessions.
+- [x] Learner portal, lesson progress, assignment submissions and quiz attempts.
+- [x] Server-side quiz scoring and instructor assignment grading with score validation.
+- [x] Grounded AI Teaching Assistant using published lesson content, lesson references and per-event instructor control.
+- [x] Tenant-scoped learning authoring and assessment APIs; migration and unit tests.
+- [ ] Final CI verification and merge to main.
+- [ ] Live Resend learner-access email acceptance and PostgreSQL-backed end-to-end tests.
+
+## Phase 6 acceptance limitations
+- Learner sign-in requires Resend configuration; live email delivery is not verified in CI.
+- Magic-link request and AI assistant endpoints need distributed rate limiting before public production exposure.
+- Lessons are text-first; media playback and learner file uploads are follow-up work.
+- Quiz attempts are scored server-side; randomized question banks and richer grading rubrics are not included.
+- AI answers are grounded in published lessons but provider credentials, live model behavior and cost controls require deployment acceptance tests.

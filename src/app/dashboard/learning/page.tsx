@@ -1,0 +1,2 @@
+import {redirect} from "next/navigation";import {getCurrentUser} from "@/lib/auth/session";import {db} from "@/lib/db";import {LearningManager} from "@/components/learning/learning-manager";export const dynamic="force-dynamic";
+export default async function LearningPage(){const u=await getCurrentUser();if(!u)redirect("/login");const o=u.memberships[0]?.organization;if(!o)redirect("/dashboard");const events=await db.event.findMany({where:{organizationId:o.id},orderBy:{updatedAt:"desc"},select:{id:true,title:true}});return <LearningManager slug={o.slug} events={events}/>;}
