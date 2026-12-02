@@ -22,7 +22,7 @@ CREATE TABLE "Registration" (
   "couponId" TEXT, "fullName" TEXT NOT NULL, "email" TEXT NOT NULL, "phone" TEXT,
   "status" "RegistrationStatus" NOT NULL DEFAULT 'PENDING_PAYMENT', "amountKobo" INTEGER NOT NULL,
   "discountKobo" INTEGER NOT NULL DEFAULT 0, "totalKobo" INTEGER NOT NULL, "currency" TEXT NOT NULL DEFAULT 'NGN',
-  "couponCode" TEXT, "expiresAt" TIMESTAMP(3), "confirmedAt" TIMESTAMP(3),
+  "couponCode" TEXT, "couponReserved" BOOLEAN NOT NULL DEFAULT false, "expiresAt" TIMESTAMP(3), "confirmedAt" TIMESTAMP(3),
   "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "updatedAt" TIMESTAMP(3) NOT NULL,
   CONSTRAINT "Registration_pkey" PRIMARY KEY ("id")
 );
