@@ -20,9 +20,9 @@ export async function POST(request:Request,context:Context){
  try{
   registration=await db.$transaction(async tx=>{
    await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${event.id}))`;
-   const expired=await tx.registration.findMany({where:{eventId:event.id,status:"PENDING_PAYMENT",expiresAt:{lte:now},couponId:{not:null}},select:{couponId:true}});
-   for(const item of expired)if(item.couponId)await tx.coupon.updateMany({where:{id:item.couponId,reservedCount:{gt:0}},data:{reservedCount:{decrement:1}}});
-   await tx.registration.updateMany({where:{eventId:event.id,status:"PENDING_PAYMENT",expiresAt:{lte:now}},data:{status:"CANCELLED"}});
+   const expired=await tx.registration.findMany({where:{eventId:event.id,status:"PENDING_PAYMENT",expiresAt:{lte:now},couponId:{not:null}},select:{couponId:true,couponReserved:true}});
+   for(const item of expired)if(item.couponId&&item.couponReserved)await tx.coupon.updateMany({where:{id:item.couponId,reservedCount:{gt:0}},data:{reservedCount:{decrement:1}}});
+   await tx.registration.updateMany({where:{eventId:event.id,status:"PENDING_PAYMENT",expiresAt:{lte:now}},data:{status:"CANCELLED",couponReserved:false}});
    const occupied=await tx.registration.count({where:{eventId:event.id,OR:[{status:"CONFIRMED"},{status:"PENDING_PAYMENT",expiresAt:{gt:now}}]}});
    if(event.capacity!==null&&occupied>=event.capacity)throw Object.assign(new Error("This event is fully booked."),{status:409});
    const tierSold=await tx.registration.count({where:{priceTierId:tier.id,OR:[{status:"CONFIRMED"},{status:"PENDING_PAYMENT",expiresAt:{gt:now}}]}});
@@ -63,7 +63,7 @@ export async function POST(request:Request,context:Context){
   await db.$transaction(async tx=>{
    await tx.payment.update({where:{id:payment.id},data:{status:"FAILED"}});
    await tx.registration.update({where:{id:registration.id},data:{status:"CANCELLED",expiresAt:null,couponReserved:false}});
-   if(registration.couponId)await tx.coupon.updateMany({where:{id:registration.couponId,reservedCount:{gt:0}},data:{reservedCount:{decrement:1}}});
+   if(registration.couponId&&registration.couponReserved)await tx.coupon.updateMany({where:{id:registration.couponId,reservedCount:{gt:0}},data:{reservedCount:{decrement:1}}});
   });
   const e=error as {status?:number;message?:string};
   return NextResponse.json({error:e.message??"Could not start payment. Please try again."},{status:e.status??502});
