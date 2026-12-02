@@ -41,7 +41,7 @@ export async function POST(request:Request,context:Context){
     }else await tx.coupon.update({where:{id:coupon.id},data:{reservedCount:{increment:1}}});
    }
    const totalKobo=Math.max(0,tier.amountKobo-discountKobo);
-   return tx.registration.create({data:{organizationId:event.organizationId,eventId:event.id,priceTierId:tier.id,couponId:coupon?.id??null,couponCode,fullName:parsed.data.fullName,email:parsed.data.email,phone:parsed.data.phone,amountKobo:tier.amountKobo,discountKobo,totalKobo,currency:"NGN",status:totalKobo===0?"CONFIRMED":"PENDING_PAYMENT",expiresAt:totalKobo===0?null:expiresAt,confirmedAt:totalKobo===0?now:null}});
+   return tx.registration.create({data:{organizationId:event.organizationId,eventId:event.id,priceTierId:tier.id,couponId:coupon?.id??null,couponCode,couponReserved:Boolean(coupon),fullName:parsed.data.fullName,email:parsed.data.email,phone:parsed.data.phone,amountKobo:tier.amountKobo,discountKobo,totalKobo,currency:"NGN",status:totalKobo===0?"CONFIRMED":"PENDING_PAYMENT",expiresAt:totalKobo===0?null:expiresAt,confirmedAt:totalKobo===0?now:null}});
   },{isolationLevel:"Serializable"});
  }catch(error){
   const e=error as {status?:number;code?:string;message?:string};
@@ -49,7 +49,7 @@ export async function POST(request:Request,context:Context){
   return NextResponse.json({error:e.message??"Registration could not be completed."},{status:e.status??409});
  }
  if(registration.totalKobo===0){
-  if(registration.couponId)await db.coupon.update({where:{id:registration.couponId},data:{reservedCount:{decrement:1},redeemedCount:{increment:1}}});
+  if(registration.couponId){await db.$transaction(async tx=>{await tx.coupon.update({where:{id:registration.couponId!},data:{reservedCount:{decrement:1},redeemedCount:{increment:1}}});await tx.registration.update({where:{id:registration.id},data:{couponReserved:false}});});}
   return NextResponse.json({success:true,free:true,registrationId:registration.id,message:"Your place is confirmed."},{status:201});
  }
  const reference="CP_"+randomUUID().replaceAll("-","");
@@ -62,7 +62,7 @@ export async function POST(request:Request,context:Context){
  }catch(error){
   await db.$transaction(async tx=>{
    await tx.payment.update({where:{id:payment.id},data:{status:"FAILED"}});
-   await tx.registration.update({where:{id:registration.id},data:{status:"CANCELLED",expiresAt:null}});
+   await tx.registration.update({where:{id:registration.id},data:{status:"CANCELLED",expiresAt:null,couponReserved:false}});
    if(registration.couponId)await tx.coupon.updateMany({where:{id:registration.couponId,reservedCount:{gt:0}},data:{reservedCount:{decrement:1}}});
   });
   const e=error as {status?:number;message?:string};
