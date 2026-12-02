@@ -1,6 +1,6 @@
 # ClassPilot AI — Phase Status
 
-Last updated: 2026-12-01
+Last updated: 2026-12-02
 
 ## Completed and merged
 - [x] Phase 0: product requirements, application scaffold, landing page and engineering documentation.
@@ -17,6 +17,14 @@ Last updated: 2026-12-01
 - [x] Final CI verification on Phase 3 commit `d93af282c0a48dc220a43e01132161ac1ee8e826`: Prisma generation, 21 unit tests, TypeScript, ESLint and production build all passed on both push and pull-request workflows.
 - [x] Phase 3 merged into `main` as `5cb329fc2012983dd1cb2e5772b0e5255596a36e` (PR #3).
 
+## Phase 4 implementation (CI verification pending)
+- [x] Ticket tiers, event capacity and coupon codes.
+- [x] Public attendee registration and hosted Paystack checkout.
+- [x] Paystack callback verification and signed webhook processing.
+- [x] Idempotent payment records, attendee confirmation and sales dashboard.
+- [ ] Final CI verification and merge to main.
+- [ ] Live Paystack sandbox transaction and PostgreSQL concurrency acceptance tests.
+
 ## Provider configuration
 - Phase 2 AI generation requires AI_API_KEY, AI_BASE_URL and AI_MODEL.
 - Phase 3 image generation additionally requires AI_IMAGE_MODEL and Cloudinary credentials.
@@ -28,4 +36,5 @@ Last updated: 2026-12-01
 - Distributed authentication and AI/image rate limiting.
 - Browser Origin/CSRF enforcement and session lifecycle hardening.
 - Dependency audit remediation and operational backup/restore validation.
-- Payment, registration, official WhatsApp Business integration and learning delivery are later phases.
+- Live payment-provider acceptance, email receipts/refunds, bot protection, automated reconciliation and PostgreSQL concurrency testing remain required before production use.
+- Official WhatsApp Business integration and learning delivery are later phases.

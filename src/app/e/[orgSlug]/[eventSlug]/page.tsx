@@ -27,5 +27,5 @@ export default async function PublicEventPage({ params }: Context) {
   const { orgSlug, eventSlug } = await params;
   const data = await getPublishedPage(orgSlug, eventSlug);
   if (!data) notFound();
-  return <main><PageRenderer document={data.document} eventTitle={data.event.title} eventDescription={data.event.description} startsAt={data.event.startsAt}/></main>;
+  return <main><PageRenderer document={data.document} eventTitle={data.event.title} eventDescription={data.event.description} startsAt={data.event.startsAt} registrationUrl={`/register/${orgSlug}/${eventSlug}`}/></main>;
 }

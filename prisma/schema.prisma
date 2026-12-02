@@ -43,6 +43,23 @@ enum PageStatus {
   DRAFT
   PUBLISHED
 }
+enum RegistrationStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  CANCELLED
+  REFUNDED
+}
+enum PaymentStatus {
+  INITIATED
+  PENDING
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+enum CouponDiscountType {
+  PERCENTAGE
+  FIXED
+}
 
 model User {
   id              String          @id @default(cuid())
@@ -85,6 +102,10 @@ model Organization {
   brandKit       BrandKit?
   mediaAssets    MediaAsset[]
   sitePages      SitePage[]
+  priceTiers     PriceTier[]
+  coupons        Coupon[]
+  registrations  Registration[]
+  payments       Payment[]
 }
 
 model Membership {
@@ -115,6 +136,9 @@ model Event {
   updatedAt      DateTime     @updatedAt
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   sitePage       SitePage?
+  priceTiers     PriceTier[]
+  coupons        Coupon[]
+  registrations  Registration[]
   @@unique([organizationId, slug])
   @@index([organizationId, status, startsAt])
   @@index([organizationId, updatedAt])
@@ -234,4 +258,106 @@ model SitePageVersion {
   createdBy   User     @relation("SitePageVersionCreator", fields: [createdById], references: [id], onDelete: Cascade)
   @@unique([sitePageId, version])
   @@index([sitePageId, createdAt])
+}
+
+model PriceTier {
+  id             String       @id @default(cuid())
+  organizationId String
+  eventId        String
+  name           String
+  description    String?      @db.Text
+  amountKobo     Int
+  currency       String       @default("NGN")
+  capacity       Int?
+  isActive       Boolean      @default(true)
+  sortOrder      Int          @default(0)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  event          Event        @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  registrations  Registration[]
+  @@index([organizationId, eventId, isActive])
+}
+
+model Coupon {
+  id              String             @id @default(cuid())
+  organizationId  String
+  eventId         String
+  code            String
+  discountType    CouponDiscountType
+  discountValue   Int
+  maxRedemptions  Int?
+  redeemedCount   Int                @default(0)
+  reservedCount   Int                @default(0)
+  startsAt        DateTime?
+  expiresAt       DateTime?
+  isActive        Boolean            @default(true)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  organization    Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  event           Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  registrations   Registration[]
+  @@unique([organizationId, eventId, code])
+  @@index([organizationId, eventId, isActive])
+}
+
+model Registration {
+  id             String             @id @default(cuid())
+  organizationId String
+  eventId        String
+  priceTierId    String?
+  couponId       String?
+  fullName       String
+  email          String
+  phone          String?
+  status         RegistrationStatus @default(PENDING_PAYMENT)
+  amountKobo     Int
+  discountKobo   Int                @default(0)
+  totalKobo      Int
+  currency       String             @default("NGN")
+  couponCode     String?
+  couponReserved Boolean            @default(false)
+  expiresAt      DateTime?
+  confirmedAt    DateTime?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  organization   Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  event          Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  priceTier      PriceTier?         @relation(fields: [priceTierId], references: [id], onDelete: SetNull)
+  coupon         Coupon?            @relation(fields: [couponId], references: [id], onDelete: SetNull)
+  payments       Payment[]
+  @@unique([eventId, email])
+  @@index([organizationId, eventId, status, createdAt])
+  @@index([expiresAt, status])
+}
+
+model Payment {
+  id             String        @id @default(cuid())
+  organizationId String
+  eventId        String
+  registrationId String
+  reference      String        @unique
+  provider       String        @default("paystack")
+  providerId     String?
+  status         PaymentStatus @default(INITIATED)
+  amountKobo     Int
+  currency       String        @default("NGN")
+  authorizationUrl String?     @db.Text
+  paidAt         DateTime?
+  rawResponse    Json?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  registration   Registration  @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  @@index([organizationId, eventId, status, createdAt])
+  @@index([registrationId, createdAt])
+}
+
+model PaymentWebhookEvent {
+  id        String   @id @default(cuid())
+  reference String   @unique
+  event     String
+  processedAt DateTime @default(now())
+  createdAt DateTime @default(now())
+  @@index([createdAt])
 }
