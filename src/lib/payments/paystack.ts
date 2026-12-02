@@ -34,10 +34,9 @@ export async function confirmPaystackPayment(reference:string,providerEvent="cal
   if(!current||current.status==="SUCCESS")return;
   if(current.registration.status!=="CONFIRMED"){
    if(current.registration.couponId){
-    const coupon=await tx.coupon.findUnique({where:{id:current.registration.couponId}});
-    if(coupon&&coupon.reservedCount>0)await tx.coupon.update({where:{id:coupon.id},data:{reservedCount:{decrement:1},redeemedCount:{increment:1}}});
+    await tx.coupon.update({where:{id:current.registration.couponId},data:{...(current.registration.couponReserved?{reservedCount:{decrement:1}}:{}),redeemedCount:{increment:1}}});
    }
-   await tx.registration.update({where:{id:current.registrationId},data:{status:"CONFIRMED",confirmedAt:new Date(),expiresAt:null}});
+   await tx.registration.update({where:{id:current.registrationId},data:{status:"CONFIRMED",confirmedAt:new Date(),expiresAt:null,couponReserved:false}});
   }
   await tx.payment.update({where:{id:current.id},data:{status:"SUCCESS",providerId:String(verified.id),paidAt:verified.paid_at?new Date(verified.paid_at):new Date(),rawResponse:verified as object}});
   await tx.auditLog.create({data:{organizationId:current.organizationId,action:"payment.confirmed",entityType:"Payment",entityId:current.id,metadata:{reference,providerEvent}}});
