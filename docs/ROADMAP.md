@@ -30,10 +30,10 @@
 - [x] Public event pages and SEO metadata.
 
 ## Phase 4 — Registration and payments
-- [ ] Registration form builder and participant records.
-- [ ] Pricing tiers, coupons and capacity limits.
-- [ ] Paystack initialization, signed webhooks and server verification.
-- [ ] Idempotent payment ledger, access grants and receipts.
+- [x] Public attendee registration and participant records.
+- [x] Pricing tiers, coupons and capacity limits.
+- [x] Paystack initialization, signed webhooks and server verification.
+- [x] Idempotent payment ledger and payment confirmation (automated receipts/refunds remain follow-up work).
 
 ## Phase 5 — Communications and classroom
 - [ ] Transactional email and notification preferences.
