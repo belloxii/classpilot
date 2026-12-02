@@ -19,5 +19,6 @@ export const registrationSchema=z.object({
  fullName:z.string().trim().min(2).max(120),
  email:z.string().trim().max(254).pipe(z.email()).transform(v=>v.toLowerCase()),
  phone:z.string().trim().max(30).optional().nullable(),
+ whatsappConsent:z.boolean().default(false),
  couponCode:z.string().trim().max(32).optional().nullable()
 });

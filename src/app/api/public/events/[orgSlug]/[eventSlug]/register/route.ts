@@ -42,7 +42,7 @@ export async function POST(request:Request,context:Context){
     }else await tx.coupon.update({where:{id:coupon.id},data:{reservedCount:{increment:1}}});
    }
    const totalKobo=Math.max(0,tier.amountKobo-discountKobo);
-   return tx.registration.create({data:{organizationId:event.organizationId,eventId:event.id,priceTierId:tier.id,couponId:coupon?.id??null,couponCode,couponReserved:Boolean(coupon),fullName:parsed.data.fullName,email:parsed.data.email,phone:parsed.data.phone,amountKobo:tier.amountKobo,discountKobo,totalKobo,currency:"NGN",status:totalKobo===0?"CONFIRMED":"PENDING_PAYMENT",expiresAt:totalKobo===0?null:expiresAt,confirmedAt:totalKobo===0?now:null}});
+   return tx.registration.create({data:{organizationId:event.organizationId,eventId:event.id,priceTierId:tier.id,couponId:coupon?.id??null,couponCode,couponReserved:Boolean(coupon),fullName:parsed.data.fullName,email:parsed.data.email,phone:parsed.data.phone,whatsappConsent:parsed.data.whatsappConsent,amountKobo:tier.amountKobo,discountKobo,totalKobo,currency:"NGN",status:totalKobo===0?"CONFIRMED":"PENDING_PAYMENT",expiresAt:totalKobo===0?null:expiresAt,confirmedAt:totalKobo===0?now:null}});
   });
  }catch(error){
   const e=error as {status?:number;code?:string;message?:string};
