@@ -29,21 +29,21 @@ export async function confirmPaystackPayment(reference:string,providerEvent="cal
   if(payment.status!=="SUCCESS")await db.payment.update({where:{id:payment.id},data:{status:"FAILED",rawResponse:verified as object}});
   throw Object.assign(new Error("Payment could not be verified. Please contact the event organiser if you were charged."),{status:402});
  }
+ let registrationConfirmed=true;
  await db.$transaction(async tx=>{
   const current=await tx.payment.findUnique({where:{id:payment.id},include:{registration:true}});
   if(!current||current.status==="SUCCESS")return;
-  if(current.registration.status!=="CONFIRMED"){
+  if(current.registration.status==="CANCELLED"){
+   registrationConfirmed=false;
+   if(current.registration.couponId)await tx.coupon.update({where:{id:current.registration.couponId},data:{redeemedCount:{increment:1}}});
+  }else if(current.registration.status!=="CONFIRMED"){
    if(current.registration.couponId){
     await tx.coupon.update({where:{id:current.registration.couponId},data:{...(current.registration.couponReserved?{reservedCount:{decrement:1}}:{}),redeemedCount:{increment:1}}});
    }
    await tx.registration.update({where:{id:current.registrationId},data:{status:"CONFIRMED",confirmedAt:new Date(),expiresAt:null,couponReserved:false}});
   }
   await tx.payment.update({where:{id:current.id},data:{status:"SUCCESS",providerId:String(verified.id),paidAt:verified.paid_at?new Date(verified.paid_at):new Date(),rawResponse:verified as object}});
-  await tx.auditLog.create({data:{organizationId:current.organizationId,action:"payment.confirmed",entityType:"Payment",entityId:current.id,metadata:{reference,providerEvent}}});
+  await tx.auditLog.create({data:{organizationId:current.organizationId,action:registrationConfirmed?"payment.confirmed":"payment.received_after_registration_expired",entityType:"Payment",entityId:current.id,metadata:{reference,providerEvent,registrationConfirmed}}});
  });
- return {success:true,reference,registrationId:payment.registrationId};
-}
-export async function releaseCouponReservation(couponId:string|null){
- if(!couponId)return;
- await db.coupon.updateMany({where:{id:couponId,reservedCount:{gt:0}},data:{reservedCount:{decrement:1}}});
+ return {success:true,registrationConfirmed,reference,registrationId:payment.registrationId};
 }
