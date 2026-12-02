@@ -36,13 +36,14 @@
 - [x] Idempotent payment ledger and payment confirmation (automated receipts/refunds remain follow-up work).
 
 ## Phase 5 — Communications and classroom
-- [ ] Transactional email and notification preferences.
-- [ ] Official WhatsApp Business integration, subject to provider approval.
-- [ ] Consent, templates, audit logs, session scheduling and video links.
+- [x] Transactional email, notification preferences, WhatsApp template adapter and explicit consent.
+- [x] Message templates, delivery logs, session scheduling, meeting links and attendance.
+- [ ] Provider delivery callbacks, durable campaign queue and conferencing OAuth.
 
 ## Phase 6 — Learning and assessment
-- [ ] Learning portal, lessons, progress, assignments, submissions, quizzes and grading.
-- [ ] Grounded AI Teaching Assistant with instructor controls.
+- [x] Learning portal, lessons, progress, assignments, submissions, quizzes and grading.
+- [x] Grounded AI Teaching Assistant with instructor controls.
+- [ ] Assignment file uploads, richer grading rubrics, question banks and PostgreSQL-backed end-to-end tests.
 
 ## Phase 7 — Certificates, automation and analytics
 - [ ] Certificate templates and verification.

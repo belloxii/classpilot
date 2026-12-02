@@ -1,0 +1,2 @@
+import {redirect} from "next/navigation";import {getCurrentUser} from "@/lib/auth/session";import {SubmissionsDashboard} from "@/components/learning/submissions-dashboard";export const dynamic="force-dynamic";
+export default async function SubmissionsPage(){const u=await getCurrentUser();if(!u)redirect("/login");const o=u.memberships[0]?.organization;if(!o)redirect("/dashboard");return <SubmissionsDashboard slug={o.slug}/>;}

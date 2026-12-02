@@ -113,6 +113,7 @@ model Organization {
   messageTemplates MessageTemplate[]
   messageLogs MessageLog[]
   classSessions ClassSession[]
+  learningModules LearningModule[]
 }
 
 model Membership {
@@ -134,6 +135,7 @@ model Event {
   slug           String
   description    String?      @db.Text
   status         EventStatus  @default(DRAFT)
+  aiAssistantEnabled Boolean @default(true)
   deliveryMode   DeliveryMode @default(ONLINE)
   timezone       String       @default("Africa/Lagos")
   startsAt       DateTime?
@@ -147,6 +149,7 @@ model Event {
   coupons        Coupon[]
   registrations  Registration[]
   classSessions ClassSession[]
+  learningModules LearningModule[]
   notifications Notification[]
   messageLogs MessageLog[]
   @@unique([organizationId, slug])
@@ -339,6 +342,11 @@ model Registration {
   payments       Payment[]
   messageLogs MessageLog[]
   attendance Attendance[]
+  lessonProgress LessonProgress[]
+  assignmentSubmissions AssignmentSubmission[]
+  quizAttempts QuizAttempt[]
+  learnerSessions LearnerSession[]
+  learnerAccessTokens LearnerAccessToken[]
   @@unique([eventId, email])
   @@index([organizationId, eventId, status, createdAt])
   @@index([expiresAt, status])
@@ -496,4 +504,132 @@ model Attendance {
  session ClassSession @relation(fields:[sessionId],references:[id],onDelete:Cascade)
  registration Registration @relation(fields:[registrationId],references:[id],onDelete:Cascade)
  @@unique([sessionId,registrationId])
+}
+
+enum LearningStatus {
+  DRAFT
+  PUBLISHED
+}
+enum SubmissionStatus {
+  SUBMITTED
+  GRADED
+}
+model LearningModule {
+  id String @id @default(cuid())
+  organizationId String
+  eventId String
+  title String
+  description String? @db.Text
+  sortOrder Int @default(0)
+  status LearningStatus @default(DRAFT)
+  releaseAt DateTime?
+  sequentialAccess Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Cascade)
+  event Event @relation(fields:[eventId],references:[id],onDelete:Cascade)
+  lessons Lesson[]
+  @@index([organizationId,eventId,status,sortOrder])
+}
+model Lesson {
+  id String @id @default(cuid())
+  moduleId String
+  title String
+  summary String? @db.Text
+  content String @db.Text
+  resources Json?
+  sortOrder Int @default(0)
+  status LearningStatus @default(DRAFT)
+  releaseAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  module LearningModule @relation(fields:[moduleId],references:[id],onDelete:Cascade)
+  progress LessonProgress[]
+  assignments Assignment[]
+  quizzes Quiz[]
+  @@index([moduleId,status,sortOrder])
+}
+model LessonProgress {
+  id String @id @default(cuid())
+  registrationId String
+  lessonId String
+  completedAt DateTime @default(now())
+  registration Registration @relation(fields:[registrationId],references:[id],onDelete:Cascade)
+  lesson Lesson @relation(fields:[lessonId],references:[id],onDelete:Cascade)
+  @@unique([registrationId,lessonId])
+  @@index([registrationId,completedAt])
+}
+model Assignment {
+  id String @id @default(cuid())
+  lessonId String
+  title String
+  instructions String @db.Text
+  dueAt DateTime?
+  maxScore Int @default(100)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  lesson Lesson @relation(fields:[lessonId],references:[id],onDelete:Cascade)
+  submissions AssignmentSubmission[]
+  @@index([lessonId,dueAt])
+}
+model AssignmentSubmission {
+  id String @id @default(cuid())
+  assignmentId String
+  registrationId String
+  answer String @db.Text
+  status SubmissionStatus @default(SUBMITTED)
+  score Int?
+  feedback String? @db.Text
+  submittedAt DateTime @default(now())
+  gradedAt DateTime?
+  gradedById String?
+  assignment Assignment @relation(fields:[assignmentId],references:[id],onDelete:Cascade)
+  registration Registration @relation(fields:[registrationId],references:[id],onDelete:Cascade)
+  @@unique([assignmentId,registrationId])
+  @@index([assignmentId,status,submittedAt])
+}
+model Quiz {
+  id String @id @default(cuid())
+  lessonId String
+  title String
+  description String? @db.Text
+  questions Json
+  passMark Int @default(70)
+  maxAttempts Int @default(3)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  lesson Lesson @relation(fields:[lessonId],references:[id],onDelete:Cascade)
+  attempts QuizAttempt[]
+  @@index([lessonId])
+}
+model QuizAttempt {
+  id String @id @default(cuid())
+  quizId String
+  registrationId String
+  answers Json
+  score Int
+  maxScore Int
+  passed Boolean
+  submittedAt DateTime @default(now())
+  quiz Quiz @relation(fields:[quizId],references:[id],onDelete:Cascade)
+  registration Registration @relation(fields:[registrationId],references:[id],onDelete:Cascade)
+  @@index([quizId,registrationId,submittedAt])
+}
+model LearnerAccessToken {
+  id String @id @default(cuid())
+  registrationId String
+  tokenHash String @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  registration Registration @relation(fields:[registrationId],references:[id],onDelete:Cascade)
+  @@index([registrationId,expiresAt])
+}
+model LearnerSession {
+  id String @id @default(cuid())
+  registrationId String
+  tokenHash String @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  registration Registration @relation(fields:[registrationId],references:[id],onDelete:Cascade)
+  @@index([registrationId,expiresAt])
 }
