@@ -30,15 +30,16 @@
 - [x] Public event pages and SEO metadata.
 
 ## Phase 4 — Registration and payments
-- [ ] Registration form builder and participant records.
-- [ ] Pricing tiers, coupons and capacity limits.
-- [ ] Paystack initialization, signed webhooks and server verification.
-- [ ] Idempotent payment ledger, access grants and receipts.
+- [x] Public attendee registration and participant records.
+- [x] Pricing tiers, coupons and capacity limits.
+- [x] Paystack initialization, signed webhooks and server verification.
+- [x] Idempotent payment ledger and payment confirmation (automated receipts/refunds remain follow-up work).
 
 ## Phase 5 — Communications and classroom
-- [ ] Transactional email and notification preferences.
-- [ ] Official WhatsApp Business integration, subject to provider approval.
-- [ ] Consent, templates, audit logs, session scheduling and video links.
+- [x] Resend transactional email adapter and persisted notification preferences.
+- [x] Official WhatsApp Cloud API template adapter, with approval and explicit recipient consent required.
+- [x] Message templates, consent capture, delivery logs, session scheduling, meeting links and manual attendance.
+- [ ] Provider delivery-status callbacks, durable campaign queue, conferencing OAuth and learner self check-in.
 
 ## Phase 6 — Learning and assessment
 - [ ] Learning portal, lessons, progress, assignments, submissions, quizzes and grading.
