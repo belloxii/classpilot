@@ -17,7 +17,7 @@ export const couponSchema=z.object({
 export const registrationSchema=z.object({
  priceTierId:z.string().min(1),
  fullName:z.string().trim().min(2).max(120),
- email:z.email().trim().max(254).transform(v=>v.toLowerCase()),
+ email:z.string().trim().max(254).pipe(z.email()).transform(v=>v.toLowerCase()),
  phone:z.string().trim().max(30).optional().nullable(),
  couponCode:z.string().trim().max(32).optional().nullable()
 });
