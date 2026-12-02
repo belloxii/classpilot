@@ -17,14 +17,6 @@ Last updated: 2026-12-02
 - [x] Final CI verification on Phase 3 commit `d93af282c0a48dc220a43e01132161ac1ee8e826`: Prisma generation, 21 unit tests, TypeScript, ESLint and production build all passed on both push and pull-request workflows.
 - [x] Phase 3 merged into `main` as `5cb329fc2012983dd1cb2e5772b0e5255596a36e` (PR #3).
 
-## Phase 4 implementation (CI verification pending)
-- [x] Ticket tiers, event capacity and coupon codes.
-- [x] Public attendee registration and hosted Paystack checkout.
-- [x] Paystack callback verification and signed webhook processing.
-- [x] Idempotent payment records, attendee confirmation and sales dashboard.
-- [ ] Final CI verification and merge to main.
-- [ ] Live Paystack sandbox transaction and PostgreSQL concurrency acceptance tests.
-
 ## Phase 4 implementation
 - [x] Ticket tiers, event capacity and coupon codes.
 - [x] Public attendee registration and hosted Paystack checkout.
@@ -46,3 +38,21 @@ Last updated: 2026-12-02
 - Dependency audit remediation and operational backup/restore validation.
 - Live payment-provider acceptance, email receipts/refunds, bot protection, automated reconciliation and PostgreSQL concurrency testing remain required before production use.
 - Official WhatsApp Business integration and learning delivery are later phases.
+
+## Phase 5 implementation — completed and merged
+- [x] Organization-scoped notification preferences, in-app notification inbox and message delivery logs.
+- [x] Resend email adapter with provider error handling.
+- [x] Official WhatsApp Cloud API template adapter; registration captures explicit WhatsApp consent and sends require approved templates.
+- [x] Message template management and organization-scoped campaign API.
+- [x] Class session scheduling with event association, timezone, delivery mode and meeting/venue details.
+- [x] Attendance management restricted to confirmed attendees of the same event and organization.
+- [x] Authenticated one-hour session reminder endpoint for external schedulers.
+- [x] Final CI on commit `8a91eb19913f68476710ae039c09fb11cf12cdf4`: Prisma Client generation, 36 unit tests, TypeScript, ESLint and production build passed on both push and pull-request workflows.
+- [x] Phase 5 merged into `main` as `4e8f3e95d9367f5dc451caea392866ab22aa88f6` (PR #5).
+
+## Phase 5 acceptance limitations
+- Provider credentials and live Resend/WhatsApp sends were not available for CI; configure credentials and perform real provider acceptance tests before production use.
+- WhatsApp templates must be approved in WhatsApp Manager; provider delivery/read status webhooks are not included.
+- Session reminders require an external scheduler calling the authenticated endpoint; this is not a durable queue.
+- Meeting links are entered by instructors; Zoom/Google Meet OAuth provisioning is not included.
+- Attendance is manually recorded by workspace instructors/admins; learner self check-in is not enabled.
