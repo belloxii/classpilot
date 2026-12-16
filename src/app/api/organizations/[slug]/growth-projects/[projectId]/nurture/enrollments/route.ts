@@ -14,7 +14,6 @@ export async function POST(r:Request,c:Context){
  const includesWhatsApp=steps.some(step=>step.channel==="WHATSAPP");
  const leads=await db.lead.findMany({where:{id:{in:p.data.leadIds},organizationId:a.organization.id,growthProjectId:projectId,marketingConsent:true,consentAt:{not:null},optedOutAt:null,status:{not:"OPTED_OUT"},...(includesWhatsApp?{whatsappMarketingConsent:true,whatsappConsentAt:{not:null}}:{})},select:{id:true}});
  if(leads.length!==new Set(p.data.leadIds).size)return NextResponse.json({error:includesWhatsApp?"Every selected lead must have active marketing consent and separate WhatsApp marketing consent. No one was enrolled.":"Every selected lead must belong to this Growth Project and have active marketing consent. No one was enrolled."},{status:400});
- const steps=sequence.steps as {delayHours:number}[];
  const first=steps[0];
  const nextRunAt=new Date(Date.now()+first.delayHours*60*60*1000);
  const result=await db.nurtureEnrollment.createMany({data:leads.map(lead=>({organizationId:a.organization.id,sequenceId:sequence.id,leadId:lead.id,nextRunAt})),skipDuplicates:true});
