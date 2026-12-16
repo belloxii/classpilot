@@ -19,8 +19,8 @@ export const createGrowthProjectSchema=z.object({
  successMetric:z.string().trim().min(3).max(120),
  targetValue:z.number().int().positive().max(100000000).optional().nullable(),
  targetDate:z.iso.datetime().optional().nullable(),
- whatsappJoinUrl:z.url().max(2000).optional().nullable(),
- conversionUrl:z.url().max(2000).optional().nullable()
+ whatsappJoinUrl:z.url().max(2000).refine(value=>{const url=new URL(value);return url.protocol==="https:"&&["chat.whatsapp.com","wa.me"].includes(url.hostname);},{message:"Use a valid HTTPS WhatsApp invite link."}).optional().nullable(),
+ conversionUrl:z.url().max(2000).refine(value=>new URL(value).protocol==="https:",{message:"Use an HTTPS destination URL."}).optional().nullable()
 }).refine(v=>!v.secondaryObjectives.includes(v.primaryObjective),{path:["secondaryObjectives"],message:"The primary objective cannot also be a secondary objective."});
 export const updateGrowthProjectSchema=z.object({
  name:z.string().trim().min(3).max(120).optional(),
@@ -31,8 +31,8 @@ export const updateGrowthProjectSchema=z.object({
  targetValue:z.number().int().positive().max(100000000).nullable().optional(),
  targetDate:z.iso.datetime().nullable().optional(),
  status:z.enum(["DRAFT","ACTIVE","PAUSED","COMPLETED","ARCHIVED"]).optional(),
- whatsappJoinUrl:z.url().max(2000).nullable().optional(),
- conversionUrl:z.url().max(2000).nullable().optional(),
+ whatsappJoinUrl:z.url().max(2000).refine(value=>{const url=new URL(value);return url.protocol==="https:"&&["chat.whatsapp.com","wa.me"].includes(url.hostname);},{message:"Use a valid HTTPS WhatsApp invite link."}).nullable().optional(),
+ conversionUrl:z.url().max(2000).refine(value=>new URL(value).protocol==="https:",{message:"Use an HTTPS destination URL."}).nullable().optional(),
  publicPageEnabled:z.boolean().optional(),
  conversionHeadline:z.string().trim().max(180).nullable().optional(),
  conversionDescription:z.string().trim().max(1000).nullable().optional(),
