@@ -8,11 +8,11 @@
 
 ## 1. Product objective
 
-Strengthen ClassPilot as an AI-powered masterclass and training platform with an integrated planning, marketing and lead-generation operating system for instructors, trainers, coaches and learning organisations. The AI Growth Agent should help an organizer move from an idea to a viable event, understand and reach the right audience, generate a complete campaign, publish approved content, capture and nurture leads, convert registrations and learn from campaign results.
+Strengthen ClassPilot as an AI-powered masterclass and training platform with an integrated planning, marketing and lead-generation operating system for instructors, trainers, coaches, businesses and learning organisations. The strategic premise is that sharing valuable knowledge through trainings, workshops and masterclasses is one of the strongest ways to build awareness, demonstrate expertise, earn trust, attract prospective customers and grow a community. The AI Growth Agent should make this approach easier to execute: help an organizer move from an idea to a valuable learning experience, understand and reach the right audience, generate a complete campaign, publish approved content, capture and nurture leads, convert registrations and learn from campaign results.
 
 The agent coordinates existing ClassPilot capabilities—events, AI content, brand kits, image generation, public event pages, registration, participant records, email, WhatsApp templates, sessions and learning delivery—rather than creating disconnected tools.
 
-**Core promise:** Describe the masterclass or training programme and its growth objective. ClassPilot develops the learning-programme plan, prepares the campaign, helps reach prospective learners, manages approved publishing and follow-up, and reports what is working.
+**Core promise:** Describe what you want to teach and who you want to reach. ClassPilot helps shape the learning experience, prepare its content and campaign, attract interested learners, capture and manage leads, coordinate registration and follow-up, and understand what is working. The learning experience is the value offered; audience growth and customer relationships are the outcomes the platform helps organizers pursue.
 
 The organizer remains in control of budgets, external outreach, claims, content approval, publishing permissions and sensitive decisions.
 
