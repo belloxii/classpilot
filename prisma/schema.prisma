@@ -720,6 +720,7 @@ model GrowthProject {
   strategyModel       String?
   publicPageEnabled   Boolean             @default(true)
   whatsappJoinUrl     String?             @db.Text
+  conversionUrl       String?             @db.Text
   conversionHeadline  String?
   conversionDescription String?           @db.Text
   conversionCta       String?
