@@ -22,9 +22,10 @@ export async function GET(request:Request,context:Context){
  const {slug}=await context.params;
  const access=await getOrganizationAccess(slug,"manage_leads");
  if(!access.ok)return NextResponse.json({error:access.message},{status:access.status});
- const url=new URL(request.url),status=url.searchParams.get("status"),query=url.searchParams.get("q")?.trim();
+ const url=new URL(request.url),status=url.searchParams.get("status"),query=url.searchParams.get("q")?.trim(),growthProjectId=url.searchParams.get("growthProjectId");
+ if(growthProjectId){const project=await db.growthProject.findFirst({where:{id:growthProjectId,organizationId:access.organization.id},select:{id:true}});if(!project)return NextResponse.json({error:"Growth Project not found."},{status:404});}
  const leads=await db.lead.findMany({
-  where:{organizationId:access.organization.id,
+  where:{organizationId:access.organization.id,...(growthProjectId?{growthProjectId}:{}),
    ...(status&&["NEW","CONTACTED","QUALIFIED","REGISTRATION_STARTED","REGISTERED","DISQUALIFIED","OPTED_OUT"].includes(status)?{status:status as never}:{}),
    ...(query?{OR:[{fullName:{contains:query,mode:"insensitive"}},{email:{contains:query,mode:"insensitive"}},{company:{contains:query,mode:"insensitive"}}]}:{})
   },
