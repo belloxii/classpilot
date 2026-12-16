@@ -28,7 +28,7 @@ export async function POST(request:Request,context:Context){
   await db.$transaction(async tx=>{
    const lead=await tx.lead.create({data:{
     organizationId:project.organizationId,growthProjectId:project.id,fullName:input.fullName,email:input.email,
-    phone:input.phone||null,source:input.utmSource?"CAMPAIGN":"WEBSITE",
+    phone:input.phone||null,source:"WEBSITE",
     sourceDetails:input.utmCampaign?("Campaign: "+input.utmCampaign):"Growth Project: "+project.name,
     marketingConsent:input.marketingConsent,consentAt:input.marketingConsent?new Date():null,
     utmSource:input.utmSource||null,utmMedium:input.utmMedium||null,utmCampaign:input.utmCampaign||null,utmContent:input.utmContent||null,landingPath:input.landingPath||null
