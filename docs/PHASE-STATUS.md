@@ -77,6 +77,16 @@ Last updated: 2026-12-16
 - AI answers are grounded in published lessons but provider credentials, live model behavior and cost controls require deployment acceptance tests.
 
 
+## Remaining implementation roadmap
+- [ ] Phase 7: Public lead capture and attribution.
+- [ ] Phase 8: AI Growth Planner and Campaign Studio.
+- [ ] Phase 9: Social publishing and scheduling.
+- [ ] Phase 10: Consent-aware lead nurturing and follow-up.
+- [ ] Phase 11: Growth analytics and reporting.
+- [ ] Phase 12: Growth intelligence and agentic optimisation.
+- [ ] Cross-cutting production-readiness track: PostgreSQL integration/E2E, security/account lifecycle, provider acceptance, backups, monitoring and durable jobs.
+- Detailed scope, dependencies, acceptance criteria and release gates: [Implementation Roadmap](IMPLEMENTATION-ROADMAP.md).
+
 ## Learner lead CRM — merged foundation
 - [x] Organization-scoped lead records with normalized email, optional programme association, source, pipeline status, notes and explicit marketing-consent timestamps.
 - [x] Tenant-authorized lead list/search/create/update APIs with duplicate-contact protection and audit logging.
