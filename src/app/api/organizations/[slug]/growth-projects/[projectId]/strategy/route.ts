@@ -13,7 +13,7 @@ export async function POST(_request:Request,context:Context){
  const project=await db.growthProject.findFirst({where:{id:projectId,organizationId:access.organization.id}});
  if(!project)return NextResponse.json({error:"Growth Project not found."},{status:404});
  const dayStart=new Date();dayStart.setHours(0,0,0,0);
- const generatedToday=await db.growthProject.count({where:{createdById:access.user.id,strategyGeneratedAt:{gte:dayStart}}});
+ const generatedToday=await db.auditLog.count({where:{organizationId:access.organization.id,actorId:access.user.id,action:"growth_project.strategy_generated",createdAt:{gte:dayStart}}});
  if(generatedToday>=10)return NextResponse.json({error:"Daily Growth Strategy generation limit reached. Try again tomorrow."},{status:429});
  const objective=growthObjectiveLabels[project.primaryObjective];
  const secondary=project.secondaryObjectives.map(value=>growthObjectiveLabels[value]);
