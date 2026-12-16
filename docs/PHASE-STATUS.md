@@ -1,6 +1,6 @@
 # ClassPilot AI — Phase Status
 
-Last updated: 2026-12-02
+Last updated: 2026-12-16
 
 ## Completed and merged
 - [x] Phase 0: product requirements, application scaffold, landing page and engineering documentation.
@@ -77,10 +77,12 @@ Last updated: 2026-12-02
 - AI answers are grounded in published lessons but provider credentials, live model behavior and cost controls require deployment acceptance tests.
 
 
-## Learner lead CRM — implementation in review
+## Learner lead CRM — merged foundation
 - [x] Organization-scoped lead records with normalized email, optional programme association, source, pipeline status, notes and explicit marketing-consent timestamps.
 - [x] Tenant-authorized lead list/search/create/update APIs with duplicate-contact protection and audit logging.
-- [x] Instructor-facing prospective learner dashboard with pipeline filtering, lead capture, consent visibility and status updates.
+- [x] Instructor-facing prospective learner dashboard with pipeline filtering, manual lead entry, consent visibility and status updates.
+- [x] PR #7 merged into `main` as `40872513d87650338e22ba0fa08be08365592c64`; the feature-branch CI passed Prisma generation, unit tests, type checking, lint and production build.
 - [ ] Public event-page lead capture form and campaign/QR source attribution.
 - [ ] Automated, consent-aware nurture sequences and durable follow-up jobs.
 - [ ] PostgreSQL-backed integration tests and full end-to-end verification.
+- [ ] Main-branch CI after merge is queued; confirm its result before treating the merged commit as fully verified.
