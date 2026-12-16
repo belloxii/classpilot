@@ -145,7 +145,6 @@ model Organization {
   leads Lead[]
   growthProjects GrowthProject[]
   growthConversionEvents GrowthConversionEvent[]
-  growthConversionEvents GrowthConversionEvent[]
 }
 
 model Membership {
