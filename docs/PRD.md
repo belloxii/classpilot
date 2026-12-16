@@ -614,3 +614,41 @@ ClassPilot AI must make it possible for an individual instructor to run a profes
 Every action must do what its interface promises. Every AI output must be editable and saved. Every payment must be verifiable. Every participant must have the correct access. Every automated action must be traceable. Every organization must have isolated data. Every important operation must recover gracefully from failure.
 
 **ClassPilot AI — Plan. Create. Teach. Grow.**
+
+
+---
+
+## 21. AI Planning, Marketing & Lead Generation Agent
+
+**Status:** Planned product expansion. Detailed requirements: [docs/AI-GROWTH-AGENT.md](AI-GROWTH-AGENT.md).
+
+ClassPilot will expand its event producer and operations capabilities into an AI Growth Agent: an integrated planning, marketing, publishing, lead acquisition, nurturing and optimization workspace.
+
+The agent will:
+- Research event markets and audiences, develop personas, positioning, event plans, budgets, timelines and measurable growth targets.
+- Generate brand-aware graphics, captions, platform-specific content, promotional copy, video scripts and complete campaign calendars.
+- Create dynamic countdown campaigns and adapt schedules as event dates, capacity and performance change.
+- Recommend posting days and times using audience timezone, channel, content format and verified historical engagement.
+- Connect eligible social accounts through official OAuth/API integrations, preview and schedule posts, publish approved content, and report provider-confirmed status.
+- Discover relevant public partnership opportunities and audience channels without scraping private sources or harvesting personal contact details.
+- Capture leads through landing pages, forms, QR codes, campaign links, waitlists and approved integrations.
+- Provide a lightweight CRM with source attribution, segmentation, pipeline stages, activity history, consent and opt-out controls.
+- Qualify and score leads transparently, recommend follow-up actions, and nurture eligible leads through approved email and WhatsApp channels.
+- Report campaign reach, engagement, leads, registrations, payments, attendance and conversion where reliable data is available.
+- Provide a conversational agent that turns organizer objectives into plans, drafts, tasks and approved actions.
+
+### Agent autonomy and safeguards
+
+The agent may research, analyze, draft, recommend and prepare tasks within the user's permissions. External publishing, outreach, advertising spend and material changes to live campaigns require explicit approval or a clearly configured organization policy. Every external action must be auditable and report the actual provider result.
+
+All lead acquisition and nurturing must respect applicable privacy law, consent, opt-outs, suppression lists, channel policies and frequency limits. Use official APIs and authorized sources; do not scrape access-controlled sources or send unsolicited bulk outreach. Lead scores and revenue projections are decision-support estimates, not guarantees.
+
+### Delivery sequence
+
+1. Planning and campaign foundation.
+2. Lead capture and lightweight CRM.
+3. Official social integrations and intelligent scheduling.
+4. Consent-aware nurturing and partnership acquisition.
+5. Performance optimization and controlled agentic operations.
+
+The expanded feature set reuses existing ClassPilot event, AI, design, media, website, registration, participant, payment and communications domains. It must not create duplicate sources of truth. Refer to the dedicated specification for data domains, acceptance requirements, architecture, safeguards and success measures.
