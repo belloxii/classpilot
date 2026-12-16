@@ -133,6 +133,8 @@ model User {
   notificationPreferences NotificationPreference[]
   notifications Notification[]
   growthProjects GrowthProject[] @relation("GrowthProjectCreator")
+  growthCampaigns GrowthCampaign[] @relation("GrowthCampaignCreator")
+  growthCampaignAssets GrowthCampaignAsset[] @relation("GrowthCampaignAssetCreator")
 }
 
 model Session {
@@ -809,6 +811,7 @@ model GrowthCampaign {
   createdAt      DateTime             @default(now())
   updatedAt      DateTime             @updatedAt
   organization   Organization         @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy      User                 @relation("GrowthCampaignCreator", fields: [createdById], references: [id], onDelete: Cascade)
   growthProject  GrowthProject        @relation(fields: [growthProjectId], references: [id], onDelete: Cascade)
   assets         GrowthCampaignAsset[]
   @@index([organizationId, growthProjectId, status, updatedAt])
@@ -832,6 +835,7 @@ model GrowthCampaignAsset {
   createdAt      DateTime         @default(now())
   updatedAt      DateTime         @updatedAt
   organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy      User             @relation("GrowthCampaignAssetCreator", fields: [createdById], references: [id], onDelete: Cascade)
   campaign      GrowthCampaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
   @@index([organizationId, campaignId, status, scheduledFor])
 }
