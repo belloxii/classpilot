@@ -45,13 +45,14 @@ The platform supports these outcomes; it must not guarantee leads, registrations
 | Phase | Name | Primary deliverable | Depends on |
 |---|---|---|---|
 | 7 | Growth Projects & AI Strategy Foundation | Goal-driven projects, objective selection, targets and AI-generated strategy drafts | Existing organization, AI provider, CRM foundations |
-| 8 | AI Growth Planner & Campaign Studio | Event-aware growth plans, campaign calendar and approved assets | Phase 7 data model; existing AI/design services |
-| 9 | Social Publishing & Scheduling | Connected channels, post previews, scheduling and provider-confirmed status | Phase 8 campaigns/assets; durable jobs |
-| 10 | Lead Nurturing & Follow-up | Consent-aware sequences, follow-up tasks and registration recovery | Phase 7 CRM; existing email/WhatsApp adapters; durable jobs |
-| 11 | Growth Analytics & Reporting | Funnel, attribution and channel performance reporting | Phases 7–10 data |
+| 8 | Goal-specific Conversion Experiences | Public project pages, lead capture, source attribution, WhatsApp and destination CTAs | Phase 7 projects; existing CRM/events/checkout |
+| 9 | Campaign Studio | Goal-aware campaign planning, content generation and approved assets | Phases 7–8; existing AI/design services |
+| 10 | Lead Nurturing & Follow-up | Consent-aware sequences, follow-up tasks and registration recovery | CRM, conversion attribution, email/WhatsApp adapters; durable jobs |
+| 11 | Social Publishing & Scheduling | Connected channels, post previews, scheduling and provider-confirmed status | Phase 9 campaigns/assets; durable jobs |
+| 12 | Growth Analytics & Reporting | Funnel, attribution and channel performance reporting | Phases 7–11 data |
 | 13 | Growth Intelligence & Agentic Optimisation | Evidence-based recommendations and policy-bounded execution | Reliable analytics and audited integrations |
 
-Phases 9 and 10 may be developed in parallel after their shared dependencies are ready, but both depend on the campaign and CRM foundations. Phase 11 should not report metrics that have not been instrumented. Phase 12 comes last because it depends on trustworthy data and stable execution controls.
+Phases 10 and 11 may be developed in parallel after their shared dependencies are ready. Phase 12 should not report metrics that have not been instrumented. Phase 13 comes last because it depends on trustworthy data and stable execution controls.
 
 ---
 
@@ -316,7 +317,7 @@ Phase 8 campaign/assets/approval model, provider-specific API verification, secu
 - Tests cover consent changes, opt-outs, retries, timezones, event cancellation and provider failure.
 
 ### Dependencies
-Phase 7 CRM/consent/attribution, Phase 8 campaign model, existing Resend and WhatsApp adapters, provider webhooks and durable job infrastructure.
+Phase 7 CRM/consent/attribution, Phase 9 campaign model, existing Resend and WhatsApp adapters, provider webhooks and durable job infrastructure.
 
 ---
 
@@ -402,7 +403,7 @@ Reliable instrumentation from Phases 7–10, registration/payment/attendance rec
 - Evaluation tests cover prompt injection, incorrect context, stale data, permission bypass and unsafe actions.
 
 ### Dependencies
-Completed Phases 7–11, trustworthy analytics, stable provider integrations, durable jobs, action approval and audit infrastructure.
+Completed Phases 7–12, trustworthy analytics, stable provider integrations, durable jobs, action approval and audit infrastructure.
 
 ---
 
