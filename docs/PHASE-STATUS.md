@@ -112,10 +112,30 @@ Last updated: 2026-12-16
 - [ ] Add image/graphic generation and brand-kit integration as a follow-on enhancement.
 - [ ] Actual social publishing and scheduled delivery remain Phase 11; approval does not publish or send content.
 
+## Phase 10 implementation — Lead Nurturing & Follow-up
+
+- [x] Organization- and Growth Project-scoped nurture sequence, enrollment and follow-up task models.
+- [x] Prisma migration for sequence definitions, enrollment progress and human tasks.
+- [x] Sequence management API with draft/active/paused/archived lifecycle.
+- [x] Consent-gated enrollment limited to leads belonging to the selected Growth Project.
+- [x] Consent, consent timestamp, opt-out and lead status rechecked immediately before each send.
+- [x] Email sequence steps using the existing Resend adapter and safe placeholder rendering.
+- [x] WhatsApp sequence API support restricted to approved organization-owned marketing templates.
+- [x] Authenticated scheduler endpoint at POST /api/jobs/nurture with persistent next-run timestamps and a guarded claim step.
+- [x] Existing message log records provider acceptance and failed attempts; failures stop for manual review.
+- [x] Pause/resume/opt-out controls for individual enrollments.
+- [x] Human follow-up tasks with organization-member assignment, due dates, status changes and audit events.
+- [x] Growth Project Lead Nurturing workspace at /dashboard/growth/[projectId]/nurture.
+- [x] CRM lead filtering by Growth Project.
+- [ ] Configure NURTURE_CRON_SECRET and an external scheduler in the deployment environment.
+- [ ] Apply the migration and verify Prisma generation, type checks, lint, unit tests and production build in CI.
+- [ ] Live Resend and approved WhatsApp template acceptance, PostgreSQL concurrency/E2E tests and monitoring.
+- [ ] Event-triggered enrollment, payment recovery, signed public unsubscribe, suppression lists, quiet hours, frequency caps, retry/dead-letter workflow and provider delivery webhooks.
+
 ## Remaining implementation roadmap
-- [ ] Phase 8: Goal-specific conversion experiences, public capture and attribution.
-- [ ] Phase 9: Campaign Studio, content generation and distribution.
-- [ ] Phase 10: Consent-aware lead nurturing and follow-up.
+- [x] Phase 8: Goal-specific conversion experiences, public capture and attribution (code implemented; production acceptance pending).
+- [x] Phase 9: Campaign Studio, content generation and asset review (code implemented; production acceptance pending).
+- [x] Phase 10 core: consent-aware nurture sequences, durable due-step processing and human follow-up tasks (provider and production acceptance pending).
 - [ ] Phase 11: Social publishing and scheduling.
 - [ ] Phase 12: Goal-specific analytics and growth optimisation.
 - [ ] Cross-cutting production-readiness track: PostgreSQL integration/E2E, security/account lifecycle, provider acceptance, backups, monitoring and durable jobs.
@@ -127,6 +147,7 @@ Last updated: 2026-12-16
 - [x] Instructor-facing prospective learner dashboard with pipeline filtering, manual lead entry, consent visibility and status updates.
 - [x] PR #7 merged into `main` as `40872513d87650338e22ba0fa08be08365592c64`; the feature-branch CI passed Prisma generation, unit tests, type checking, lint and production build.
 - [ ] Public event-page lead capture form and campaign/QR source attribution.
-- [ ] Automated, consent-aware nurture sequences and durable follow-up jobs.
+- [x] Project-scoped nurture sequences, consent-gated enrollment, scheduled step runner and manual follow-up tasks implemented in Phase 10.
+- [ ] Event-triggered journeys, public unsubscribe links, retries/dead-letter handling, suppression/frequency/quiet-hour policies and provider webhooks remain follow-on work.
 - [ ] PostgreSQL-backed integration tests and full end-to-end verification.
 - [ ] Main-branch CI after merge is queued; confirm its result before treating the merged commit as fully verified.
