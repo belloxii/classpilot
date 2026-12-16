@@ -1,6 +1,6 @@
 # ClassPilot AI — Implementation Roadmap
 
-**Status:** Ready for phased implementation  
+**Status:** Phases 7–8 implemented in code; database and live acceptance pending  
 **Last updated:** 2026-12-16  
 **Baseline:** Phases 0–6 and the learner lead CRM foundation are merged into `main`.  
 **Delivery rule:** Implement and verify each phase before starting dependent work. Merge completed work directly into `main` unless a separate branch is explicitly requested. Do not deploy to production without approval.
@@ -49,7 +49,7 @@ The platform supports these outcomes; it must not guarantee leads, registrations
 | 9 | Social Publishing & Scheduling | Connected channels, post previews, scheduling and provider-confirmed status | Phase 8 campaigns/assets; durable jobs |
 | 10 | Lead Nurturing & Follow-up | Consent-aware sequences, follow-up tasks and registration recovery | Phase 7 CRM; existing email/WhatsApp adapters; durable jobs |
 | 11 | Growth Analytics & Reporting | Funnel, attribution and channel performance reporting | Phases 7–10 data |
-| 12 | Growth Intelligence & Agentic Optimisation | Evidence-based recommendations and policy-bounded execution | Reliable analytics and audited integrations |
+| 13 | Growth Intelligence & Agentic Optimisation | Evidence-based recommendations and policy-bounded execution | Reliable analytics and audited integrations |
 
 Phases 9 and 10 may be developed in parallel after their shared dependencies are ready, but both depend on the campaign and CRM foundations. Phase 11 should not report metrics that have not been instrumented. Phase 12 comes last because it depends on trustworthy data and stable execution controls.
 
@@ -131,50 +131,71 @@ The primary objective determines the main conversion outcome. Supporting objecti
 
 ---
 
-# Phase 8 — AI Growth Planner & Campaign Studio
+# Phase 8 — Goal-specific Conversion Experiences
 
-**Priority:** P1  
-**Goal:** Turn an event and a measurable growth objective into an editable, actionable campaign with on-brand assets.
+**Status:** Implemented in code; apply migrations and complete database/security acceptance before production.  
+**Priority:** P0  
+**Goal:** Give every Growth Project a public conversion path tailored to its primary outcome while reusing canonical CRM, event and payment records.
 
-### Scope
+### Implemented scope
 
-1. Growth brief
-   - Event-aware assistant with access only to authorized organization/event context.
-   - Capture objective, audience, target outcome, budget (optional), channels, campaign window, timezone and constraints.
-   - Identify missing information and label assumptions.
-   - Generate audience personas, positioning, key messages, objections and channel recommendations.
+1. Public Growth Project pages
+   - Public route at `/growth/[projectId]`, available only for active projects with public pages enabled.
+   - Project headline and value proposition sourced from the project brief.
+   - Optional primary destination URL for an existing event registration page, approved checkout or product page.
+   - Optional WhatsApp group invite link as a separate community CTA.
+   - Responsive public landing experience with clear organization attribution.
 
-2. Campaign planning
-   - Create campaign records linked to an event and organization.
-   - Generate a date-aware campaign calendar with milestones and tasks.
-   - Include announcement, educational/value content, instructor introduction, FAQs, countdown, final reminder and post-event follow-up as appropriate.
-   - Adapt frequency to campaign duration, event capacity, audience timezone and organizer preferences.
-   - Support draft, review, approved, paused, completed and cancelled states.
+2. Public lead capture
+   - Name, email and optional phone/WhatsApp capture.
+   - Explicit, optional marketing consent; consent timestamp is stored only when selected.
+   - Leads are attached to the Growth Project and existing organization CRM.
+   - Duplicate email submissions are handled without creating duplicate CRM contacts.
+   - No marketing message is sent by the public form.
 
-3. AI Marketing & Content Studio
-   - Generate captions, email copy, WhatsApp copy, speaker announcements, FAQs, short-video scripts and content outlines.
-   - Generate campaign graphics using existing brand kits, media library and image-generation capabilities.
-   - Produce platform-specific variants and suitable aspect-ratio guidance.
-   - Save generated assets to the existing media library and associate them with campaign/event.
-   - Preserve prompt, version, provider/model and usage/cost metadata where available.
+3. Source attribution and conversion events
+   - Capture UTM source, medium, campaign and content, referrer and landing path.
+   - Record public page views, primary CTA clicks, WhatsApp clicks and lead submissions.
+   - Organization-scoped conversion reporting API for authorized Growth Project managers.
+   - Attribution fields are stored on newly created lead records; duplicate contact records are not overwritten.
 
-4. Review and governance
-   - Allow editing, regeneration, version history and approval.
-   - Require approval before any external publishing or outreach.
-   - Clearly distinguish generated drafts from published content.
-   - Record who approved material changes.
+4. Goal-specific conversion destinations
+   - WhatsApp community projects can expose a direct invite CTA and lead capture.
+   - Training/masterclass projects can link to existing ClassPilot event registration pages; registration, payment and attendee records remain canonical.
+   - Product/service projects can link to an existing checkout or product page; ClassPilot does not claim payment confirmation for an external destination.
+   - Lead-generation and awareness projects use the public project page and CRM capture path.
+
+5. Governance and boundaries
+   - Only active projects with public pages enabled are publicly visible.
+   - Public form submissions are tenant-scoped through the project lookup.
+   - Marketing consent is separate from submitting an enquiry.
+   - No automated WhatsApp message, email, publishing or external action is triggered.
+   - WhatsApp invite-link clicks are measured; verified group membership is not inferred.
 
 ### Acceptance criteria
-- An organizer can create a campaign from an existing event and objective.
-- Generated strategy and schedule are editable, date-aware and timezone-aware.
-- Every campaign task has a due date or an explicit unscheduled state.
-- Generated content uses the correct event facts and organization brand assets.
-- Unsupported claims, invented testimonials and guaranteed growth outcomes are not generated as facts.
-- No content is externally published or sent from this phase.
-- Tenant authorization, versioning, usage accounting and approval history are tested.
+
+- A visitor can open an active project's public page without signing in.
+- A visitor can submit contact details and the lead appears in the correct organization's CRM and Growth Project.
+- Duplicate email submissions do not create duplicate lead records.
+- UTM parameters and landing metadata are preserved for new leads and conversion events.
+- CTA and WhatsApp clicks are distinguished from verified registrations, purchases or group joins.
+- Conversion reporting is restricted to authorized members of the owning organization.
+- Public pages respect project status and public-page visibility settings.
+- Database migrations, Prisma generation, type checks, lint, tests and production build pass.
+- Rate limiting, bot protection and PostgreSQL integration/E2E tests are completed before production exposure.
+
+### Known limitations
+
+- Public forms currently capture leads but do not send confirmation or nurture messages; Phase 10 owns follow-up.
+- Public page analytics are first-party event counts, not unique reach or social-platform impressions.
+- Rate limiting and bot protection remain cross-cutting production requirements.
+- A destination URL is a link-out; external checkout success is not treated as a verified ClassPilot payment.
+- WhatsApp group membership cannot be confirmed from invite-link click data alone.
+- Event registration and payment remain in existing event routes and tables; this phase does not introduce a second checkout implementation.
 
 ### Dependencies
-Existing AI provider abstraction, event model, brand kit, media library, image generation, permissions and audit logging.
+
+Phase 7 Growth Projects, existing CRM, event pages, registration and payment models, organization permissions and audit foundations.
 
 ---
 
