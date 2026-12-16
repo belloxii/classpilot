@@ -7,7 +7,7 @@ type Context={params:Promise<{projectId:string}>};
 export const runtime="nodejs";
 
 const payloadSchema=z.discriminatedUnion("action",[
- z.object({action:z.literal("event"),type:z.enum(["CTA_CLICK","WHATSAPP_CLICK"]),visitorId:z.string().max(80).optional(),utmSource:z.string().max(160).optional(),utmMedium:z.string().max(160).optional(),utmCampaign:z.string().max(160).optional(),utmContent:z.string().max(160).optional(),referrer:z.string().max(1000).optional(),landingPath:z.string().max(1000).optional()}),
+ z.object({action:z.literal("event"),type:z.enum(["PAGE_VIEW","CTA_CLICK","WHATSAPP_CLICK"]),visitorId:z.string().max(80).optional(),utmSource:z.string().max(160).optional(),utmMedium:z.string().max(160).optional(),utmCampaign:z.string().max(160).optional(),utmContent:z.string().max(160).optional(),referrer:z.string().max(1000).optional(),landingPath:z.string().max(1000).optional()}),
  z.object({action:z.literal("lead"),fullName:z.string().trim().min(2).max(120),email:z.email().trim().toLowerCase(),phone:z.string().trim().max(40).optional().nullable(),marketingConsent:z.boolean().default(false),visitorId:z.string().max(80).optional(),utmSource:z.string().max(160).optional(),utmMedium:z.string().max(160).optional(),utmCampaign:z.string().max(160).optional(),utmContent:z.string().max(160).optional(),referrer:z.string().max(1000).optional(),landingPath:z.string().max(1000).optional()})
 ]);
 
