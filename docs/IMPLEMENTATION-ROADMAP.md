@@ -202,28 +202,60 @@ Phase 7 Growth Projects, existing CRM, event pages, registration and payment mod
 
 # Phase 9 — Campaign Studio
 
+**Status:** Implemented in code; database migration and live AI acceptance remain deployment tasks.  
 **Priority:** P1  
-**Goal:** Turn a Growth Project strategy into an editable campaign plan and a set of approved, on-brand assets.
+**Goal:** Turn a Growth Project strategy into an editable campaign and goal-aware marketing assets that an organizer can review and approve.
 
-### Scope
-- Create campaigns under a Growth Project and optionally associate an existing event.
-- Generate date-aware campaign calendars with tasks, milestones, channels and explicit due dates/timezones.
-- Produce goal-specific captions, emails, WhatsApp copy, FAQs, speaker introductions, short-video scripts and landing-page copy.
-- Generate graphics using the existing brand kit, media library and image-generation services.
-- Save campaign content and media in existing organization-owned records; preserve prompts, versions and provider metadata where available.
-- Support draft, review, approved, paused and completed states with approval history.
-- Never publish or send content externally from the Campaign Studio itself.
+### Implemented scope
+
+1. Campaign management
+   - Create and list campaigns under an organization-owned Growth Project.
+   - Store campaign objective, optional start/end dates and lifecycle status.
+   - Keep campaigns tenant-scoped and project-scoped.
+
+2. AI campaign generation
+   - Generate a structured campaign summary and 3–8 draft assets using the configured AI provider.
+   - Select channels from WhatsApp, email, Instagram, Facebook, LinkedIn, X, TikTok, website and offline.
+   - Tailor messages to the project's primary objective, audience, offer, conversion destination and saved strategy.
+   - Include a suggested day offset for each asset, persisted as a proposed schedule date.
+   - Use placeholders for missing prices, dates and details; do not invent claims, testimonials, statistics, scarcity or guarantees.
+   - Enforce a per-user daily generation limit and record provider/model metadata in the campaign strategy and audit log.
+
+3. Asset editing and approval
+   - Persist assets as organization-owned records with channel, format, title, content, CTA, suggested date, status and version.
+   - Edit titles, copy and CTAs.
+   - Saving changed content creates a new draft version and clears prior approval.
+   - Move assets through draft, in-review, approved and archived states.
+   - Record approval actor/time and audit changes.
+   - Approval is an internal review decision only; it does not publish or send content.
+
+4. Organizer experience
+   - Campaign Studio available from each Growth Project.
+   - Create campaigns, generate assets, review copy and approve assets.
+   - Responsive asset cards and editing dialog.
 
 ### Acceptance criteria
-- An organizer can create an editable campaign from a Growth Project.
-- Campaign messages and CTAs match the primary objective and destination.
-- Event details and organization brand assets are grounded in authorized records.
-- Generated assets are editable and versioned.
-- No unsupported claims, invented testimonials or guaranteed outcomes are presented as facts.
-- Approval and tenant permissions are enforced and tested.
+
+- An authorized organization member can create and list campaigns only within their own Growth Project.
+- AI assets are validated before persistence and failures do not create partial campaign assets.
+- Campaign content is tailored to the primary objective and configured destination.
+- All generated content starts as a draft and requires human review.
+- Editing approved content resets it to draft and increments its version.
+- Approval is auditable and does not imply external publication.
+- Tenant isolation, provider failure handling, AI usage limits and all workflow states are tested.
+- Prisma migration, generated client, type checks, lint, tests and production build pass.
+
+### Known limitations
+
+- Campaign asset generation currently produces text content only. Image/graphic generation and brand-kit application are not included in this phase's implementation.
+- Suggested dates are saved as planning metadata; no scheduler or outbound publishing job is created.
+- Campaign approval is internal only. Phase 11 owns provider integrations and actual social publishing.
+- No campaign spend, social reach or engagement metrics are inferred.
+- PostgreSQL integration/E2E tests, distributed rate limiting and live AI provider acceptance remain production requirements.
 
 ### Dependencies
-Phases 7–8, existing AI provider, brand kit, media library, event and CRM models.
+
+Phases 7–8, existing AI provider, organization permissions, Growth Project strategy and audit foundations.
 
 ---
 
