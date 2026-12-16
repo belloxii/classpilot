@@ -7,16 +7,16 @@
 
 ## 1. Product delivery strategy
 
-ClassPilot helps instructors and organisations turn valuable knowledge into learning experiences that build awareness, demonstrate expertise, attract prospective learners, generate leads and grow communities.
+ClassPilot is a goal-driven growth platform. An organisation creates a Growth Project, chooses one primary objective and optional supporting objectives, defines the audience and success target, then receives a strategy tailored to that outcome. Existing events, websites, CRM, content, communications, registration, payment and learning capabilities become reusable tools inside those projects.
 
-The remaining roadmap connects the existing event, website, registration, payment, participant, messaging, learning and CRM capabilities into one coherent growth workflow:
+The remaining roadmap builds on this foundation:
 
-1. Capture genuine interest from public programme pages and campaigns.
-2. Plan campaigns and create approved marketing assets.
-3. Publish and schedule content through supported official integrations.
-4. Follow up with interested people using consent-aware communication.
-5. Measure the funnel using verified first-party and provider data.
-6. Use that evidence to recommend and, where authorised, execute improvements.
+1. Define Growth Projects and generate an editable, evidence-aware strategy.
+2. Build objective-specific conversion experiences and public capture paths.
+3. Plan campaigns and create approved marketing assets.
+4. Publish and schedule content through supported official integrations.
+5. Follow up with interested people using consent-aware communication.
+6. Measure outcomes with verified data and recommend improvements.
 
 The platform supports these outcomes; it must not guarantee leads, registrations, revenue or audience growth.
 
@@ -44,7 +44,7 @@ The platform supports these outcomes; it must not guarantee leads, registrations
 
 | Phase | Name | Primary deliverable | Depends on |
 |---|---|---|---|
-| 7 | Public Lead Capture & Attribution | Public forms, waitlists, QR/campaign links and CRM attribution | Existing public pages, CRM, consent |
+| 7 | Growth Projects & AI Strategy Foundation | Goal-driven projects, objective selection, targets and AI-generated strategy drafts | Existing organization, AI provider, CRM foundations |
 | 8 | AI Growth Planner & Campaign Studio | Event-aware growth plans, campaign calendar and approved assets | Phase 7 data model; existing AI/design services |
 | 9 | Social Publishing & Scheduling | Connected channels, post previews, scheduling and provider-confirmed status | Phase 8 campaigns/assets; durable jobs |
 | 10 | Lead Nurturing & Follow-up | Consent-aware sequences, follow-up tasks and registration recovery | Phase 7 CRM; existing email/WhatsApp adapters; durable jobs |
@@ -55,65 +55,79 @@ Phases 9 and 10 may be developed in parallel after their shared dependencies are
 
 ---
 
-# Phase 7 — Public Lead Capture & Attribution
+# Phase 7 — Growth Projects & AI Strategy Foundation
 
-**Priority:** P0 — implement first  
-**Goal:** Convert interest on published ClassPilot programme pages into permission-aware, attributable CRM records.
+**Status:** Implemented in code; migration and live-provider acceptance remain deployment tasks.  
+**Priority:** P0  
+**Goal:** Make a measurable business or community outcome the organizing unit of ClassPilot.
 
-### Scope
+### Product model
 
-1. Public lead forms
-   - Add configurable interest/lead-capture forms to published programme pages.
-   - Support name, email, phone and a small set of event-specific questions.
-   - Support explicit, clearly worded marketing consent separately from essential event enquiries/registration.
-   - Provide success, validation, closed-event and error states.
-   - Allow organizers to enable/disable capture and configure the form.
+A Growth Project belongs to one organization and has:
+- One primary objective and zero or more supporting objectives.
+- A project name and optional description.
+- A defined target audience and optional offer/value proposition.
+- A primary success metric, optional numeric target and target date.
+- A lifecycle status: draft, active, paused, completed or archived.
+- A saved AI strategy draft with provider/model and generation timestamp metadata.
 
-2. Public capture API
-   - Create a public, event-scoped endpoint that validates the published event and its registration/capture state.
-   - Validate and normalize inputs server-side.
-   - Enforce tenant and event association from trusted server-side records, never from an untrusted organization ID supplied by the browser.
-   - Prevent public callers from reading or modifying CRM records.
-   - Apply rate limits, bot/spam controls, payload limits and safe error responses.
+The first supported objectives are:
+1. Grow a WhatsApp community.
+2. Sell a product or service.
+3. Create awareness.
+4. Generate qualified leads.
+5. Host a training or masterclass.
+6. Build an engaged community.
 
-3. CRM integration
-   - Create or safely update a lead without creating duplicate contacts for case/whitespace variants of the same email.
-   - Preserve source and attribution history instead of overwriting useful original-source information.
-   - Associate a lead with multiple programmes/campaigns where appropriate; evaluate a join model rather than assuming one lead belongs to only one event.
-   - Keep registration/payment records as the authoritative source for confirmed registrations and payments.
-   - Define how an existing registered attendee appears in the CRM pipeline.
+The primary objective determines the main conversion outcome. Supporting objectives can inform the strategy but must not compete with the primary KPI.
 
-4. Attribution
-   - Capture first-touch and latest-touch source where available.
-   - Support UTM source, medium, campaign, content and term; referral code; QR code; landing page and referrer.
-   - Generate campaign-specific links and downloadable/printable QR codes.
-   - Store timestamps and attribution evidence with clear retention rules.
-   - Do not claim attribution when the source is unknown.
+### Implemented scope
 
-5. Organizer experience
-   - Show leads captured by event, source and date.
-   - Show form submissions and consent state in the existing CRM.
-   - Allow authorized users to export records.
-   - Provide a copyable public form link and QR asset.
+1. Growth Project management
+   - Organization-scoped persistent model and database migration.
+   - Create, list, retrieve and update project status/details.
+   - Primary and secondary objective validation.
+   - Target audience, offer, metric, numeric target and target date.
+   - Audit records for project creation, updates and strategy generation.
+   - Permission-gated project management; assistants can view but cannot manage projects.
+
+2. AI Growth Strategy
+   - Generate a structured strategy using the configured server-side AI provider.
+   - Save the strategy against the project for later review and regeneration.
+   - Include positioning, audience insight, value proposition, primary conversion, measurable metrics, channel recommendations, execution phases, required assets, risks and assumptions.
+   - Apply schema validation to model output and safe error handling.
+   - Enforce a per-user daily generation limit.
+   - Treat AI output as a draft: no automatic publishing, messaging, spend or external actions.
+
+3. Goal-aware guardrails
+   - Objective-specific success measures, such as verified purchases, qualified leads, confirmed registrations, qualified reach or active community members.
+   - For WhatsApp growth, distinguish invite-link clicks, explicit opt-ins and verified joins.
+   - Do not claim access to private group membership unless a supported integration verifies it.
+   - Never guarantee reach, leads, sales, registrations or community growth.
+
+4. Organizer experience
+   - Growth workspace at `/dashboard/growth`.
+   - Objective selection, supporting goals, audience and offer brief, target metric, target value and target date.
+   - Project list, status updates, AI strategy generation and strategy review.
 
 ### Acceptance criteria
-- A visitor can submit a valid form on a published event page and the lead appears in the correct organization's CRM.
-- Draft, unpublished, cancelled or otherwise ineligible events cannot accept public leads.
-- Duplicate submissions do not create duplicate contacts; repeated submissions preserve event/source history according to documented rules.
-- Marketing consent is explicit, timestamped and independently revocable.
-- Opted-out contacts are not silently re-subscribed by another form submission.
-- Tenant isolation, abuse controls, validation and audit logging are tested.
-- Attribution survives from campaign link/QR visit through CRM capture.
-- Tests cover valid/invalid submissions, duplicates, consent, closed events, spam/rate limits and cross-tenant attempts.
 
-### Out of scope
-- Automated marketing sequences.
-- Social network publishing.
-- AI lead scoring.
-- Third-party contact enrichment or scraping.
+- An authorized organization member can create and manage a Growth Project.
+- Project records and all reads/writes are scoped to the active organization.
+- Exactly one primary objective is required; it cannot also appear as a secondary objective.
+- Assistants without `manage_growth` cannot create, update or generate strategies.
+- AI output is validated before persistence and failures do not overwrite an existing valid strategy.
+- Strategy generation is auditable and subject to a daily per-user limit.
+- No external action is executed by strategy generation.
+- WhatsApp metrics and all other objective-specific metrics are described honestly.
+- Prisma migration, generated client, unit/integration tests, type checks, lint and production build pass before release.
 
-### Implementation notes
-Inspect the current Prisma Lead model, public event-page renderer, registration endpoint, permission helpers, audit-log conventions and existing rate-limit patterns before changing architecture. Reuse existing components and avoid creating a second contact or registration source of truth.
+### Known acceptance limitations
+
+- The database migration must be applied in the target environment before the workspace can use the new model.
+- Live AI strategy generation requires valid AI provider credentials and provider acceptance testing.
+- PostgreSQL-backed integration/E2E coverage, distributed rate limiting and operational monitoring remain part of the cross-cutting production-readiness track.
+- Existing leads, events, campaigns and content are not yet linked to Growth Projects; their association is implemented in the next goal-specific workflow phases.
 
 ---
 
@@ -409,8 +423,8 @@ A phase is complete only when:
 - Known limitations are recorded.
 - No production deployment occurs without explicit approval.
 
-## 7. Recommended first implementation milestone
+## 7. Recommended next implementation milestone
 
-Start with **Phase 7A: public lead capture on published programme pages**. Before coding, inspect the current event-page schema and renderer, Lead model and migration, registration flow, permission/audit helpers and any existing abuse-control utilities. Then finalise the contact-to-event association and attribution schema, implement the public capture endpoint and form, connect it to the existing CRM, and add focused integration tests.
+Proceed with **Phase 8: Goal-specific conversion experiences**. Define how a Growth Project connects to existing events, public pages, forms, checkout and CRM records. Implement the conversion path for each objective without duplicating canonical contacts, registrations or payments. Public lead capture, QR/source attribution and WhatsApp community funnels belong in this phase as reusable capabilities selected by the project's primary objective.
 
 This milestone creates the foundation for campaign attribution, nurturing and analytics without prematurely building social publishing or autonomous AI actions.
