@@ -91,6 +91,27 @@ enum GrowthCampaignStatus {
   ARCHIVED
 }
 
+enum NurtureSequenceStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  ARCHIVED
+}
+
+enum NurtureEnrollmentStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+  UNSUBSCRIBED
+  FAILED
+}
+
+enum FollowUpTaskStatus {
+  OPEN
+  COMPLETED
+  CANCELLED
+}
+
 enum GrowthAssetStatus {
   DRAFT
   IN_REVIEW
@@ -135,6 +156,9 @@ model User {
   growthProjects GrowthProject[] @relation("GrowthProjectCreator")
   growthCampaigns GrowthCampaign[] @relation("GrowthCampaignCreator")
   growthCampaignAssets GrowthCampaignAsset[] @relation("GrowthCampaignAssetCreator")
+  nurtureSequences NurtureSequence[] @relation("NurtureSequenceCreator")
+  followUpTasksAssigned FollowUpTask[] @relation("FollowUpTaskAssignee")
+  followUpTasksCreated FollowUpTask[] @relation("FollowUpTaskCreator")
 }
 
 model Session {
@@ -176,6 +200,9 @@ model Organization {
   growthConversionEvents GrowthConversionEvent[]
   growthCampaigns GrowthCampaign[]
   growthCampaignAssets GrowthCampaignAsset[]
+  nurtureSequences NurtureSequence[]
+  nurtureEnrollments NurtureEnrollment[]
+  followUpTasks FollowUpTask[]
 }
 
 model Membership {
@@ -758,6 +785,7 @@ model GrowthProject {
   leads               Lead[]
   conversionEvents    GrowthConversionEvent[]
   campaigns            GrowthCampaign[]
+  nurtureSequences     NurtureSequence[]
   createdAt           DateTime            @default(now())
   updatedAt           DateTime            @updatedAt
   organization        Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
@@ -838,4 +866,64 @@ model GrowthCampaignAsset {
   createdBy      User             @relation("GrowthCampaignAssetCreator", fields: [createdById], references: [id], onDelete: Cascade)
   campaign      GrowthCampaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
   @@index([organizationId, campaignId, status, scheduledFor])
+}
+
+
+model NurtureSequence {
+  id             String                @id @default(cuid())
+  organizationId String
+  growthProjectId String
+  createdById    String
+  name           String
+  description    String?               @db.Text
+  status         NurtureSequenceStatus @default(DRAFT)
+  steps          Json
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+  organization   Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  growthProject  GrowthProject         @relation(fields: [growthProjectId], references: [id], onDelete: Cascade)
+  createdBy      User                  @relation("NurtureSequenceCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  enrollments    NurtureEnrollment[]
+  @@index([organizationId, growthProjectId, status])
+}
+
+model NurtureEnrollment {
+  id             String                   @id @default(cuid())
+  organizationId String
+  sequenceId     String
+  leadId         String
+  status         NurtureEnrollmentStatus  @default(ACTIVE)
+  currentStep    Int                      @default(0)
+  nextRunAt      DateTime?
+  lastRunAt      DateTime?
+  completedAt    DateTime?
+  createdAt      DateTime                 @default(now())
+  updatedAt      DateTime                 @updatedAt
+  organization   Organization             @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  sequence       NurtureSequence          @relation(fields: [sequenceId], references: [id], onDelete: Cascade)
+  lead           Lead                     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  @@unique([sequenceId, leadId])
+  @@index([organizationId, status, nextRunAt])
+  @@index([leadId, status])
+}
+
+model FollowUpTask {
+  id             String             @id @default(cuid())
+  organizationId String
+  leadId         String
+  createdById    String
+  assignedToId   String?
+  title          String
+  notes          String?            @db.Text
+  dueAt          DateTime?
+  status         FollowUpTaskStatus @default(OPEN)
+  completedAt    DateTime?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  organization   Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  lead           Lead               @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  createdBy      User               @relation("FollowUpTaskCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  assignedTo     User?              @relation("FollowUpTaskAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  @@index([organizationId, status, dueAt])
+  @@index([leadId, status])
 }
