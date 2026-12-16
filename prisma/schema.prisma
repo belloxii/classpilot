@@ -144,6 +144,8 @@ model Organization {
   learningModules LearningModule[]
   leads Lead[]
   growthProjects GrowthProject[]
+  growthConversionEvents GrowthConversionEvent[]
+  growthConversionEvents GrowthConversionEvent[]
 }
 
 model Membership {
@@ -685,6 +687,13 @@ model Lead {
   updatedAt        DateTime   @updatedAt
   organization     Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   event            Event?     @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  growthProjectId  String?
+  growthProject    GrowthProject? @relation(fields: [growthProjectId], references: [id], onDelete: SetNull)
+  utmSource        String?
+  utmMedium        String?
+  utmCampaign      String?
+  utmContent       String?
+  landingPath      String?
 
   @@unique([organizationId, email])
   @@index([organizationId, status, createdAt])
@@ -710,6 +719,13 @@ model GrowthProject {
   strategyGeneratedAt DateTime?
   strategyProvider    String?
   strategyModel       String?
+  publicPageEnabled   Boolean             @default(true)
+  whatsappJoinUrl     String?             @db.Text
+  conversionHeadline  String?
+  conversionDescription String?           @db.Text
+  conversionCta       String?
+  leads               Lead[]
+  conversionEvents    GrowthConversionEvent[]
   createdAt           DateTime            @default(now())
   updatedAt           DateTime            @updatedAt
   organization        Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
@@ -717,4 +733,33 @@ model GrowthProject {
 
   @@index([organizationId, status, updatedAt])
   @@index([createdById, createdAt])
+}
+
+
+enum GrowthConversionEventType {
+  PAGE_VIEW
+  CTA_CLICK
+  WHATSAPP_CLICK
+  LEAD_SUBMITTED
+}
+
+model GrowthConversionEvent {
+  id             String                    @id @default(cuid())
+  organizationId String
+  growthProjectId String
+  type           GrowthConversionEventType
+  visitorId      String?
+  source         String?
+  medium         String?
+  campaign       String?
+  content        String?
+  referrer       String?                   @db.Text
+  landingPath    String?
+  metadata       Json?
+  createdAt      DateTime                  @default(now())
+  organization   Organization              @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  growthProject  GrowthProject             @relation(fields: [growthProjectId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, growthProjectId, type, createdAt])
+  @@index([growthProjectId, visitorId, createdAt])
 }
