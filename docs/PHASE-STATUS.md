@@ -77,13 +77,24 @@ Last updated: 2026-12-16
 - AI answers are grounded in published lessons but provider credentials, live model behavior and cost controls require deployment acceptance tests.
 
 
+## Phase 7 implementation — Growth Projects & AI Strategy Foundation
+- [x] Organization-scoped Growth Project model with one primary objective, optional secondary objectives, audience, offer, success metric, target and lifecycle status.
+- [x] Prisma migration for Growth Projects and objective/status enums.
+- [x] Tenant-authorized create/list/retrieve/update APIs and `manage_growth` permission.
+- [x] Audit logging for project creation, updates and strategy generation.
+- [x] Goal-driven workspace at `/dashboard/growth` with objective selection, supporting goals, audience/offer brief, target metric, target value and target date.
+- [x] AI strategy generation and persistence with validated structured output, per-user daily generation limit and provider metadata.
+- [x] Strategy sections for positioning, audience insight, value proposition, primary conversion, success metrics, channels, execution phases, assets, risks and assumptions.
+- [x] Goal-specific guardrails, including honest distinction between WhatsApp invite-link clicks, opt-ins and verified joins.
+- [ ] Apply the Prisma migration in the target database and run live AI provider acceptance tests.
+- [ ] PostgreSQL-backed integration/E2E coverage, distributed rate limiting and production monitoring remain cross-cutting release requirements.
+
 ## Remaining implementation roadmap
-- [ ] Phase 7: Public lead capture and attribution.
-- [ ] Phase 8: AI Growth Planner and Campaign Studio.
-- [ ] Phase 9: Social publishing and scheduling.
+- [ ] Phase 8: Goal-specific conversion experiences, public capture and attribution.
+- [ ] Phase 9: Campaign Studio, content generation and distribution.
 - [ ] Phase 10: Consent-aware lead nurturing and follow-up.
-- [ ] Phase 11: Growth analytics and reporting.
-- [ ] Phase 12: Growth intelligence and agentic optimisation.
+- [ ] Phase 11: Social publishing and scheduling.
+- [ ] Phase 12: Goal-specific analytics and growth optimisation.
 - [ ] Cross-cutting production-readiness track: PostgreSQL integration/E2E, security/account lifecycle, provider acceptance, backups, monitoring and durable jobs.
 - Detailed scope, dependencies, acceptance criteria and release gates: [Implementation Roadmap](IMPLEMENTATION-ROADMAP.md).
 
