@@ -1,0 +1,416 @@
+# ClassPilot AI — Implementation Roadmap
+
+**Status:** Ready for phased implementation  
+**Last updated:** 2026-12-16  
+**Baseline:** Phases 0–6 and the learner lead CRM foundation are merged into `main`.  
+**Delivery rule:** Implement and verify each phase before starting dependent work. Merge completed work directly into `main` unless a separate branch is explicitly requested. Do not deploy to production without approval.
+
+## 1. Product delivery strategy
+
+ClassPilot helps instructors and organisations turn valuable knowledge into learning experiences that build awareness, demonstrate expertise, attract prospective learners, generate leads and grow communities.
+
+The remaining roadmap connects the existing event, website, registration, payment, participant, messaging, learning and CRM capabilities into one coherent growth workflow:
+
+1. Capture genuine interest from public programme pages and campaigns.
+2. Plan campaigns and create approved marketing assets.
+3. Publish and schedule content through supported official integrations.
+4. Follow up with interested people using consent-aware communication.
+5. Measure the funnel using verified first-party and provider data.
+6. Use that evidence to recommend and, where authorised, execute improvements.
+
+The platform supports these outcomes; it must not guarantee leads, registrations, revenue or audience growth.
+
+## 2. Current baseline
+
+### Already implemented
+- Multi-tenant identity, organisations, roles and permissions.
+- Event and programme management foundations.
+- AI learning-content generation and versioning.
+- Brand kits, media library, image generation and public event pages.
+- Registration, ticket tiers, capacity, coupons and Paystack payment workflows.
+- Email and WhatsApp template adapters, notification logs and session reminders.
+- Learning modules, learner portal, assignments, quizzes and grounded Teaching Assistant.
+- Organization-scoped learner CRM foundation: manual lead creation, search/filter, pipeline status, notes, event association and consent fields.
+
+### Important limitations in the baseline
+- CRM leads are currently entered manually; public lead capture and campaign attribution are not yet complete.
+- Lead records currently have a single optional event association; review whether a contact-to-many-events relationship is required before expanding capture.
+- CRM list pagination and duplicate-contact merge workflows need attention as volume grows.
+- Existing campaign/message foundations do not amount to a complete marketing campaign planner, durable nurture engine or social publishing system.
+- Reminder endpoints depend on an external scheduler; they are not a durable general-purpose job queue.
+- Live provider acceptance and PostgreSQL-backed integration/E2E testing remain outstanding.
+
+## 3. Phase sequence at a glance
+
+| Phase | Name | Primary deliverable | Depends on |
+|---|---|---|---|
+| 7 | Public Lead Capture & Attribution | Public forms, waitlists, QR/campaign links and CRM attribution | Existing public pages, CRM, consent |
+| 8 | AI Growth Planner & Campaign Studio | Event-aware growth plans, campaign calendar and approved assets | Phase 7 data model; existing AI/design services |
+| 9 | Social Publishing & Scheduling | Connected channels, post previews, scheduling and provider-confirmed status | Phase 8 campaigns/assets; durable jobs |
+| 10 | Lead Nurturing & Follow-up | Consent-aware sequences, follow-up tasks and registration recovery | Phase 7 CRM; existing email/WhatsApp adapters; durable jobs |
+| 11 | Growth Analytics & Reporting | Funnel, attribution and channel performance reporting | Phases 7–10 data |
+| 12 | Growth Intelligence & Agentic Optimisation | Evidence-based recommendations and policy-bounded execution | Reliable analytics and audited integrations |
+
+Phases 9 and 10 may be developed in parallel after their shared dependencies are ready, but both depend on the campaign and CRM foundations. Phase 11 should not report metrics that have not been instrumented. Phase 12 comes last because it depends on trustworthy data and stable execution controls.
+
+---
+
+# Phase 7 — Public Lead Capture & Attribution
+
+**Priority:** P0 — implement first  
+**Goal:** Convert interest on published ClassPilot programme pages into permission-aware, attributable CRM records.
+
+### Scope
+
+1. Public lead forms
+   - Add configurable interest/lead-capture forms to published programme pages.
+   - Support name, email, phone and a small set of event-specific questions.
+   - Support explicit, clearly worded marketing consent separately from essential event enquiries/registration.
+   - Provide success, validation, closed-event and error states.
+   - Allow organizers to enable/disable capture and configure the form.
+
+2. Public capture API
+   - Create a public, event-scoped endpoint that validates the published event and its registration/capture state.
+   - Validate and normalize inputs server-side.
+   - Enforce tenant and event association from trusted server-side records, never from an untrusted organization ID supplied by the browser.
+   - Prevent public callers from reading or modifying CRM records.
+   - Apply rate limits, bot/spam controls, payload limits and safe error responses.
+
+3. CRM integration
+   - Create or safely update a lead without creating duplicate contacts for case/whitespace variants of the same email.
+   - Preserve source and attribution history instead of overwriting useful original-source information.
+   - Associate a lead with multiple programmes/campaigns where appropriate; evaluate a join model rather than assuming one lead belongs to only one event.
+   - Keep registration/payment records as the authoritative source for confirmed registrations and payments.
+   - Define how an existing registered attendee appears in the CRM pipeline.
+
+4. Attribution
+   - Capture first-touch and latest-touch source where available.
+   - Support UTM source, medium, campaign, content and term; referral code; QR code; landing page and referrer.
+   - Generate campaign-specific links and downloadable/printable QR codes.
+   - Store timestamps and attribution evidence with clear retention rules.
+   - Do not claim attribution when the source is unknown.
+
+5. Organizer experience
+   - Show leads captured by event, source and date.
+   - Show form submissions and consent state in the existing CRM.
+   - Allow authorized users to export records.
+   - Provide a copyable public form link and QR asset.
+
+### Acceptance criteria
+- A visitor can submit a valid form on a published event page and the lead appears in the correct organization's CRM.
+- Draft, unpublished, cancelled or otherwise ineligible events cannot accept public leads.
+- Duplicate submissions do not create duplicate contacts; repeated submissions preserve event/source history according to documented rules.
+- Marketing consent is explicit, timestamped and independently revocable.
+- Opted-out contacts are not silently re-subscribed by another form submission.
+- Tenant isolation, abuse controls, validation and audit logging are tested.
+- Attribution survives from campaign link/QR visit through CRM capture.
+- Tests cover valid/invalid submissions, duplicates, consent, closed events, spam/rate limits and cross-tenant attempts.
+
+### Out of scope
+- Automated marketing sequences.
+- Social network publishing.
+- AI lead scoring.
+- Third-party contact enrichment or scraping.
+
+### Implementation notes
+Inspect the current Prisma Lead model, public event-page renderer, registration endpoint, permission helpers, audit-log conventions and existing rate-limit patterns before changing architecture. Reuse existing components and avoid creating a second contact or registration source of truth.
+
+---
+
+# Phase 8 — AI Growth Planner & Campaign Studio
+
+**Priority:** P1  
+**Goal:** Turn an event and a measurable growth objective into an editable, actionable campaign with on-brand assets.
+
+### Scope
+
+1. Growth brief
+   - Event-aware assistant with access only to authorized organization/event context.
+   - Capture objective, audience, target outcome, budget (optional), channels, campaign window, timezone and constraints.
+   - Identify missing information and label assumptions.
+   - Generate audience personas, positioning, key messages, objections and channel recommendations.
+
+2. Campaign planning
+   - Create campaign records linked to an event and organization.
+   - Generate a date-aware campaign calendar with milestones and tasks.
+   - Include announcement, educational/value content, instructor introduction, FAQs, countdown, final reminder and post-event follow-up as appropriate.
+   - Adapt frequency to campaign duration, event capacity, audience timezone and organizer preferences.
+   - Support draft, review, approved, paused, completed and cancelled states.
+
+3. AI Marketing & Content Studio
+   - Generate captions, email copy, WhatsApp copy, speaker announcements, FAQs, short-video scripts and content outlines.
+   - Generate campaign graphics using existing brand kits, media library and image-generation capabilities.
+   - Produce platform-specific variants and suitable aspect-ratio guidance.
+   - Save generated assets to the existing media library and associate them with campaign/event.
+   - Preserve prompt, version, provider/model and usage/cost metadata where available.
+
+4. Review and governance
+   - Allow editing, regeneration, version history and approval.
+   - Require approval before any external publishing or outreach.
+   - Clearly distinguish generated drafts from published content.
+   - Record who approved material changes.
+
+### Acceptance criteria
+- An organizer can create a campaign from an existing event and objective.
+- Generated strategy and schedule are editable, date-aware and timezone-aware.
+- Every campaign task has a due date or an explicit unscheduled state.
+- Generated content uses the correct event facts and organization brand assets.
+- Unsupported claims, invented testimonials and guaranteed growth outcomes are not generated as facts.
+- No content is externally published or sent from this phase.
+- Tenant authorization, versioning, usage accounting and approval history are tested.
+
+### Dependencies
+Existing AI provider abstraction, event model, brand kit, media library, image generation, permissions and audit logging.
+
+---
+
+# Phase 9 — Social Publishing & Scheduling
+
+**Priority:** P1  
+**Goal:** Publish approved campaign content to social channels using supported official APIs.
+
+### Scope
+
+1. Provider feasibility and integration design
+   - Select initial platforms based on target-user value and current official API eligibility.
+   - Verify current API permissions, account types, content formats, review requirements, publishing limits and webhook support before implementation.
+   - Do not promise unsupported features or use browser automation, scraping or unofficial session access.
+
+2. Account connections
+   - OAuth connection with least-privilege scopes.
+   - Secure server-side token storage, refresh, revocation and reconnection.
+   - Show connection health and required permissions.
+
+3. Post composition
+   - Select campaign assets and channel-specific copy.
+   - Preview supported formats before scheduling.
+   - Validate media, text length and provider constraints.
+   - Allow per-channel edits and approval.
+
+4. Scheduling and publishing
+   - Schedule using explicit timezone and store canonical timestamps.
+   - Use durable background jobs, idempotency keys, bounded retries and dead-letter handling.
+   - Detect duplicate posts, schedule collisions and excessive frequency.
+   - Support cancel/reschedule where provider APIs allow.
+   - Distinguish draft, awaiting approval, scheduled, processing, published, failed and cancelled.
+   - Mark published only after provider confirmation.
+
+5. Reporting
+   - Record provider post IDs, timestamps, status and error details.
+   - Ingest only metrics available through authorized APIs.
+
+### Acceptance criteria
+- An authorized user can connect and revoke an eligible social account.
+- Only approved content can enter the publishing queue.
+- Scheduled jobs execute once logically, even when retries occur.
+- Provider failures are visible and recoverable.
+- UI status matches provider-confirmed state.
+- Token security, permissions, tenant isolation, timezone handling and retry behavior are tested.
+- Unsupported platforms offer an honest manual export/reminder workflow rather than a fake integration.
+
+### Dependencies
+Phase 8 campaign/assets/approval model, provider-specific API verification, secure integration storage and durable background jobs.
+
+---
+
+# Phase 10 — Lead Nurturing & Follow-up
+
+**Priority:** P1  
+**Goal:** Help organizers follow up with interested people and registered learners through permitted, relevant communications.
+
+### Scope
+
+1. Follow-up task management
+   - Assign lead follow-up tasks to authorized team members.
+   - Track due date, owner, status, notes and activity history.
+   - Suggest next actions without automatically contacting a person.
+
+2. Consent-aware sequences
+   - Create event-specific email and WhatsApp sequences.
+   - Support triggers such as new lead, registration started, payment confirmed, event approaching, attendance recorded and event completed.
+   - Apply channel-specific consent, approved WhatsApp templates, messaging windows, opt-outs, suppression lists, frequency caps and quiet hours.
+   - Separate transactional messages from marketing messages.
+
+3. Durable delivery orchestration
+   - Use persistent jobs with idempotency, retry policies, delivery logs and dead-letter handling.
+   - Handle provider webhooks and delivery states where supported.
+   - Make pause, resume, cancel and unsubscribe behavior reliable.
+   - Prevent duplicate or stale messages when an event is postponed, cancelled or a contact opts out.
+
+4. Conversion workflows
+   - Registration-started follow-up only where lawful and consented.
+   - Event reminders and practical joining information.
+   - Post-event feedback, resources and next-programme invitations.
+   - Human handoff for institutional/corporate prospects.
+
+### Acceptance criteria
+- Marketing messages are never sent without the required channel consent.
+- Opt-out/suppression takes effect before the next queued send.
+- WhatsApp sends use approved templates and permitted messaging windows.
+- Jobs are idempotent and retry safely without duplicate messages.
+- Event changes invalidate or recalculate affected scheduled messages.
+- Delivery status is distinguished from queued/accepted status.
+- Every sequence has an owner, audit history, pause and stop controls.
+- Tests cover consent changes, opt-outs, retries, timezones, event cancellation and provider failure.
+
+### Dependencies
+Phase 7 CRM/consent/attribution, Phase 8 campaign model, existing Resend and WhatsApp adapters, provider webhooks and durable job infrastructure.
+
+---
+
+# Phase 11 — Growth Analytics & Reporting
+
+**Priority:** P1  
+**Goal:** Show organizers what is working across the visitor-to-learner journey using verified data.
+
+### Scope
+
+1. Funnel analytics
+   - Public page views where reliably instrumented.
+   - Form submissions and leads.
+   - Registration starts and completions.
+   - Verified payments and refunds.
+   - Attendance, learning progress and completion.
+
+2. Attribution and segmentation
+   - Break down leads and conversions by source, medium, campaign, content and event.
+   - Document first-touch, last-touch or other attribution rules.
+   - Handle unknown/direct traffic honestly.
+   - Prevent double counting across repeated events and duplicate submissions.
+
+3. Campaign/channel reporting
+   - Publishing outcomes and available channel engagement metrics.
+   - Email/WhatsApp send, delivery and engagement metrics where provider APIs expose them.
+   - Conversion rates with explicit denominators and date windows.
+   - Compare campaign performance over time.
+
+4. Reporting experience
+   - Event and organization-level dashboards.
+   - Date filters, source filters and downloadable reports.
+   - Explain missing data and provider limitations.
+   - AI-generated summaries must link conclusions to measured data.
+
+### Acceptance criteria
+- Every displayed metric has a documented definition, source and time window.
+- Payments use verified payment records, not browser redirects.
+- Unknown or unavailable metrics are not displayed as zero.
+- Attribution rules are consistent and documented.
+- Funnel totals reconcile with underlying event, lead, registration and payment records.
+- Tenant isolation and aggregation correctness are tested.
+- ROI and cost-per-lead are shown only when verified spend and revenue inputs exist.
+
+### Dependencies
+Reliable instrumentation from Phases 7–10, registration/payment/attendance records, provider metrics and analytics data model.
+
+---
+
+# Phase 12 — Growth Intelligence & Agentic Optimisation
+
+**Priority:** P2 — only after reliable data exists  
+**Goal:** Turn observed performance into transparent recommendations and carefully controlled actions.
+
+### Scope
+
+1. Campaign diagnosis
+   - Identify funnel drop-offs and underperforming content using measured data.
+   - Explain evidence, confidence, assumptions and data gaps.
+   - Compare performance against the organization's own history before using external benchmarks.
+
+2. Recommendations
+   - Suggest audience, message, channel, content and schedule improvements.
+   - Recommend follow-up tasks and campaign adjustments.
+   - Explain expected trade-offs without guaranteeing outcomes.
+
+3. Conversational agent
+   - Answer questions using authorized event, CRM, campaign and analytics data.
+   - Create draft plans and assets.
+   - Show proposed actions and their impact before execution.
+
+4. Policy-bounded execution
+   - Require approval for external publishing, outreach, spend and material changes.
+   - Permit only narrowly scoped automatic actions explicitly enabled by an organization.
+   - Maintain action logs, approval records, rollback/cancel controls and failure reporting.
+
+### Acceptance criteria
+- Every recommendation cites the underlying first-party metrics or research evidence.
+- The agent distinguishes suggestions, queued actions and provider-confirmed outcomes.
+- Consequential actions require authorized approval.
+- Agent actions respect role permissions, tenant boundaries, consent and organization policies.
+- Every action is auditable and can be stopped where technically possible.
+- Evaluation tests cover prompt injection, incorrect context, stale data, permission bypass and unsafe actions.
+
+### Dependencies
+Completed Phases 7–11, trustworthy analytics, stable provider integrations, durable jobs, action approval and audit infrastructure.
+
+---
+
+## 4. Cross-cutting production-readiness track
+
+These items are not deferred until the end. Each release must satisfy the controls relevant to the feature being shipped.
+
+### R0 — Data and test foundation
+- Provision a PostgreSQL test environment and run migrations in CI.
+- Add repository/service integration tests and browser-level E2E tests for critical flows.
+- Test tenant isolation, role permissions, concurrent updates and database constraints.
+- Add migration safety checks and a documented rollback/recovery procedure.
+
+### R1 — Security and account lifecycle
+- Complete email verification and password reset.
+- Review session expiry, rotation, revocation and logout behavior.
+- Enforce browser Origin/CSRF protections for cookie-authenticated mutations.
+- Apply distributed rate limits to authentication, AI, public forms and messaging endpoints.
+- Review upload validation, access control, secrets handling and dependency vulnerabilities.
+- Implement account export/deletion and retention workflows where required.
+
+### R2 — Provider and payment acceptance
+- Run live acceptance tests for Paystack, Resend, WhatsApp and AI/image providers using controlled test accounts.
+- Verify webhook signatures, idempotency, retry behavior and reconciliation.
+- Validate refund and receipt workflows.
+- Confirm WhatsApp template approval and opt-out behavior.
+- Document provider limits, operational ownership and failure handling.
+
+### R3 — Operations and reliability
+- Add structured logs, correlation IDs, error monitoring and actionable alerts.
+- Validate database/media backups and perform a restore exercise.
+- Add durable queue monitoring, retry and dead-letter operations before scheduled publishing/nurturing.
+- Establish usage quotas, AI cost visibility and provider spend controls.
+- Document incident response and support procedures.
+
+### Release gate
+A phase is not production-ready solely because TypeScript, lint, unit tests and a build pass. The release checklist must include relevant database integration tests, authorization/tenant-isolation tests, provider acceptance tests, operational checks and documented known limitations.
+
+---
+
+## 5. Shared technical decisions
+
+1. **Preserve the modular monolith.** Do not introduce microservices without demonstrated scaling or ownership need.
+2. **Reuse canonical records.** Events, registrations, payments, leads, media and messages must not be duplicated by growth features.
+3. **Tenant-scope everything.** Apply organization scoping to queries, writes, files, jobs, caches, metrics and webhooks.
+4. **Use durable jobs for external work.** Publishing, nurture, scheduled messages and analytics ingestion need persistent state, idempotency, bounded retries and dead-letter handling.
+5. **Treat consent as enforceable state.** Check it at scheduling and immediately before sending.
+6. **Require human approval for consequential actions.** AI may prepare and recommend; it must not silently publish, message, spend or alter live campaigns.
+7. **Use official provider APIs.** Verify current capabilities before selecting or promising an integration.
+8. **Instrument before analysing.** Never invent metrics or infer missing provider data as zero.
+9. **Version AI outputs.** Preserve approved content and make regeneration reversible.
+10. **Keep costs visible.** Track AI usage and provider costs by organization where available.
+
+## 6. Definition of done for every phase
+
+A phase is complete only when:
+- Scope and acceptance criteria are implemented in the real application.
+- UI actions connect to working APIs and persistent data.
+- Authorization and tenant isolation are verified.
+- Loading, empty, validation, success and failure states are handled.
+- Unit and relevant integration/E2E tests pass.
+- Prisma migrations and generated client are consistent.
+- Lint, type checks and production build pass.
+- Documentation and phase status are updated.
+- CI on the merged `main` commit is checked and reported.
+- Known limitations are recorded.
+- No production deployment occurs without explicit approval.
+
+## 7. Recommended first implementation milestone
+
+Start with **Phase 7A: public lead capture on published programme pages**. Before coding, inspect the current event-page schema and renderer, Lead model and migration, registration flow, permission/audit helpers and any existing abuse-control utilities. Then finalise the contact-to-event association and attribution schema, implement the public capture endpoint and form, connect it to the existing CRM, and add focused integration tests.
+
+This milestone creates the foundation for campaign attribution, nurturing and analytics without prematurely building social publishing or autonomous AI actions.
