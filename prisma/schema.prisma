@@ -83,6 +83,33 @@ enum GrowthProjectStatus {
   ARCHIVED
 }
 
+enum GrowthCampaignStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  COMPLETED
+  ARCHIVED
+}
+
+enum GrowthAssetStatus {
+  DRAFT
+  IN_REVIEW
+  APPROVED
+  ARCHIVED
+}
+
+enum GrowthChannel {
+  WHATSAPP
+  EMAIL
+  INSTAGRAM
+  FACEBOOK
+  LINKEDIN
+  X
+  TIKTOK
+  WEBSITE
+  OFFLINE
+}
+
 enum CouponDiscountType {
   PERCENTAGE
   FIXED
@@ -145,6 +172,8 @@ model Organization {
   leads Lead[]
   growthProjects GrowthProject[]
   growthConversionEvents GrowthConversionEvent[]
+  growthCampaigns GrowthCampaign[]
+  growthCampaignAssets GrowthCampaignAsset[]
 }
 
 model Membership {
@@ -726,6 +755,7 @@ model GrowthProject {
   conversionCta       String?
   leads               Lead[]
   conversionEvents    GrowthConversionEvent[]
+  campaigns            GrowthCampaign[]
   createdAt           DateTime            @default(now())
   updatedAt           DateTime            @updatedAt
   organization        Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
@@ -762,4 +792,46 @@ model GrowthConversionEvent {
 
   @@index([organizationId, growthProjectId, type, createdAt])
   @@index([growthProjectId, visitorId, createdAt])
+}
+
+
+model GrowthCampaign {
+  id             String               @id @default(cuid())
+  organizationId String
+  growthProjectId String
+  createdById    String
+  name           String
+  objective      String               @db.Text
+  status         GrowthCampaignStatus @default(DRAFT)
+  startsAt       DateTime?
+  endsAt         DateTime?
+  strategy       Json?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  organization   Organization         @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  growthProject  GrowthProject        @relation(fields: [growthProjectId], references: [id], onDelete: Cascade)
+  assets         GrowthCampaignAsset[]
+  @@index([organizationId, growthProjectId, status, updatedAt])
+}
+
+model GrowthCampaignAsset {
+  id             String           @id @default(cuid())
+  organizationId String
+  campaignId     String
+  createdById    String
+  channel        GrowthChannel
+  format         String
+  title          String
+  content        String           @db.Text
+  callToAction   String?
+  scheduledFor   DateTime?
+  status         GrowthAssetStatus @default(DRAFT)
+  version        Int              @default(1)
+  approvedAt     DateTime?
+  approvedById   String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  campaign      GrowthCampaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  @@index([organizationId, campaignId, status, scheduledFor])
 }
