@@ -15,13 +15,19 @@ export async function POST(request:Request){
   const activeSequence=await db.nurtureSequence.findFirst({where:{id:enrollment.sequenceId,status:"ACTIVE"},select:{id:true}});
   if(!activeSequence){await db.nurtureEnrollment.update({where:{id:enrollment.id},data:{nextRunAt:new Date(Date.now()+60*60*1000)}});continue;}
   const lead=enrollment.lead;
-  if(!lead.marketingConsent||!lead.consentAt||lead.optedOutAt||lead.status==="OPTED_OUT"){
+  if(lead.optedOutAt||lead.status==="OPTED_OUT"){
    await db.nurtureEnrollment.update({where:{id:enrollment.id},data:{status:"UNSUBSCRIBED",nextRunAt:null}});
    skipped++;continue;
   }
   const steps=enrollment.sequence.steps as Step[];
   const step=steps[enrollment.currentStep];
   if(!step){await db.nurtureEnrollment.update({where:{id:enrollment.id},data:{status:"COMPLETED",completedAt:new Date(),nextRunAt:null}});continue;}
+  const lacksConsent=step.channel==="EMAIL"?(!lead.marketingConsent||!lead.consentAt):(!lead.phone||!lead.whatsappMarketingConsent||!lead.whatsappConsentAt);
+  if(lacksConsent){
+   const nextIndex=enrollment.currentStep+1,next=steps[nextIndex];
+   await db.nurtureEnrollment.update({where:{id:enrollment.id},data:{currentStep:nextIndex,lastRunAt:new Date(),status:next?"ACTIVE":"COMPLETED",completedAt:next?null:new Date(),nextRunAt:next?new Date(Date.now()+next.delayHours*60*60*1000):null}});
+   skipped++;continue;
+  }
   if(step.channel==="WHATSAPP"&&(!lead.phone||!lead.whatsappMarketingConsent||!lead.whatsappConsentAt)){
    const nextIndex=enrollment.currentStep+1,next=steps[nextIndex];
    await db.nurtureEnrollment.update({where:{id:enrollment.id},data:{currentStep:nextIndex,lastRunAt:new Date(),status:next?"ACTIVE":"COMPLETED",completedAt:next?null:new Date(),nextRunAt:next?new Date(Date.now()+next.delayHours*60*60*1000):null}});
