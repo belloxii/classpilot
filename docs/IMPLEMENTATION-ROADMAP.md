@@ -327,8 +327,9 @@ Phase 8 campaign/assets/approval model, provider-specific API verification, secu
    - Email steps support safe text placeholders for first name, full name, email, project name and conversion destinations.
    - WhatsApp steps must reference an organization-owned, approved marketing template.
    - Sequences support draft, active, paused and archived states.
-   - Enroll only leads associated with the Growth Project that have recorded, active marketing consent.
-   - Recheck consent, opt-out and lead suppression immediately before each send.
+   - Enroll only leads associated with the Growth Project that have the channel-specific recorded opt-in required by every step in the sequence.
+   - Public capture distinguishes email marketing consent from separate WhatsApp marketing consent; WhatsApp opt-in is offered only when a phone number is supplied.
+   - Recheck channel consent, opt-out and lead suppression immediately before each send.
    - Stop an enrollment when consent is withdrawn; organizers can pause, resume or opt a contact out.
 
 3. Durable scheduled processing
@@ -360,7 +361,7 @@ Phase 8 campaign/assets/approval model, provider-specific API verification, secu
 
 - This is the first durable nurture runner, not a complete workflow automation platform. Event-triggered entry (registration started/confirmed, event approaching, attendance, completion), payment recovery and conditional branching are not implemented.
 - Failed deliveries are marked FAILED and require manual review/re-enrollment; exponential retries, dead-letter tooling and provider webhook delivery/read updates are not implemented.
-- The current UI creates email steps. WhatsApp steps are supported by the API only and require an approved WhatsApp marketing template; provider messaging-window, template-variable mapping and channel-specific consent controls need further work.
+- The current sequence editor creates email steps. WhatsApp steps are supported by the API only and require a separate WhatsApp marketing opt-in plus an approved WhatsApp marketing template; provider messaging-window and template-variable mapping need further work.
 - A public signed unsubscribe link, organization suppression list, frequency caps and quiet hours are not yet implemented. Organizers can stop a contact from the authenticated workspace, and consent is checked again before sends.
 - Scheduler operation requires an external cron service to call the endpoint. Configure the secret and schedule the endpoint in the deployment environment; do not expose the secret to the browser.
 - PostgreSQL integration/E2E tests, provider acceptance, distributed worker locking, rate limiting, delivery webhooks and operational monitoring remain production requirements.
