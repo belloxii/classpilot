@@ -66,6 +66,23 @@ enum LeadStatus {
   OPTED_OUT
 }
 
+enum GrowthObjective {
+  GROW_WHATSAPP_COMMUNITY
+  SELL_PRODUCT_SERVICE
+  CREATE_AWARENESS
+  GENERATE_LEADS
+  HOST_TRAINING
+  BUILD_COMMUNITY
+}
+
+enum GrowthProjectStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  COMPLETED
+  ARCHIVED
+}
+
 enum CouponDiscountType {
   PERCENTAGE
   FIXED
@@ -88,6 +105,7 @@ model User {
   pageVersions    SitePageVersion[] @relation("SitePageVersionCreator")
   notificationPreferences NotificationPreference[]
   notifications Notification[]
+  growthProjects GrowthProject[] @relation("GrowthProjectCreator")
 }
 
 model Session {
@@ -125,6 +143,7 @@ model Organization {
   classSessions ClassSession[]
   learningModules LearningModule[]
   leads Lead[]
+  growthProjects GrowthProject[]
 }
 
 model Membership {
@@ -670,4 +689,32 @@ model Lead {
   @@unique([organizationId, email])
   @@index([organizationId, status, createdAt])
   @@index([organizationId, eventId, createdAt])
+}
+
+
+model GrowthProject {
+  id                  String              @id @default(cuid())
+  organizationId      String
+  createdById         String
+  name                String
+  description         String?             @db.Text
+  primaryObjective    GrowthObjective
+  secondaryObjectives GrowthObjective[]   @default([])
+  audience            String              @db.Text
+  offer               String?             @db.Text
+  successMetric       String
+  targetValue         Int?
+  targetDate          DateTime?
+  status              GrowthProjectStatus @default(DRAFT)
+  strategy            Json?
+  strategyGeneratedAt DateTime?
+  strategyProvider    String?
+  strategyModel       String?
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+  organization        Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy           User                @relation("GrowthProjectCreator", fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, status, updatedAt])
+  @@index([createdById, createdAt])
 }
