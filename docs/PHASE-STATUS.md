@@ -89,6 +89,29 @@ Last updated: 2026-12-16
 - [ ] Apply the Prisma migration in the target database and run live AI provider acceptance tests.
 - [ ] PostgreSQL-backed integration/E2E coverage, distributed rate limiting and production monitoring remain cross-cutting release requirements.
 
+## Phase 8 implementation — Goal-specific Conversion Experiences
+- [x] Public Growth Project landing pages at `/growth/[projectId]`, enabled only for active projects with public pages enabled.
+- [x] Configurable primary conversion destination and optional WhatsApp group invite CTA.
+- [x] Public lead capture with separate optional marketing consent; submissions create Growth Project-linked CRM leads.
+- [x] Duplicate contact protection and UTM/referrer/landing-path attribution.
+- [x] First-party page-view, CTA-click, WhatsApp-click and lead-submission events.
+- [x] Organization-authorized conversion reporting endpoint.
+- [ ] Apply the Phase 8 migrations and complete PostgreSQL integration/E2E, bot-protection and public-form acceptance.
+
+## Phase 9 implementation — Campaign Studio
+- [x] Organization- and Growth Project-scoped campaign model, statuses and migration.
+- [x] Create/list campaign APIs with tenant authorization and audit logging.
+- [x] AI campaign generation grounded in the Growth Project brief, objective, conversion destination and saved strategy.
+- [x] Generate 3–8 text assets across supported channel types with suggested campaign day offsets.
+- [x] Validate AI output and enforce a per-user daily generation limit.
+- [x] Persist campaign assets with channel, format, title, copy, CTA, suggested date, version and review status.
+- [x] Edit campaign asset content; edits create a new draft version and clear prior approval.
+- [x] Internal draft/review/approved/archive workflow with approval actor/time and audit records.
+- [x] Campaign Studio workspace linked from each Growth Project.
+- [ ] Apply campaign migrations and verify Prisma generation, CI, PostgreSQL integration/E2E and live AI provider acceptance.
+- [ ] Add image/graphic generation and brand-kit integration as a follow-on enhancement.
+- [ ] Actual social publishing and scheduled delivery remain Phase 11; approval does not publish or send content.
+
 ## Remaining implementation roadmap
 - [ ] Phase 8: Goal-specific conversion experiences, public capture and attribution.
 - [ ] Phase 9: Campaign Studio, content generation and distribution.
