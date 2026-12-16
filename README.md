@@ -4,7 +4,9 @@
 
 ClassPilot AI is an AI-assisted platform for planning, creating, promoting and managing learning events such as masterclasses, workshops, webinars, bootcamps and training programmes.
 
-The goal is to help instructors turn an idea into an organized learning experience: develop the curriculum, prepare teaching materials, create an event website, register participants, manage payments and coordinate communications from one workspace.
+ClassPilot is built around a powerful growth principle: one of the best ways for a person or organization to build awareness, attract prospective customers and create a lasting community is to share useful knowledge through trainings, workshops and masterclasses. These experiences demonstrate expertise, build trust and give people a meaningful reason to engage.
+
+ClassPilot simplifies that process. It helps instructors, businesses, creators and organizations turn what they know into valuable learning experiences—from planning the programme and creating teaching materials to promoting it, capturing prospective learners, managing registration and payments, delivering the training and continuing the relationship afterwards. It is more than event administration: it helps people use education as a practical way to grow an audience and community.
 
 > ClassPilot is being developed in phases. The feature checklist below distinguishes implemented foundations from work that is still planned. A checked item is not, by itself, a claim of production readiness.
 
