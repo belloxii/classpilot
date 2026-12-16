@@ -27,7 +27,7 @@ export async function PATCH(request:Request,context:Context){
  const consentUpdate=input.marketingConsent===undefined?{}:{
   marketingConsent:input.marketingConsent,
   consentAt:input.marketingConsent?new Date():null,
-  optedOutAt:input.marketingConsent?null:new Date()
+  ...(input.marketingConsent?{optedOutAt:null}:{})
  };
  const whatsappConsentUpdate=input.whatsappMarketingConsent===undefined?{}:{
   whatsappMarketingConsent:input.whatsappMarketingConsent,
@@ -35,6 +35,7 @@ export async function PATCH(request:Request,context:Context){
  };
  const result=await db.lead.updateMany({where:{id:leadId,organizationId:access.organization.id},data:{
   ...(input.status!==undefined?{status:input.status}:{}),
+  ...(input.status==="OPTED_OUT"?{marketingConsent:false,consentAt:null,whatsappMarketingConsent:false,whatsappConsentAt:null,optedOutAt:new Date()}:{}),
   ...(input.notes!==undefined?{notes:input.notes}:{}),
   ...(input.eventId!==undefined?{eventId:input.eventId}:{}),
   ...consentUpdate,
