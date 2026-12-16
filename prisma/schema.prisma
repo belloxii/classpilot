@@ -739,6 +739,8 @@ model Lead {
   notes            String?    @db.Text
   marketingConsent Boolean    @default(false)
   consentAt        DateTime?
+  whatsappMarketingConsent Boolean @default(false)
+  whatsappConsentAt DateTime?
   optedOutAt       DateTime?
   createdAt        DateTime   @default(now())
   updatedAt        DateTime   @updatedAt
