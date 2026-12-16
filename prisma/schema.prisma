@@ -56,6 +56,16 @@ enum PaymentStatus {
   FAILED
   REFUNDED
 }
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  REGISTRATION_STARTED
+  REGISTERED
+  DISQUALIFIED
+  OPTED_OUT
+}
+
 enum CouponDiscountType {
   PERCENTAGE
   FIXED
@@ -114,6 +124,7 @@ model Organization {
   messageLogs MessageLog[]
   classSessions ClassSession[]
   learningModules LearningModule[]
+  leads Lead[]
 }
 
 model Membership {
@@ -150,6 +161,7 @@ model Event {
   registrations  Registration[]
   classSessions ClassSession[]
   learningModules LearningModule[]
+  leads Lead[]
   notifications Notification[]
   messageLogs MessageLog[]
   @@unique([organizationId, slug])
@@ -632,4 +644,30 @@ model LearnerSession {
   createdAt DateTime @default(now())
   registration Registration @relation(fields:[registrationId],references:[id],onDelete:Cascade)
   @@index([registrationId,expiresAt])
+}
+
+
+model Lead {
+  id               String     @id @default(cuid())
+  organizationId   String
+  eventId          String?
+  fullName         String
+  email            String
+  phone            String?
+  company          String?
+  source           String     @default("MANUAL")
+  sourceDetails    String?
+  status           LeadStatus @default(NEW)
+  notes            String?    @db.Text
+  marketingConsent Boolean    @default(false)
+  consentAt        DateTime?
+  optedOutAt       DateTime?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+  organization     Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  event            Event?     @relation(fields: [eventId], references: [id], onDelete: SetNull)
+
+  @@unique([organizationId, email])
+  @@index([organizationId, status, createdAt])
+  @@index([organizationId, eventId, createdAt])
 }
