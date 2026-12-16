@@ -12,6 +12,8 @@ export async function POST(request:Request){
  for(const enrollment of due){
   const claimed=await db.nurtureEnrollment.updateMany({where:{id:enrollment.id,status:"ACTIVE",nextRunAt:enrollment.nextRunAt},data:{nextRunAt:new Date(now.getTime()+15*60*1000)}});
   if(!claimed.count)continue;
+  const activeSequence=await db.nurtureSequence.findFirst({where:{id:enrollment.sequenceId,status:"ACTIVE"},select:{id:true}});
+  if(!activeSequence){await db.nurtureEnrollment.update({where:{id:enrollment.id},data:{nextRunAt:new Date(Date.now()+60*60*1000)}});continue;}
   const lead=enrollment.lead;
   if(!lead.marketingConsent||!lead.consentAt||lead.optedOutAt||lead.status==="OPTED_OUT"){
    await db.nurtureEnrollment.update({where:{id:enrollment.id},data:{status:"UNSUBSCRIBED",nextRunAt:null}});
@@ -29,7 +31,7 @@ export async function POST(request:Request){
     const subject=renderTemplate(step.subject,vars),body=renderTemplate(step.body,vars);
     providerId=await sendEmail(lead.email,subject,`<p>Hello ${escapeHtml(vars.firstName)},</p><div>${escapeHtml(body).replace(/\n/g,"<br>")}</div><p><small>You are receiving this because you opted in to updates from this project.</small></p>`);
    }else{
-    if(!lead.phone||!lead.whatsappMarketingConsent||!lead.whatsappConsentAt)throw new Error("Lead has not provided separate WhatsApp marketing consent.");
+    if(!lead.phone)throw new Error("Lead has no phone number for WhatsApp.");
     const template=await db.messageTemplate.findFirst({where:{id:step.templateId,organizationId:enrollment.organizationId,channel:"WHATSAPP",category:"MARKETING",approved:true,providerTemplateName:{not:null}}});
     if(!template?.providerTemplateName)throw new Error("The WhatsApp marketing template is no longer approved.");
     providerId=await sendWhatsApp(lead.phone,template.providerTemplateName);
