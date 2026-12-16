@@ -28,11 +28,6 @@ export async function POST(request:Request){
    await db.nurtureEnrollment.update({where:{id:enrollment.id},data:{currentStep:nextIndex,lastRunAt:new Date(),status:next?"ACTIVE":"COMPLETED",completedAt:next?null:new Date(),nextRunAt:next?new Date(Date.now()+next.delayHours*60*60*1000):null}});
    skipped++;continue;
   }
-  if(step.channel==="WHATSAPP"&&(!lead.phone||!lead.whatsappMarketingConsent||!lead.whatsappConsentAt)){
-   const nextIndex=enrollment.currentStep+1,next=steps[nextIndex];
-   await db.nurtureEnrollment.update({where:{id:enrollment.id},data:{currentStep:nextIndex,lastRunAt:new Date(),status:next?"ACTIVE":"COMPLETED",completedAt:next?null:new Date(),nextRunAt:next?new Date(Date.now()+next.delayHours*60*60*1000):null}});
-   skipped++;continue;
-  }
   const vars={fullName:lead.fullName,firstName:lead.fullName.split(/\s+/)[0],email:lead.email,projectName:enrollment.sequence.growthProject.name,conversionUrl:enrollment.sequence.growthProject.conversionUrl??"",whatsappJoinUrl:enrollment.sequence.growthProject.whatsappJoinUrl??""};
   const log=await db.messageLog.create({data:{organizationId:enrollment.organizationId,channel:step.channel, destination:step.channel==="EMAIL"?lead.email:(lead.phone??""),status:"QUEUED",subject:step.channel==="EMAIL"?renderTemplate(step.subject??"An update for you",vars):null,content:step.channel==="EMAIL"?renderTemplate(step.body??"",vars):"Approved WhatsApp template: "+(step.templateId??"")}});
   try{
