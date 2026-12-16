@@ -1,5 +1,6 @@
 "use client";
-import Link from "next/link";\nimport {useEffect,useMemo,useState} from "react";
+import Link from "next/link";
+import {useEffect,useMemo,useState} from "react";
 
 type Props={project:{id:string;name:string;description:string|null;offer:string|null;audience:string;headline:string|null;conversionDescription:string|null;cta:string|null;whatsappJoinUrl:string|null;conversionUrl:string|null;organizationName:string}};
 type Attribution={utmSource?:string;utmMedium?:string;utmCampaign?:string;utmContent?:string;referrer?:string;landingPath?:string};
