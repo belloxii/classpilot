@@ -117,8 +117,9 @@ Last updated: 2026-12-16
 - [x] Organization- and Growth Project-scoped nurture sequence, enrollment and follow-up task models.
 - [x] Prisma migration for sequence definitions, enrollment progress and human tasks.
 - [x] Sequence management API with draft/active/paused/archived lifecycle.
-- [x] Consent-gated enrollment limited to leads belonging to the selected Growth Project.
-- [x] Consent, consent timestamp, opt-out and lead status rechecked immediately before each send.
+- [x] Consent-gated enrollment limited to leads belonging to the selected Growth Project, using separate email and WhatsApp opt-in records.
+- [x] Public Growth Project lead capture records separate email and WhatsApp marketing opt-ins; WhatsApp consent requires a supplied phone number.
+- [x] Channel consent, opt-out and lead status rechecked immediately before each send.
 - [x] Email sequence steps using the existing Resend adapter and safe placeholder rendering.
 - [x] WhatsApp sequence API support restricted to approved organization-owned marketing templates.
 - [x] Authenticated scheduler endpoint at POST /api/jobs/nurture with persistent next-run timestamps and a guarded claim step.
