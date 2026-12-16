@@ -14,11 +14,12 @@ export async function PATCH(request:Request,context:Context){
  if(!asset)return NextResponse.json({error:"Campaign asset not found."},{status:404});
  const contentChanged=parsed.data.content!==undefined&&parsed.data.content!==asset.content;
  const status=parsed.data.status;
+ const effectiveStatus=contentChanged?"DRAFT":status;
  const updated=await db.growthCampaignAsset.update({where:{id:asset.id},data:{
   ...parsed.data,
-  ...(contentChanged?{version:{increment:1},status:"DRAFT",approvedAt:null,approvedById:null}:{}),
-  ...(status==="APPROVED"?{approvedAt:new Date(),approvedById:access.user.id}:{}),
-  ...(status&&status!=="APPROVED"?{approvedAt:null,approvedById:null}:{})
+  ...(contentChanged?{version:{increment:1}}:{}),
+  ...(effectiveStatus==="APPROVED"?{approvedAt:new Date(),approvedById:access.user.id}:{}),
+  ...(effectiveStatus&&effectiveStatus!=="APPROVED"?{approvedAt:null,approvedById:null}:{})
  }});
  await db.auditLog.create({data:{organizationId:access.organization.id,actorId:access.user.id,action:status==="APPROVED"?"growth_campaign_asset.approved":"growth_campaign_asset.updated",entityType:"GrowthCampaignAsset",entityId:asset.id,metadata:{version:updated.version,status:updated.status}}});
  return NextResponse.json({asset:updated});
