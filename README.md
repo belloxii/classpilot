@@ -15,14 +15,15 @@ ClassPilot simplifies that process. It helps instructors, businesses, creators a
 The product direction brings together:
 
 - **AI content creation:** structured curricula, lesson plans, slide outlines, teaching notes, assignments and quizzes.
-- **AI Growth Agent (planned expansion):** instructor-focused growth support for masterclasses and training programmes, including audience research, campaign planning, brand-aware graphics and captions, countdown campaigns, intelligent social scheduling, lead capture, lightweight CRM, learner/lead nurturing and registration-conversion analytics.
+- **Growth Projects:** goal-driven projects for growing a WhatsApp community, selling a product or service, creating awareness, generating qualified leads, hosting training or building an engaged community. Each project has one primary objective, optional supporting objectives, a target audience and success metric, plus an AI-generated strategy draft.
+- **AI Growth Agent (planned expansion):** build on Growth Projects with goal-specific conversion experiences, campaign planning, brand-aware assets, publishing, consent-aware nurturing and outcome analytics.
 - **Content Studio:** review, edit and manage generated learning content with version history.
 - **Event websites:** brand kits, media library, page editing, preview, versioning and publishing.
 - **Registration and payments:** attendee registration, pricing tiers, coupons, capacity limits and Paystack payment workflows.
 - **Communications:** transactional email and WhatsApp Cloud API adapters, templates, consent preferences and delivery logs.
 - **Class operations:** session scheduling, meeting links and manual attendance.
 
-Learning portals, certificates, advanced analytics, durable automation, the expanded AI Growth Agent, social publishing integrations and SaaS billing are planned roadmap areas unless explicitly marked complete in the phase-status documentation. ClassPilot's primary market is masterclass and training organisers; workshops, webinars and bootcamps are adjacent learning formats, not a shift to general-purpose event management.
+Goal-specific conversion experiences, public lead capture/attribution, campaign creation and publishing, durable nurturing, advanced analytics, autonomous optimisation and SaaS billing remain roadmap areas unless explicitly marked complete in the phase-status documentation. ClassPilot's primary market is masterclass and training organisers; workshops, webinars and bootcamps are adjacent learning formats, not a shift to general-purpose event management.
 
 ## Current implementation snapshot
 
@@ -33,6 +34,7 @@ Learning portals, certificates, advanced analytics, durable automation, the expa
 - [x] PostgreSQL and Prisma data models.
 - [x] Authentication, organization workspaces and role permissions.
 - [x] Tenant-aware event management and authenticated dashboard.
+- [x] Growth Project foundation: objective-led project creation, targets, lifecycle status and validated AI strategy generation.
 - [x] AI provider abstraction with server-side secret handling.
 - [x] Structured learning-content generation and Content Studio editing/version history.
 - [x] Brand kits, media library, page schema and website editor.
