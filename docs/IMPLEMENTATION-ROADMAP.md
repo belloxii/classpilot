@@ -1,6 +1,6 @@
 # ClassPilot AI — Implementation Roadmap
 
-**Status:** Phases 7–8 implemented in code; database and live acceptance pending  
+**Status:** Phases 7–10 core workflows implemented in code; database and provider acceptance pending  
 **Last updated:** 2026-12-16  
 **Baseline:** Phases 0–6 and the learner lead CRM foundation are merged into `main`.  
 **Delivery rule:** Implement and verify each phase before starting dependent work. Merge completed work directly into `main` unless a separate branch is explicitly requested. Do not deploy to production without approval.
@@ -310,46 +310,64 @@ Phase 8 campaign/assets/approval model, provider-specific API verification, secu
 
 # Phase 10 — Lead Nurturing & Follow-up
 
+**Status:** Core sequence and human follow-up workflows implemented; production acceptance remains open.  
 **Priority:** P1  
-**Goal:** Help organizers follow up with interested people and registered learners through permitted, relevant communications.
+**Goal:** Help organizers follow up with interested people through relevant, consent-aware communication and reliable human tasks.
 
-### Scope
+### Implemented scope
 
 1. Follow-up task management
-   - Assign lead follow-up tasks to authorized team members.
-   - Track due date, owner, status, notes and activity history.
-   - Suggest next actions without automatically contacting a person.
+   - Create tasks against leads belonging to the selected Growth Project.
+   - Assign tasks to organization members, set due dates, and track open/completed/cancelled states.
+   - Reopen completed tasks and audit task creation/status changes.
+   - Keep tasks internal; creating or completing a task never contacts the lead.
 
-2. Consent-aware sequences
-   - Create event-specific email and WhatsApp sequences.
-   - Support triggers such as new lead, registration started, payment confirmed, event approaching, attendance recorded and event completed.
-   - Apply channel-specific consent, approved WhatsApp templates, messaging windows, opt-outs, suppression lists, frequency caps and quiet hours.
-   - Separate transactional messages from marketing messages.
+2. Consent-aware nurture sequences
+   - Create project-scoped sequences with ordered, delayed email or WhatsApp steps.
+   - Email steps support safe text placeholders for first name, full name, email, project name and conversion destinations.
+   - WhatsApp steps must reference an organization-owned, approved marketing template.
+   - Sequences support draft, active, paused and archived states.
+   - Enroll only leads associated with the Growth Project that have recorded, active marketing consent.
+   - Recheck consent, opt-out and lead suppression immediately before each send.
+   - Stop an enrollment when consent is withdrawn; organizers can pause, resume or opt a contact out.
 
-3. Durable delivery orchestration
-   - Use persistent jobs with idempotency, retry policies, delivery logs and dead-letter handling.
-   - Handle provider webhooks and delivery states where supported.
-   - Make pause, resume, cancel and unsubscribe behavior reliable.
-   - Prevent duplicate or stale messages when an event is postponed, cancelled or a contact opts out.
+3. Durable scheduled processing
+   - Persist enrollment progress and next-run timestamps in PostgreSQL.
+   - Process due steps through an authenticated scheduler endpoint at POST /api/jobs/nurture using NURTURE_CRON_SECRET.
+   - Claim due enrollments atomically before attempting delivery to reduce concurrent duplicate sends.
+   - Record outbound email/WhatsApp attempts in the existing message log, including provider IDs and failures.
+   - Failed sends stop the enrollment for organizer review; they are not silently retried.
 
-4. Conversion workflows
-   - Registration-started follow-up only where lawful and consented.
-   - Event reminders and practical joining information.
-   - Post-event feedback, resources and next-programme invitations.
-   - Human handoff for institutional/corporate prospects.
+4. Organizer experience
+   - Lead Nurturing workspace at /dashboard/growth/[projectId]/nurture.
+   - Create and activate email sequences, enroll eligible leads, inspect enrollment status and pause/opt out contacts.
+   - Create, assign and complete human follow-up tasks.
+   - CRM lead list can be filtered to a Growth Project.
 
 ### Acceptance criteria
-- Marketing messages are never sent without the required channel consent.
-- Opt-out/suppression takes effect before the next queued send.
-- WhatsApp sends use approved templates and permitted messaging windows.
-- Jobs are idempotent and retry safely without duplicate messages.
-- Event changes invalidate or recalculate affected scheduled messages.
-- Delivery status is distinguished from queued/accepted status.
-- Every sequence has an owner, audit history, pause and stop controls.
-- Tests cover consent changes, opt-outs, retries, timezones, event cancellation and provider failure.
+
+- Every sequence and task is scoped to the owning organization and Growth Project.
+- Leads without recorded consent cannot be enrolled in marketing sequences.
+- Consent and opt-out are rechecked before every send.
+- WhatsApp steps require an approved marketing template from the same organization.
+- Enrollment progress and message attempts are persisted and auditable.
+- The scheduler endpoint rejects requests without the configured secret.
+- No send is reported as delivered; the message log records provider acceptance as SENT.
+- A paused or archived sequence does not process due enrollments.
+- Prisma generation, migration validation, type checks, lint, tests and production build pass.
+
+### Known limitations and release gates
+
+- This is the first durable nurture runner, not a complete workflow automation platform. Event-triggered entry (registration started/confirmed, event approaching, attendance, completion), payment recovery and conditional branching are not implemented.
+- Failed deliveries are marked FAILED and require manual review/re-enrollment; exponential retries, dead-letter tooling and provider webhook delivery/read updates are not implemented.
+- The current UI creates email steps. WhatsApp steps are supported by the API only and require an approved WhatsApp marketing template; provider messaging-window, template-variable mapping and channel-specific consent controls need further work.
+- A public signed unsubscribe link, organization suppression list, frequency caps and quiet hours are not yet implemented. Organizers can stop a contact from the authenticated workspace, and consent is checked again before sends.
+- Scheduler operation requires an external cron service to call the endpoint. Configure the secret and schedule the endpoint in the deployment environment; do not expose the secret to the browser.
+- PostgreSQL integration/E2E tests, provider acceptance, distributed worker locking, rate limiting, delivery webhooks and operational monitoring remain production requirements.
 
 ### Dependencies
-Phase 7 CRM/consent/attribution, Phase 9 campaign model, existing Resend and WhatsApp adapters, provider webhooks and durable job infrastructure.
+
+CRM consent and Growth Project attribution (Phases 7–8), campaign model (Phase 9), existing Resend/WhatsApp adapters and an external scheduler.
 
 ---
 
