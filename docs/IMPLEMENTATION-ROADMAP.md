@@ -199,7 +199,34 @@ Phase 7 Growth Projects, existing CRM, event pages, registration and payment mod
 
 ---
 
-# Phase 9 — Social Publishing & Scheduling
+# Phase 9 — Campaign Studio
+
+**Priority:** P1  
+**Goal:** Turn a Growth Project strategy into an editable campaign plan and a set of approved, on-brand assets.
+
+### Scope
+- Create campaigns under a Growth Project and optionally associate an existing event.
+- Generate date-aware campaign calendars with tasks, milestones, channels and explicit due dates/timezones.
+- Produce goal-specific captions, emails, WhatsApp copy, FAQs, speaker introductions, short-video scripts and landing-page copy.
+- Generate graphics using the existing brand kit, media library and image-generation services.
+- Save campaign content and media in existing organization-owned records; preserve prompts, versions and provider metadata where available.
+- Support draft, review, approved, paused and completed states with approval history.
+- Never publish or send content externally from the Campaign Studio itself.
+
+### Acceptance criteria
+- An organizer can create an editable campaign from a Growth Project.
+- Campaign messages and CTAs match the primary objective and destination.
+- Event details and organization brand assets are grounded in authorized records.
+- Generated assets are editable and versioned.
+- No unsupported claims, invented testimonials or guaranteed outcomes are presented as facts.
+- Approval and tenant permissions are enforced and tested.
+
+### Dependencies
+Phases 7–8, existing AI provider, brand kit, media library, event and CRM models.
+
+---
+
+# Phase 11 — Social Publishing & Scheduling
 
 **Priority:** P1  
 **Goal:** Publish approved campaign content to social channels using supported official APIs.
@@ -293,7 +320,7 @@ Phase 7 CRM/consent/attribution, Phase 8 campaign model, existing Resend and Wha
 
 ---
 
-# Phase 11 — Growth Analytics & Reporting
+# Phase 12 — Growth Analytics & Reporting
 
 **Priority:** P1  
 **Goal:** Show organizers what is working across the visitor-to-learner journey using verified data.
@@ -339,7 +366,7 @@ Reliable instrumentation from Phases 7–10, registration/payment/attendance rec
 
 ---
 
-# Phase 12 — Growth Intelligence & Agentic Optimisation
+# Phase 13 — Growth Intelligence & Agentic Optimisation
 
 **Priority:** P2 — only after reliable data exists  
 **Goal:** Turn observed performance into transparent recommendations and carefully controlled actions.
