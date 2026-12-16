@@ -2,15 +2,17 @@
 
 **Status:** Product specification / planned expansion  
 **Product area:** AI Growth Agent  
-**Applies to:** Events, masterclasses, workshops, webinars, bootcamps, courses, coaching programmes and organizational training.
+**Primary users:** Masterclass instructors, trainers, coaches and learning organisations.
+**Supported formats:** Masterclasses, workshops, webinars, bootcamps, online courses, coaching programmes and corporate/institutional training.
+**Product boundary:** ClassPilot is not initially a general-purpose event-management platform for unrelated event categories.
 
 ## 1. Product objective
 
-Evolve ClassPilot from an event creation and delivery platform into an AI-powered planning, marketing and lead-generation operating system. The AI Growth Agent should help an organizer move from an idea to a viable event, understand and reach the right audience, generate a complete campaign, publish approved content, capture and nurture leads, convert registrations and learn from campaign results.
+Strengthen ClassPilot as an AI-powered masterclass and training platform with an integrated planning, marketing and lead-generation operating system for instructors, trainers, coaches and learning organisations. The AI Growth Agent should help an organizer move from an idea to a viable event, understand and reach the right audience, generate a complete campaign, publish approved content, capture and nurture leads, convert registrations and learn from campaign results.
 
 The agent coordinates existing ClassPilot capabilities—events, AI content, brand kits, image generation, public event pages, registration, participant records, email, WhatsApp templates, sessions and learning delivery—rather than creating disconnected tools.
 
-**Core promise:** Describe the event and growth objective. ClassPilot develops the plan, prepares the campaign, helps find the audience, manages publishing and follow-up, and reports what is working.
+**Core promise:** Describe the masterclass or training programme and its growth objective. ClassPilot develops the learning-programme plan, prepares the campaign, helps reach prospective learners, manages approved publishing and follow-up, and reports what is working.
 
 The organizer remains in control of budgets, external outreach, claims, content approval, publishing permissions and sensitive decisions.
 
@@ -44,7 +46,7 @@ Do not present a recommendation as an executed action. Do not claim external res
 ## 3. AI Event Planning Agent
 
 ### Inputs
-Event concept, learning outcomes, audience, experience level, delivery mode, event date and timezone, duration, location/online format, budget, capacity, pricing, instructors, business objectives and constraints.
+Programme concept, learning outcomes, prospective learners, experience level, delivery mode, programme date and timezone, duration, online/in-person format, budget, capacity, pricing, instructor/facilitator details, registration goals and constraints.
 
 ### Outputs
 - Event positioning, name, description and value proposition.
@@ -107,7 +109,7 @@ Example campaign milestones:
 - After event: thank-you, feedback, resources, certificate and next-offer follow-up.
 
 ### Campaign intelligence
-- Adjust cadence to event type, campaign duration, audience response and available assets.
+- Adjust cadence to programme format, campaign duration, prospective-learner response and available assets.
 - Avoid repetitive or excessive messages.
 - Account for channel-specific limits, audience timezone and quiet hours.
 - Re-plan when dates, capacity, registration targets or event details change.
@@ -149,8 +151,8 @@ Do not imply that a post is published merely because it was queued. Distinguish 
 
 ### Audience discovery and research
 - Define audience segments and attendee personas.
-- Research relevant public communities, professional networks, institutions, associations and partnership prospects.
-- Identify potential corporate training clients and institutional partners.
+- Research relevant public learning communities, professional networks, institutions, associations and training partnership prospects.
+- Identify potential corporate training clients, institutional partners and learner-acquisition channels.
 - Recommend channels and communities relevant to the event.
 - Generate outreach angles and partnership proposals.
 - Store source, retrieval date, confidence and evidence for researched prospects.
@@ -201,9 +203,9 @@ Examples:
 - Reach a target number of qualified registrations by a specified date.
 - Improve landing-page conversion.
 - Increase attendance among confirmed participants.
-- Find partnership opportunities for a training programme.
+- Find partnership opportunities for a masterclass or training programme.
 - Reactivate eligible past participants.
-- Improve performance of an underperforming campaign.
+- Improve registration performance of an underperforming masterclass or training campaign.
 
 It should:
 1. Diagnose the current funnel using available data.
