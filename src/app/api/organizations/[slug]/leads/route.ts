@@ -15,7 +15,8 @@ const createLeadSchema=z.object({
  source:z.enum(["MANUAL","WEBSITE","WHATSAPP","REFERRAL","SOCIAL","PARTNER","OTHER"]).default("MANUAL"),
  sourceDetails:z.string().trim().max(500).optional().nullable(),
  notes:z.string().trim().max(5000).optional().nullable(),
- marketingConsent:z.boolean().default(false)
+ marketingConsent:z.boolean().default(false),
+ whatsappMarketingConsent:z.boolean().default(false)
 });
 
 export async function GET(request:Request,context:Context){
@@ -52,7 +53,7 @@ export async function POST(request:Request,context:Context){
    const created=await tx.lead.create({data:{
     organizationId:access.organization.id,eventId:input.eventId??null,fullName:input.fullName,email:input.email,
     phone:input.phone||null,company:input.company||null,source:input.source,sourceDetails:input.sourceDetails||null,
-    notes:input.notes||null,marketingConsent:input.marketingConsent,consentAt:input.marketingConsent?new Date():null
+    notes:input.notes||null,marketingConsent:input.marketingConsent,consentAt:input.marketingConsent?new Date():null,whatsappMarketingConsent:input.whatsappMarketingConsent,whatsappConsentAt:input.whatsappMarketingConsent?new Date():null
    }});
    await tx.auditLog.create({data:{organizationId:access.organization.id,actorId:access.user.id,action:"lead.created",entityType:"Lead",entityId:created.id}});
    return created;
