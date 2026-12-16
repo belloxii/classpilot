@@ -26,7 +26,8 @@ export async function POST(request:Request,context:Context){
    description:input.description||null,primaryObjective:input.primaryObjective,
    secondaryObjectives:input.secondaryObjectives.filter(x=>x!==input.primaryObjective),
    audience:input.audience,offer:input.offer||null,successMetric:input.successMetric,
-   targetValue:input.targetValue??null,targetDate:input.targetDate?new Date(input.targetDate):null
+   targetValue:input.targetValue??null,targetDate:input.targetDate?new Date(input.targetDate):null,
+   whatsappJoinUrl:input.whatsappJoinUrl||null
   }});
   await tx.auditLog.create({data:{organizationId:access.organization.id,actorId:access.user.id,action:"growth_project.created",entityType:"GrowthProject",entityId:created.id,metadata:{primaryObjective:created.primaryObjective}}});
   return created;
