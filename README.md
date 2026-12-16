@@ -13,14 +13,14 @@ The goal is to help instructors turn an idea into an organized learning experien
 The product direction brings together:
 
 - **AI content creation:** structured curricula, lesson plans, slide outlines, teaching notes, assignments and quizzes.
-- **AI Growth Agent (planned expansion):** event strategy, audience research, campaign planning, brand-aware graphics and captions, countdown campaigns, intelligent social scheduling, lead capture, lightweight CRM, lead nurturing and growth analytics.
+- **AI Growth Agent (planned expansion):** instructor-focused growth support for masterclasses and training programmes, including audience research, campaign planning, brand-aware graphics and captions, countdown campaigns, intelligent social scheduling, lead capture, lightweight CRM, learner/lead nurturing and registration-conversion analytics.
 - **Content Studio:** review, edit and manage generated learning content with version history.
 - **Event websites:** brand kits, media library, page editing, preview, versioning and publishing.
 - **Registration and payments:** attendee registration, pricing tiers, coupons, capacity limits and Paystack payment workflows.
 - **Communications:** transactional email and WhatsApp Cloud API adapters, templates, consent preferences and delivery logs.
 - **Class operations:** session scheduling, meeting links and manual attendance.
 
-Learning portals, certificates, advanced analytics, durable automation, the expanded AI Growth Agent, social publishing integrations and SaaS billing are planned roadmap areas unless explicitly marked complete in the phase-status documentation.
+Learning portals, certificates, advanced analytics, durable automation, the expanded AI Growth Agent, social publishing integrations and SaaS billing are planned roadmap areas unless explicitly marked complete in the phase-status documentation. ClassPilot's primary market is masterclass and training organisers; workshops, webinars and bootcamps are adjacent learning formats, not a shift to general-purpose event management.
 
 ## Current implementation snapshot
 
