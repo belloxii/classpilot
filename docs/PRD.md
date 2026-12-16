@@ -27,15 +27,17 @@ ClassPilot AI must be a dependable working product—not a static dashboard or a
 
 **Mission:** Give instructors and organizations an intelligent operations team for educational events in one platform.
 
-**Positioning:** An AI-powered masterclass and training growth platform: an instructor's planning partner, content studio, marketing and lead-generation agent, registration system and learning operations workspace.
+**Positioning:** An AI-powered masterclass and training growth platform that helps people and organizations use valuable learning experiences to build awareness, demonstrate expertise, attract prospective customers, generate leads and grow communities. ClassPilot is the planning partner, content studio, marketing and lead-generation agent, registration system and learning operations workspace that simplifies the process.
+
+**Growth philosophy:** Sharing useful knowledge through trainings, workshops and masterclasses is a powerful way to earn attention and trust. A well-designed learning experience gives an audience practical value before asking for a purchase, creates a natural point of connection, and can turn interested participants into customers, advocates and an ongoing community. ClassPilot makes this approach easier to plan, launch, manage and improve. It supports this strategy; it does not guarantee leads, sales or audience growth.
 
 **Tagline:** Plan. Create. Teach. Grow.
 
 ## 3. Problem statement
 
-Organizing a high-quality masterclass currently requires several disconnected tools and substantial manual work. Instructors struggle with topic selection, curriculum design, lesson preparation, promotional design, website creation, registrations, payment reconciliation, participant communication, class scheduling, attendance, assessments, certificates and post-event reporting.
+People and organizations often have valuable knowledge but lack a simple, repeatable way to turn it into learning experiences that attract an audience, build trust and create relationships with prospective customers or community members. Organizing a high-quality masterclass or training programme also requires several disconnected tools and substantial manual work. Instructors struggle with topic selection, curriculum design, lesson preparation, promotional design, website creation, registrations, payment reconciliation, participant communication, class scheduling, attendance, assessments, certificates and post-event reporting.
 
-ClassPilot AI unifies these workflows and automates repetitive tasks while preserving instructor approval and control.
+ClassPilot AI simplifies both sides of the challenge: it helps organizers package and share valuable knowledge, then brings the planning, promotion, lead capture, registration, delivery and follow-up workflows together in one platform. It automates repetitive work while preserving instructor approval and control.
 
 ## 4. Goals and measurable outcomes
 
