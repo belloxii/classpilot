@@ -55,3 +55,24 @@
 
 ## Pilot milestone
 The December 6, 2026 AI Website Creation Masterclass is a pilot milestone, not a declaration that the full platform is complete. Only workflows that have passed end-to-end testing may be used as production features.
+
+
+## Growth expansion — AI Planning, Marketing & Lead Generation Agent
+
+This is a product expansion built on the existing event, AI, design, website, registration, participant and communications modules. It is planned work; it must not be represented as implemented until each workflow is shipped and accepted.
+
+- [ ] **Growth A — Planning and campaign foundation:** event-aware AI Growth Agent workspace, audience personas, sourced market research, event strategy, measurable campaign goals, task plans, dynamic countdown calendar, campaign drafts, brand-aware graphics/captions, approvals and audit history.
+- [ ] **Growth B — Lead capture and CRM:** campaign links, QR codes, lead forms, waitlists, lead magnets, source attribution, tenant-scoped lead/contact records, pipeline stages, segmentation, activity history, consent, opt-out, suppression and transparent lead scoring.
+- [ ] **Growth C — Intelligent social publishing:** OAuth account connections, official provider adapters, platform-specific previews, recommended posting windows, timezone-aware scheduling, durable publishing queue, provider status callbacks, bounded retries, cancellation/rescheduling and publishing history.
+- [ ] **Growth D — Lead nurturing and acquisition:** consent-aware email and WhatsApp follow-up sequences, abandoned-registration recovery, partnership prospect research, outreach preparation, human handoff and conversion reporting.
+- [ ] **Growth E — Optimization and agentic operations:** cross-campaign performance insights, recommendations, controlled campaign adjustments, advanced attribution and organization-level growth intelligence.
+
+### Growth expansion acceptance requirements
+- Reuse existing event, brand, media, registration, participant, email and WhatsApp records; avoid duplicate sources of truth.
+- Use official APIs and verify current provider capabilities before promising direct publishing or analytics.
+- Distinguish draft, approved, queued, scheduled, published, failed and cancelled states.
+- Require approval for external publishing, outreach, paid spend and material live-campaign changes.
+- Enforce consent, opt-out, suppression, privacy, rate limits and tenant isolation.
+- Use durable jobs, idempotency, bounded retries, audit logs and provider acceptance tests.
+- Do not scrape private or access-controlled sources, harvest personal contact details or send unsolicited bulk messages.
+- Treat projections and AI scores as estimates; explain assumptions and scoring factors.
