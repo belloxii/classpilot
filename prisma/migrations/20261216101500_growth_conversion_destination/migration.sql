@@ -1,0 +1,1 @@
+ALTER TABLE "GrowthProject" ADD COLUMN "conversionUrl" TEXT;
