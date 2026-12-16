@@ -13,7 +13,7 @@
 
 ## 1. Executive summary
 
-ClassPilot AI is an all-in-one platform for planning, creating, promoting, monetizing, delivering and evaluating masterclasses, workshops, webinars, bootcamps, courses, coaching programmes and organizational training.
+ClassPilot AI is an AI-powered masterclass and training platform for planning, creating, promoting, monetizing, delivering and evaluating masterclasses, workshops, webinars, bootcamps, courses, coaching programmes and organizational learning programmes.
 
 It combines AI-assisted curriculum and content creation, graphic design, event landing-page generation, registration, payments, participant management, WhatsApp communication, online classrooms, learning management, assessments, certificates, automation and analytics.
 
@@ -27,7 +27,7 @@ ClassPilot AI must be a dependable working product—not a static dashboard or a
 
 **Mission:** Give instructors and organizations an intelligent operations team for educational events in one platform.
 
-**Positioning:** An AI event producer, content assistant, marketing studio, registration system and learning operations platform.
+**Positioning:** An AI-powered masterclass and training growth platform: an instructor's planning partner, content studio, marketing and lead-generation agent, registration system and learning operations workspace.
 
 **Tagline:** Plan. Create. Teach. Grow.
 
@@ -87,7 +87,7 @@ A person may have different roles in different organizations. Authorization must
 Show events by status, upcoming sessions, registrations, participants, verified revenue, outstanding payments, attendance, pending tasks, recent activity, AI usage and integration health. Provide permission-aware quick actions and useful empty states.
 
 ### 6.4 Event and programme management
-Support masterclasses, workshops, webinars, bootcamps, online courses, coaching, physical/hybrid events, conferences and corporate training.
+Support learning-centred programmes: masterclasses, workshops, webinars, bootcamps, online courses, coaching and corporate/institutional training. These formats may be delivered online, in person or hybrid. ClassPilot is not initially positioned as a general-purpose platform for weddings, festivals, concerts or unrelated event categories.
 
 Event fields include title, slug, description, category, cover, instructors, start/end dates, timezone, registration deadline, delivery mode, venue/meeting details, capacity, pricing, outcomes, prerequisites, FAQs and lifecycle status.
 
@@ -166,7 +166,7 @@ Create assignments with instructions, attachments, deadlines and text/file submi
 Create branded templates with participant name, event, completion date, instructor signature, unique ID and QR code. Eligibility rules may include attendance, lesson completion, assignment submission, minimum score and instructor approval. Support bulk generation, PDF download, public verification, revocation and reissue. Public verification must not expose unnecessary personal data.
 
 ### 6.19 Marketing and promotion
-Generate captions, social posts, WhatsApp announcements, email campaigns, countdown messages, event descriptions and calls to action. Support campaign drafts, audience segments, scheduling, status and provider-supported performance metrics. Respect consent, unsubscribe requirements and external platform policies.
+Generate instructor-led masterclass and training promotion: captions, social posts, WhatsApp announcements, email campaigns, countdown messages, learning-outcome highlights, instructor introductions, FAQs, event descriptions and calls to action. Support campaign drafts, prospective-learner segments, scheduling, lead capture, registration follow-up, status and provider-supported performance metrics. Respect consent, unsubscribe requirements and external platform policies.
 
 ### 6.20 Automation engine
 Provide event triggers, conditions and actions.
@@ -622,33 +622,34 @@ Every action must do what its interface promises. Every AI output must be editab
 
 **Status:** Planned product expansion. Detailed requirements: [docs/AI-GROWTH-AGENT.md](AI-GROWTH-AGENT.md).
 
-ClassPilot will expand its event producer and operations capabilities into an AI Growth Agent: an integrated planning, marketing, publishing, lead acquisition, nurturing and optimization workspace.
+ClassPilot's AI Growth Agent is designed specifically to help masterclass instructors, trainers, coaches and learning organisations plan, market, fill and grow their educational programmes. It extends the learning-event workflow; it does not change ClassPilot into a general-purpose event platform.
 
 The agent will:
-- Research event markets and audiences, develop personas, positioning, event plans, budgets, timelines and measurable growth targets.
-- Generate brand-aware graphics, captions, platform-specific content, promotional copy, video scripts and complete campaign calendars.
-- Create dynamic countdown campaigns and adapt schedules as event dates, capacity and performance change.
+- Research the needs, pain points and channels of prospective learners and training buyers.
+- Develop masterclass positioning, learning offers, audience personas, campaign plans, budgets, timelines and measurable registration goals.
+- Generate brand-aware flyers, captions, instructor announcements, learning-outcome content, FAQs, video scripts and complete campaign calendars.
+- Create dynamic countdown campaigns and adapt schedules as programme dates, capacity and registration performance change.
 - Recommend posting days and times using audience timezone, channel, content format and verified historical engagement.
 - Connect eligible social accounts through official OAuth/API integrations, preview and schedule posts, publish approved content, and report provider-confirmed status.
-- Discover relevant public partnership opportunities and audience channels without scraping private sources or harvesting personal contact details.
-- Capture leads through landing pages, forms, QR codes, campaign links, waitlists and approved integrations.
-- Provide a lightweight CRM with source attribution, segmentation, pipeline stages, activity history, consent and opt-out controls.
-- Qualify and score leads transparently, recommend follow-up actions, and nurture eligible leads through approved email and WhatsApp channels.
-- Report campaign reach, engagement, leads, registrations, payments, attendance and conversion where reliable data is available.
-- Provide a conversational agent that turns organizer objectives into plans, drafts, tasks and approved actions.
+- Discover relevant public learning communities, professional associations, institutional partners and corporate training opportunities without scraping private sources or harvesting personal contact details.
+- Capture prospective learners through programme pages, forms, QR codes, campaign links, waitlists, lead magnets and approved integrations.
+- Provide a lightweight CRM with source attribution, learner-interest segments, pipeline stages, activity history, consent and opt-out controls.
+- Qualify and score leads transparently, recommend follow-up actions, and nurture eligible prospects through approved email and WhatsApp channels.
+- Report campaign reach, engagement, leads, registrations, payments, attendance and programme conversion where reliable data is available.
+- Provide a conversational agent that turns an instructor's growth objectives into plans, drafts, tasks and approved actions.
 
 ### Agent autonomy and safeguards
 
 The agent may research, analyze, draft, recommend and prepare tasks within the user's permissions. External publishing, outreach, advertising spend and material changes to live campaigns require explicit approval or a clearly configured organization policy. Every external action must be auditable and report the actual provider result.
 
-All lead acquisition and nurturing must respect applicable privacy law, consent, opt-outs, suppression lists, channel policies and frequency limits. Use official APIs and authorized sources; do not scrape access-controlled sources or send unsolicited bulk outreach. Lead scores and revenue projections are decision-support estimates, not guarantees.
+All lead acquisition and nurturing must respect applicable privacy law, consent, opt-outs, suppression lists, channel policies and frequency limits. Use official APIs and authorized sources; do not scrape access-controlled sources or send unsolicited bulk outreach. Lead scores and registration/revenue projections are decision-support estimates, not guarantees.
 
 ### Delivery sequence
 
-1. Planning and campaign foundation.
-2. Lead capture and lightweight CRM.
+1. Instructor planning and training-campaign foundation.
+2. Prospective-learner capture and lightweight CRM.
 3. Official social integrations and intelligent scheduling.
-4. Consent-aware nurturing and partnership acquisition.
-5. Performance optimization and controlled agentic operations.
+4. Consent-aware learner nurturing and institutional/corporate partnership acquisition.
+5. Programme performance optimization and controlled agentic operations.
 
 The expanded feature set reuses existing ClassPilot event, AI, design, media, website, registration, participant, payment and communications domains. It must not create duplicate sources of truth. Refer to the dedicated specification for data domains, acceptance requirements, architecture, safeguards and success measures.
