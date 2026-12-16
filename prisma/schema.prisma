@@ -751,6 +751,8 @@ model Lead {
   utmCampaign      String?
   utmContent       String?
   landingPath      String?
+  nurtureEnrollments NurtureEnrollment[]
+  followUpTasks FollowUpTask[]
 
   @@unique([organizationId, email])
   @@index([organizationId, status, createdAt])
