@@ -75,3 +75,12 @@ Last updated: 2026-12-02
 - Lessons are text-first; media playback and learner file uploads are follow-up work.
 - Quiz attempts are scored server-side; randomized question banks and richer grading rubrics are not included.
 - AI answers are grounded in published lessons but provider credentials, live model behavior and cost controls require deployment acceptance tests.
+
+
+## Learner lead CRM — implementation in review
+- [x] Organization-scoped lead records with normalized email, optional programme association, source, pipeline status, notes and explicit marketing-consent timestamps.
+- [x] Tenant-authorized lead list/search/create/update APIs with duplicate-contact protection and audit logging.
+- [x] Instructor-facing prospective learner dashboard with pipeline filtering, lead capture, consent visibility and status updates.
+- [ ] Public event-page lead capture form and campaign/QR source attribution.
+- [ ] Automated, consent-aware nurture sequences and durable follow-up jobs.
+- [ ] PostgreSQL-backed integration tests and full end-to-end verification.
