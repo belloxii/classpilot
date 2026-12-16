@@ -57,17 +57,17 @@
 The December 6, 2026 AI Website Creation Masterclass is a pilot milestone, not a declaration that the full platform is complete. Only workflows that have passed end-to-end testing may be used as production features.
 
 
-## Growth expansion — AI Planning, Marketing & Lead Generation Agent
+## Growth expansion — AI Masterclass & Training Growth Agent
 
-This is a product expansion built on the existing event, AI, design, website, registration, participant and communications modules. It is planned work; it must not be represented as implemented until each workflow is shipped and accepted.
+This is a focused product expansion for masterclass instructors, trainers, coaches and learning organisations. It builds on existing event, AI, design, website, registration, participant and communications modules to help them attract prospective learners and convert registrations. Workshops, webinars and bootcamps are included as adjacent learning formats. It is not a roadmap for general-purpose event categories. This is planned work; it must not be represented as implemented until each workflow is shipped and accepted.
 
-- [ ] **Growth A — Planning and campaign foundation:** event-aware AI Growth Agent workspace, audience personas, sourced market research, event strategy, measurable campaign goals, task plans, dynamic countdown calendar, campaign drafts, brand-aware graphics/captions, approvals and audit history.
+- [ ] **Growth A — Planning and campaign foundation:** training-aware AI Growth Agent workspace, prospective-learner personas, sourced audience research, masterclass positioning and offer strategy, measurable registration goals, task plans, dynamic countdown calendar, campaign drafts, brand-aware graphics/captions, approvals and audit history.
 - [ ] **Growth B — Lead capture and CRM:** campaign links, QR codes, lead forms, waitlists, lead magnets, source attribution, tenant-scoped lead/contact records, pipeline stages, segmentation, activity history, consent, opt-out, suppression and transparent lead scoring.
 - [ ] **Growth C — Intelligent social publishing:** OAuth account connections, official provider adapters, platform-specific previews, recommended posting windows, timezone-aware scheduling, durable publishing queue, provider status callbacks, bounded retries, cancellation/rescheduling and publishing history.
 - [ ] **Growth D — Lead nurturing and acquisition:** consent-aware email and WhatsApp follow-up sequences, abandoned-registration recovery, partnership prospect research, outreach preparation, human handoff and conversion reporting.
 - [ ] **Growth E — Optimization and agentic operations:** cross-campaign performance insights, recommendations, controlled campaign adjustments, advanced attribution and organization-level growth intelligence.
 
-### Growth expansion acceptance requirements
+### Masterclass and training growth acceptance requirements
 - Reuse existing event, brand, media, registration, participant, email and WhatsApp records; avoid duplicate sources of truth.
 - Use official APIs and verify current provider capabilities before promising direct publishing or analytics.
 - Distinguish draft, approved, queued, scheduled, published, failed and cancelled states.
