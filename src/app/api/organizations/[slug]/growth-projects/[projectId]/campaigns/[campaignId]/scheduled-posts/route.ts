@@ -26,7 +26,7 @@ export async function POST(request:Request,context:Context){
  if(!campaign)return NextResponse.json({error:"Campaign not found."},{status:404});
  if(!asset||asset.status!=="APPROVED")return NextResponse.json({error:"Only approved campaign assets can be scheduled."},{status:400});
  const expectedChannel=account?.provider==="LINKEDIN"?"LINKEDIN":account?.provider==="X"?"X":null;
- if(!account||account.status!=="CONNECTED"||account.expiresAt&&account.expiresAt<=new Date())return NextResponse.json({error:"Connect or reconnect the social account before scheduling."},{status:400});
+ if(!account||account.status!=="CONNECTED")return NextResponse.json({error:"Connect or reconnect the social account before scheduling."},{status:400});
  if(asset.channel!==expectedChannel)return NextResponse.json({error:"The asset channel must match the connected social account."},{status:400});
  const content=asset.content+(asset.callToAction?"\n\n"+asset.callToAction:"");
  const length=Array.from(content).length,limit=account.provider==="X"?280:3000;
