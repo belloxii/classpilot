@@ -24,7 +24,7 @@ export async function POST(request:Request){
   }catch(error){
    const message=error instanceof Error?error.message:"Social publishing failed.",status=(error as Error&{status?:number}).status;
    if(status===429&&item.attempts<2){
-    await db.scheduledPost.update({where:{id:item.id},data:{status:"SCHEDULED",scheduledAt:new Date(Date.now()+5*60_000*item.attempts),lockedAt:null,lastError:message}});retried++;
+    await db.scheduledPost.update({where:{id:item.id},data:{status:"SCHEDULED",scheduledAt:new Date(Date.now()+5*60_000*(item.attempts+1)),lockedAt:null,lastError:message}});retried++;
    }else{
     await db.scheduledPost.update({where:{id:item.id},data:{status:"FAILED",lockedAt:null,lastError:message}});
     await db.auditLog.create({data:{organizationId:item.organizationId,action:"social_post.failed",entityType:"ScheduledPost",entityId:item.id,metadata:{provider:item.provider,reason:message}}});failed++;
