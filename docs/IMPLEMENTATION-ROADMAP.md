@@ -582,3 +582,8 @@ A phase is complete only when:
 Proceed with **Phase 8: Goal-specific conversion experiences**. Define how a Growth Project connects to existing events, public pages, forms, checkout and CRM records. Implement the conversion path for each objective without duplicating canonical contacts, registrations or payments. Public lead capture, QR/source attribution and WhatsApp community funnels belong in this phase as reusable capabilities selected by the project's primary objective.
 
 This milestone creates the foundation for campaign attribution, nurturing and analytics without prematurely building social publishing or autonomous AI actions.
+
+
+## AIDA campaign framework enhancement
+
+Campaign Studio now requires generated campaigns to cover Attention, Interest, Desire and Action, tags each asset with its stage, and displays the stage in the UI. Incomplete stage coverage is rejected. Historical assets remain unclassified rather than being assigned an invented stage. AIDA stage coverage is not a conversion guarantee.
