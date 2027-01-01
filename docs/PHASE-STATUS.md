@@ -1,6 +1,6 @@
 # ClassPilot AI — Phase Status
 
-Last updated: 2026-12-16
+Last updated: 2027-01-01
 
 ## Completed and merged
 - [x] Phase 0: product requirements, application scaffold, landing page and engineering documentation.
@@ -133,11 +133,31 @@ Last updated: 2026-12-16
 - [ ] Live Resend and approved WhatsApp template acceptance, PostgreSQL concurrency/E2E tests and monitoring.
 - [ ] Event-triggered enrollment, payment recovery, signed public unsubscribe, suppression lists, quiet hours, frequency caps, retry/dead-letter workflow and provider delivery webhooks.
 
+## Phase 11 implementation — Social Publishing & Scheduling
+
+- [x] LinkedIn member OAuth 2.0 connection using the Share on LinkedIn scope.
+- [x] X OAuth 2.0 Authorization Code with PKCE, refresh-token support and account profile lookup.
+- [x] One-time, expiring, user- and organization-bound OAuth state records.
+- [x] AES-256-GCM encryption for stored access/refresh tokens and X PKCE verifier.
+- [x] Organization-scoped social account list and local disconnect controls.
+- [x] Only approved matching-channel campaign assets can be scheduled.
+- [x] Schedule posts with IANA timezone and canonical UTC timestamp; cancel and API-level reschedule support.
+- [x] Durable scheduled-post model with idempotency key, provider ID, attempt count and audit records.
+- [x] Authenticated scheduler worker with atomic queue claim, official X and LinkedIn text-post API adapters, explicit 429 retry and visible failure state.
+- [x] Publishing workspace linked from Growth Projects and Campaign Studio.
+- [ ] Configure SOCIAL_TOKEN_ENCRYPTION_KEY, SOCIAL_PUBLISH_CRON_SECRET and provider OAuth app credentials.
+- [ ] Register /api/social/callback/linkedin and /api/social/callback/x in the developer consoles; complete required provider product approval/App Review.
+- [ ] Configure an external scheduler for POST /api/jobs/social-publishing.
+- [ ] Apply migration and verify Prisma generation, type checks, lint, tests and production build in CI.
+- [ ] Live publishing acceptance with test LinkedIn and X accounts, OAuth refresh/reconnect, rate limits and operational monitoring.
+- [ ] Image/video media workflow, Instagram, Facebook Pages, TikTok, Threads and LinkedIn Company Pages remain deferred.
+- [ ] Stale PROCESSING-job reconciliation and provider webhook/analytics ingestion remain follow-on work.
+
 ## Remaining implementation roadmap
 - [x] Phase 8: Goal-specific conversion experiences, public capture and attribution (code implemented; production acceptance pending).
 - [x] Phase 9: Campaign Studio, content generation and asset review (code implemented; production acceptance pending).
 - [x] Phase 10 core: consent-aware nurture sequences, durable due-step processing and human follow-up tasks (provider and production acceptance pending).
-- [ ] Phase 11: Social publishing and scheduling.
+- [x] Phase 11 core: LinkedIn member and X text publishing, OAuth account connections, approved-asset scheduling and authenticated worker (provider acceptance pending).
 - [ ] Phase 12: Goal-specific analytics and growth optimisation.
 - [ ] Cross-cutting production-readiness track: PostgreSQL integration/E2E, security/account lifecycle, provider acceptance, backups, monitoring and durable jobs.
 - Detailed scope, dependencies, acceptance criteria and release gates: [Implementation Roadmap](IMPLEMENTATION-ROADMAP.md).
