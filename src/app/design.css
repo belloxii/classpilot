@@ -105,3 +105,20 @@
 .campaign-editor input,.campaign-editor textarea{border:1px solid #d8e0d8;border-radius:9px;padding:11px 12px;font:inherit;color:#17231e;background:white;width:100%}
 .campaign-editor>button{border:0;border-radius:9px;background:#147a50;color:#fff;padding:12px 16px;font-weight:700;cursor:pointer}
 @media(max-width:760px){.campaign-asset-grid{grid-template-columns:1fr}.campaign-editor{padding:18px}}
+
+
+/* Phase 11 — social publishing workspace */
+.campaign-header-actions,.publishing-connect-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.publishing-account-grid,.publishing-asset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
+.publishing-account,.publishing-asset,.publishing-queue-item{border:1px solid var(--design-border,#e5e7eb);border-radius:16px;padding:18px;background:var(--design-surface,#fff);min-width:0}
+.publishing-account{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.publishing-account h3,.publishing-asset h3,.publishing-queue-item h3{margin:8px 0;font-size:1.05rem}
+.publishing-account small,.publishing-asset small,.publishing-queue-item small{display:block;margin-top:8px;color:var(--design-muted,#667085)}
+.publishing-asset{display:flex;flex-direction:column;gap:12px}
+.publishing-asset p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.publishing-asset label{display:grid;gap:6px;font-size:.9rem;font-weight:600}
+.publishing-asset input,.publishing-asset select{width:100%;min-width:0;border:1px solid var(--design-border,#d0d5dd);border-radius:9px;padding:10px;background:var(--design-surface,#fff);color:inherit}
+.publishing-asset button{align-self:flex-start}
+.publishing-queue{display:grid;gap:10px}
+.publishing-queue-item{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+@media(max-width:640px){.publishing-account,.publishing-queue-item{flex-direction:column}.campaign-header-actions{width:100%}}
