@@ -174,6 +174,7 @@ Last updated: 2027-01-01
 - [x] Phase 10 core: consent-aware nurture sequences, durable due-step processing and human follow-up tasks (provider and production acceptance pending).
 - [x] Phase 11 core: LinkedIn member and X text publishing, OAuth account connections, approved-asset scheduling and authenticated worker (provider acceptance pending).
 - [x] Phase 12 core: objective-aware analytics and reporting (production data acceptance pending).
+- [x] Phase 13 core: evidence-based recommendations and human review workflow (production data acceptance pending).
 - [ ] Cross-cutting production-readiness track: PostgreSQL integration/E2E, security/account lifecycle, provider acceptance, backups, monitoring and durable jobs.
 - Detailed scope, dependencies, acceptance criteria and release gates: [Implementation Roadmap](IMPLEMENTATION-ROADMAP.md).
 
@@ -187,3 +188,17 @@ Last updated: 2027-01-01
 - [ ] Event-triggered journeys, public unsubscribe links, retries/dead-letter handling, suppression/frequency/quiet-hour policies and provider webhooks remain follow-on work.
 - [ ] PostgreSQL-backed integration tests and full end-to-end verification.
 - [ ] Main-branch CI after merge is queued; confirm its result before treating the merged commit as fully verified.
+
+
+## Phase 13 implementation — Growth Intelligence & Agentic Optimisation
+
+- [x] Evidence-based diagnostics using first-party conversion events, CRM pipeline, follow-up backlog, campaign assets and social publishing data.
+- [x] Objective-aware recommendations for WhatsApp join verification and sales attribution gaps.
+- [x] Human review workflow with open, accepted, dismissed and completed states.
+- [x] Review actions protected by `manage_growth` and recorded in the organization audit log.
+- [x] Growth Intelligence workspace at `/dashboard/growth/[projectId]/intelligence`.
+- [x] No automatic publishing, outreach, campaign edits or spend; accepting a recommendation only records organizer intent.
+- [x] Unit tests for recommendation thresholds and evidence limitations.
+- [ ] Evaluate thresholds against real project cohorts and complete PostgreSQL-backed integration, tenant-isolation and browser E2E tests.
+- [ ] Conversational agent, draft-plan/asset proposals and separately approved execution queue remain future enhancements.
+

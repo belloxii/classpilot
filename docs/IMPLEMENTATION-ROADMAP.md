@@ -1,6 +1,6 @@
 # ClassPilot AI — Implementation Roadmap
 
-**Status:** Phases 7–12 core workflows implemented in code; database, OAuth app review and live provider acceptance pending  
+**Status:** Phases 7–13 core workflows implemented in code; database, OAuth app review and live provider acceptance pending  
 **Last updated:** 2027-01-01  
 **Baseline:** Phases 0–6 and the learner lead CRM foundation are merged into `main`.  
 **Delivery rule:** Implement and verify each phase before starting dependent work. Merge completed work directly into `main` unless a separate branch is explicitly requested. Do not deploy to production without approval.
@@ -455,41 +455,60 @@ Reliable instrumentation from Phases 7–10, registration/payment/attendance rec
 
 # Phase 13 — Growth Intelligence & Agentic Optimisation
 
-**Priority:** P2 — only after reliable data exists  
-**Goal:** Turn observed performance into transparent recommendations and carefully controlled actions.
+**Status:** Evidence-based recommendation engine and human review workflow implemented in code; production acceptance pending.  
+**Priority:** P2  
+**Goal:** Turn first-party project activity into transparent, prioritised recommendations while keeping consequential decisions under human control.
 
-### Scope
+### Implemented scope
 
-1. Campaign diagnosis
-   - Identify funnel drop-offs and underperforming content using measured data.
-   - Explain evidence, confidence, assumptions and data gaps.
-   - Compare performance against the organization's own history before using external benchmarks.
+1. **Evidence-based diagnostics**
+   - Evaluate first-party conversion events, CRM pipeline status, follow-up task backlog, approved campaign assets and social publishing states over a 30-day window.
+   - Detect low primary-CTA activity, low lead submissions relative to CTA clicks, low CRM qualification, open follow-up backlog, failed social posts and approved assets without distribution.
+   - Add objective-specific guidance for WhatsApp join verification and sales attribution gaps.
+   - Every recommendation stores the numeric evidence used to produce it and explains its limitations. Thresholds are directional diagnostics, not industry benchmarks or causal claims.
 
-2. Recommendations
-   - Suggest audience, message, channel, content and schedule improvements.
-   - Recommend follow-up tasks and campaign adjustments.
-   - Explain expected trade-offs without guaranteeing outcomes.
+2. **Human review workflow**
+   - Support open, accepted, dismissed and completed states.
+   - Authorized project managers can accept, dismiss or mark accepted recommendations completed.
+   - Review actions are recorded in the organization audit log and are scoped to the owning project.
+   - Recommendations are recomputed from the latest first-party records when the workspace is refreshed.
 
-3. Conversational agent
-   - Answer questions using authorized event, CRM, campaign and analytics data.
-   - Create draft plans and assets.
-   - Show proposed actions and their impact before execution.
+3. **Organizer experience**
+   - Growth Intelligence workspace at `/dashboard/growth/[projectId]/intelligence`.
+   - Shows priority, explanation, source evidence and a practical suggested next step.
+   - Links to analytics, campaign studio, nurturing and publishing workspaces.
 
-4. Policy-bounded execution
-   - Require approval for external publishing, outreach, spend and material changes.
-   - Permit only narrowly scoped automatic actions explicitly enabled by an organization.
-   - Maintain action logs, approval records, rollback/cancel controls and failure reporting.
+4. **Safety boundaries**
+   - The engine is deterministic and evidence-based in this release; it does not call an LLM or claim causal certainty.
+   - Accepting a recommendation records the organizer's decision only; it does not automatically edit campaigns, send messages, publish content or spend money.
+   - No autonomous action execution or organization-wide automatic policy is enabled.
+   - Existing role authorization and organization/project scoping apply to reads and reviews.
 
 ### Acceptance criteria
-- Every recommendation cites the underlying first-party metrics or research evidence.
-- The agent distinguishes suggestions, queued actions and provider-confirmed outcomes.
-- Consequential actions require authorized approval.
-- Agent actions respect role permissions, tenant boundaries, consent and organization policies.
-- Every action is auditable and can be stopped where technically possible.
-- Evaluation tests cover prompt injection, incorrect context, stale data, permission bypass and unsafe actions.
+
+- Every recommendation is based on stored first-party records and contains the values that triggered it.
+- A recommendation distinguishes observed facts from hypotheses and explains data limitations.
+- Recommendations and review updates are organization- and project-scoped.
+- Only members with `manage_growth` can generate, view or review recommendations.
+- Recommendation status changes are auditable.
+- No external action occurs when a recommendation is generated, accepted, dismissed or completed.
+- Tests cover diagnostic thresholds, objective-specific limitations and invalid status changes.
+- Prisma generation, tests, TypeScript, lint and production build pass.
+
+### Known limitations and release gates
+
+- Rules are initial heuristics and need evaluation against real project data before tuning. They are not AI-generated market research or causal attribution.
+- The initial recommendation engine uses a fixed 30-day window; comparative cohort analysis and configurable windows are future work.
+- Review status is stored as audit history, not a dedicated recommendation table; current recommendations are recalculated from live records.
+- No conversational growth agent, draft-asset generation from a recommendation, autonomous execution, organization policy editor or action approval queue is included in this release.
+- Recommendation status is a human workflow marker, not a guarantee that suggested work was executed or successful.
+- Existing data gaps remain: no verified WhatsApp joins, project-attributed payment/revenue, canonical project attendance, social impressions or verified community retention.
+- PostgreSQL-backed integration/E2E testing, security evaluation and production data reconciliation remain release requirements.
 
 ### Dependencies
-Completed Phases 7–12, trustworthy analytics, stable provider integrations, durable jobs, action approval and audit infrastructure.
+
+Phases 7–12, organization authorization, first-party conversion events, CRM pipeline, campaign assets, nurture tasks and social publishing status.
+
 
 ---
 
