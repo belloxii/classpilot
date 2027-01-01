@@ -153,12 +153,27 @@ Last updated: 2027-01-01
 - [ ] Image/video media workflow, Instagram, Facebook Pages, TikTok, Threads and LinkedIn Company Pages remain deferred.
 - [ ] Stale PROCESSING-job reconciliation and provider webhook/analytics ingestion remain follow-on work.
 
+## Phase 12 implementation — Growth Analytics & Reporting
+
+- [x] Organization- and Growth Project-scoped analytics API with 7/30/90-day reporting windows.
+- [x] Objective-aware scorecards for WhatsApp growth, sales, awareness, lead generation, training and community growth.
+- [x] First-party funnel metrics for page views, CTA clicks, WhatsApp invite clicks and lead submissions.
+- [x] CRM pipeline counts and source/UTM attribution summaries without exposing lead contact details.
+- [x] Daily trend data for conversion events and captured leads.
+- [x] Campaign asset review-state, scheduled-post status/provider, nurture enrollment and follow-up task reporting.
+- [x] Explicit unavailable states for verified WhatsApp joins, project-attributed purchases/revenue, canonical event registrations/attendance, social reach and verified community membership.
+- [x] Project analytics dashboard at `/dashboard/growth/[projectId]/analytics`, linked from the Growth Projects workspace.
+- [x] Unit tests for objective-specific metric definitions and unavailable outcomes.
+- [ ] Apply all outstanding Prisma migrations and complete PostgreSQL-backed integration/E2E and production data-reconciliation tests.
+- [ ] Add project-to-checkout/payment and project-to-event associations before claiming attributed sales, revenue, attendance or learning completion.
+- [ ] Add official provider analytics ingestion/webhooks before reporting social impressions, engagement or reach.
+
 ## Remaining implementation roadmap
 - [x] Phase 8: Goal-specific conversion experiences, public capture and attribution (code implemented; production acceptance pending).
 - [x] Phase 9: Campaign Studio, content generation and asset review (code implemented; production acceptance pending).
 - [x] Phase 10 core: consent-aware nurture sequences, durable due-step processing and human follow-up tasks (provider and production acceptance pending).
 - [x] Phase 11 core: LinkedIn member and X text publishing, OAuth account connections, approved-asset scheduling and authenticated worker (provider acceptance pending).
-- [ ] Phase 12: Goal-specific analytics and growth optimisation.
+- [x] Phase 12 core: objective-aware analytics and reporting (production data acceptance pending).
 - [ ] Cross-cutting production-readiness track: PostgreSQL integration/E2E, security/account lifecycle, provider acceptance, backups, monitoring and durable jobs.
 - Detailed scope, dependencies, acceptance criteria and release gates: [Implementation Roadmap](IMPLEMENTATION-ROADMAP.md).
 

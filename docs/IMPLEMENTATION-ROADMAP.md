@@ -1,7 +1,7 @@
 # ClassPilot AI — Implementation Roadmap
 
-**Status:** Phases 7–11 core workflows implemented in code; database, OAuth app review and live provider acceptance pending  
-**Last updated:** 2026-12-16  
+**Status:** Phases 7–12 core workflows implemented in code; database, OAuth app review and live provider acceptance pending  
+**Last updated:** 2027-01-01  
 **Baseline:** Phases 0–6 and the learner lead CRM foundation are merged into `main`.  
 **Delivery rule:** Implement and verify each phase before starting dependent work. Merge completed work directly into `main` unless a separate branch is explicitly requested. Do not deploy to production without approval.
 
