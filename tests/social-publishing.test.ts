@@ -28,7 +28,8 @@ describe("social publishing security and provider adapters",()=>{
   const result=await publishTextPost("X","access-token","account-1","Hello");
   expect(result.id).toBe("post-123");
   expect(fetchMock.mock.calls[0][0]).toBe("https://api.x.com/2/tweets");
-  expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({text:"Hello"});
+  const init=fetchMock.mock.calls[0][1] as RequestInit;
+  expect(JSON.parse(String(init.body))).toEqual({text:"Hello"});
  });
  it("publishes LinkedIn member text through the Posts API",async()=>{
   const fetchMock=vi.fn().mockResolvedValue(new Response("",{status:201,headers:{"x-restli-id":"urn:li:share:456"}}));
@@ -36,7 +37,8 @@ describe("social publishing security and provider adapters",()=>{
   const result=await publishTextPost("LINKEDIN","access-token","member-1","A professional update");
   expect(result.id).toBe("urn:li:share:456");
   expect(fetchMock.mock.calls[0][0]).toBe("https://api.linkedin.com/rest/posts");
-  const body=JSON.parse(fetchMock.mock.calls[0][1].body);
+  const init=fetchMock.mock.calls[0][1] as RequestInit;
+  const body=JSON.parse(String(init.body));
   expect(body.author).toBe("urn:li:person:member-1");
   expect(body.commentary).toBe("A professional update");
   expect(body.lifecycleState).toBe("PUBLISHED");
