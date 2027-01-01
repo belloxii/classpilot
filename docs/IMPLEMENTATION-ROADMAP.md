@@ -1,6 +1,6 @@
 # ClassPilot AI — Implementation Roadmap
 
-**Status:** Phases 7–10 core workflows implemented in code; database and provider acceptance pending  
+**Status:** Phases 7–11 core workflows implemented in code; database, OAuth app review and live provider acceptance pending  
 **Last updated:** 2026-12-16  
 **Baseline:** Phases 0–6 and the learner lead CRM foundation are merged into `main`.  
 **Delivery rule:** Implement and verify each phase before starting dependent work. Merge completed work directly into `main` unless a separate branch is explicitly requested. Do not deploy to production without approval.
@@ -261,50 +261,85 @@ Phases 7–8, existing AI provider, organization permissions, Growth Project str
 
 # Phase 11 — Social Publishing & Scheduling
 
+**Status:** Core text-only publishing for LinkedIn member profiles and X accounts implemented; OAuth app configuration, migration, scheduler and live provider acceptance pending.  
 **Priority:** P1  
-**Goal:** Publish approved campaign content to social channels using supported official APIs.
+**Goal:** Publish approved campaign content to supported social channels through official APIs, with explicit scheduling and provider-confirmed status.
 
-### Scope
+### Provider feasibility and current scope
 
-1. Provider feasibility and integration design
-   - Select initial platforms based on target-user value and current official API eligibility.
-   - Verify current API permissions, account types, content formats, review requirements, publishing limits and webhook support before implementation.
-   - Do not promise unsupported features or use browser automation, scraping or unofficial session access.
+- **LinkedIn member profiles:** supported through OAuth 2.0 and the official Posts API using the `w_member_social` permission. The app must have the Share on LinkedIn product enabled. Company Page publishing is not enabled in this release; it requires additional Community Management API access, organization permissions and qualifying Page roles.
+- **X accounts:** supported through OAuth 2.0 Authorization Code with PKCE, `tweet.write`, `users.read`, `tweet.read` and `offline.access`, then the official X API v2 create-post endpoint. X API usage is subject to the developer plan and applicable usage charges.
+- **Facebook Pages and Instagram:** deferred. The current campaign asset model is text-only. Instagram publishing requires supported media hosted publicly and professional account/API eligibility; Facebook Page publishing requires Page access tokens and Meta permissions/App Review for external customers. Do not expose these as connected/publishable providers until those prerequisites and media workflows are implemented.
+- **TikTok:** deferred pending its separate Content Posting API eligibility and media-upload workflow.
+- No browser automation, scraping, password collection or unofficial session access is used.
 
-2. Account connections
-   - OAuth connection with least-privilege scopes.
-   - Secure server-side token storage, refresh, revocation and reconnection.
-   - Show connection health and required permissions.
+### Implemented scope
 
-3. Post composition
-   - Select campaign assets and channel-specific copy.
-   - Preview supported formats before scheduling.
-   - Validate media, text length and provider constraints.
-   - Allow per-channel edits and approval.
+1. Account connections
+   - Organization-scoped LinkedIn and X account connections using OAuth.
+   - OAuth state is random, one-time, hashed in storage, expires after ten minutes and is bound to the initiating user, organization and Growth Project.
+   - X uses PKCE with a server-stored encrypted verifier.
+   - Access and refresh tokens are encrypted at rest with AES-256-GCM using a dedicated 32-byte key.
+   - Account identity, granted scopes, token expiry and connection health are stored; disconnect clears local credentials.
+   - Reconnect an expired or revoked account through the same OAuth flow.
 
-4. Scheduling and publishing
-   - Schedule using explicit timezone and store canonical timestamps.
-   - Use durable background jobs, idempotency keys, bounded retries and dead-letter handling.
-   - Detect duplicate posts, schedule collisions and excessive frequency.
-   - Support cancel/reschedule where provider APIs allow.
-   - Distinguish draft, awaiting approval, scheduled, processing, published, failed and cancelled.
-   - Mark published only after provider confirmation.
+2. Approved post composition and scheduling
+   - Publishing workspace at `/dashboard/growth/[projectId]/publishing`.
+   - Select only approved LinkedIn or X text assets and a connected account for the matching channel.
+   - Schedule using browser IANA timezone and canonical UTC timestamp.
+   - Validate schedule window (2 minutes to 90 days), channel match and provider text length.
+   - Schedule records retain the exact content snapshot, asset/campaign/account references and an idempotency key.
+   - Cancel scheduled posts; the API also supports rescheduling queued or failed posts.
 
-5. Reporting
-   - Record provider post IDs, timestamps, status and error details.
-   - Ingest only metrics available through authorized APIs.
+3. Durable publishing worker
+   - Authenticated scheduler endpoint: `POST /api/jobs/social-publishing`, protected by `SOCIAL_PUBLISH_CRON_SECRET`.
+   - Atomic conditional claim changes a due post from SCHEDULED to PROCESSING before provider calls.
+   - X posts use `POST /2/tweets`; LinkedIn posts use `POST /rest/posts`.
+   - Successful status is written only after the provider returns a successful response and a provider post identifier when available.
+   - X refresh tokens are used when access tokens expire; providers without a usable refresh token require reconnection.
+   - Explicit rate-limit responses (429) receive bounded retry scheduling. Other failures become FAILED for review; no blind retry is performed after an ambiguous provider response.
+   - Provider IDs, attempt counts, failures and lifecycle transitions are persisted and audited.
+
+4. Tenant safety
+   - OAuth, accounts, campaign assets and scheduled posts are organization-scoped.
+   - Only assets in APPROVED state can be scheduled.
+   - A provider account must belong to the same organization and match the asset channel.
+   - OAuth tokens never reach browser responses.
 
 ### Acceptance criteria
-- An authorized user can connect and revoke an eligible social account.
-- Only approved content can enter the publishing queue.
-- Scheduled jobs execute once logically, even when retries occur.
-- Provider failures are visible and recoverable.
-- UI status matches provider-confirmed state.
-- Token security, permissions, tenant isolation, timezone handling and retry behavior are tested.
-- Unsupported platforms offer an honest manual export/reminder workflow rather than a fake integration.
+
+- LinkedIn and X accounts connect using OAuth with least-privilege scopes and can be disconnected.
+- Only approved matching-channel assets enter the queue.
+- Scheduled timestamps retain the selected timezone and execute against UTC.
+- A due post is conditionally claimed before a provider request.
+- Published state is set only after provider confirmation.
+- Provider errors and rate limits are visible; retry behavior is bounded.
+- Encryption key, provider credentials and scheduler secret are server-side only.
+- Prisma generation, migration validation, type checks, lint, tests and production build pass.
+- Live tests are performed only with test accounts and explicit operator approval.
+
+### Environment configuration
+
+- `SOCIAL_TOKEN_ENCRYPTION_KEY`: base64-encoded 32-byte key (generate with `openssl rand -base64 32`).
+- `SOCIAL_PUBLISH_CRON_SECRET`: long random scheduler secret.
+- `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, optional `LINKEDIN_API_VERSION`.
+- `X_CLIENT_ID`, optional `X_CLIENT_SECRET`.
+- Register callback URLs `/api/social/callback/linkedin` and `/api/social/callback/x` on the respective developer applications.
+- Configure an external cron service to call `POST /api/jobs/social-publishing` with `Authorization: Bearer <SOCIAL_PUBLISH_CRON_SECRET>`.
+
+### Known limitations and release gates
+
+- Current publishing is text-only. No image/video upload, Instagram, Facebook Pages, TikTok, Threads, LinkedIn Company Pages, analytics ingestion or provider webhook reconciliation.
+- LinkedIn Company Page posting requires Community Management API approval and appropriate Page roles; this release only requests member posting scope.
+- LinkedIn token refresh depends on the app's granted refresh-token capability. If no refresh token is returned, users must reconnect after expiry.
+- Disconnect clears ClassPilot's local credentials. Users should also revoke the app from the provider's connected-app settings if they want to invalidate provider-side authorization immediately.
+- The worker does not automatically reclaim stale PROCESSING jobs. This avoids blind duplicate publication after a worker crash between provider acceptance and local persistence; operators must inspect and reconcile such jobs manually.
+- Only explicit 429 responses are automatically retried. Other provider failures require human review.
+- App review/verification, account eligibility, X usage pricing, production secrets, scheduler setup, database concurrency tests and live provider acceptance remain release requirements.
 
 ### Dependencies
-Phase 8 campaign/assets/approval model, provider-specific API verification, secure integration storage and durable background jobs.
+
+Phase 9 campaign assets and approval workflow, organization permissions, provider developer apps, encryption key management and an external scheduler.
 
 ---
 
