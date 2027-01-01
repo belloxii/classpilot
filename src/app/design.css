@@ -122,3 +122,8 @@
 .publishing-queue{display:grid;gap:10px}
 .publishing-queue-item{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
 @media(max-width:640px){.publishing-account,.publishing-queue-item{flex-direction:column}.campaign-header-actions{width:100%}}
+
+
+.publishing-queue-actions{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.publishing-queue-actions label{display:grid;gap:5px;font-size:.8rem;font-weight:600}
+.publishing-queue-actions input{max-width:220px;border:1px solid var(--design-border,#d0d5dd);border-radius:9px;padding:9px;background:var(--design-surface,#fff);color:inherit}
