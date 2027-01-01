@@ -14,7 +14,9 @@ export async function POST(request:Request){
    let token=decryptSecret(account.accessTokenEncrypted);
    if(account.expiresAt&&account.expiresAt.getTime()<Date.now()+60_000){
     if(!account.refreshTokenEncrypted){await db.socialAccount.update({where:{id:account.id},data:{status:"EXPIRED",lastError:"Access token expired. Reconnect this account."}});throw new Error("Social account token expired. Reconnect the account.");}
-    const refreshed=await refreshSocialToken(account.provider as SocialProvider,decryptSecret(account.refreshTokenEncrypted));
+    let refreshed;
+    try{refreshed=await refreshSocialToken(account.provider as SocialProvider,decryptSecret(account.refreshTokenEncrypted));}
+    catch(refreshError){const reason=refreshError instanceof Error?refreshError.message:"Token refresh failed.";await db.socialAccount.update({where:{id:account.id},data:{status:"EXPIRED",lastError:reason}});throw new Error("Could not refresh the social account. Reconnect it before publishing.");}
     token=refreshed.access_token;
     await db.socialAccount.update({where:{id:account.id},data:{accessTokenEncrypted:encryptSecret(token),refreshTokenEncrypted:refreshed.refresh_token?encryptSecret(refreshed.refresh_token):account.refreshTokenEncrypted,expiresAt:refreshed.expires_in?new Date(Date.now()+refreshed.expires_in*1000):null,lastError:null}});
    }
