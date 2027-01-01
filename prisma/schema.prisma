@@ -119,6 +119,25 @@ enum GrowthAssetStatus {
   ARCHIVED
 }
 
+enum SocialProvider {
+  LINKEDIN
+  X
+}
+
+enum SocialConnectionStatus {
+  CONNECTED
+  EXPIRED
+  REVOKED
+}
+
+enum ScheduledPostStatus {
+  SCHEDULED
+  PROCESSING
+  PUBLISHED
+  FAILED
+  CANCELLED
+}
+
 enum GrowthChannel {
   WHATSAPP
   EMAIL
@@ -159,6 +178,9 @@ model User {
   nurtureSequences NurtureSequence[] @relation("NurtureSequenceCreator")
   followUpTasksAssigned FollowUpTask[] @relation("FollowUpTaskAssignee")
   followUpTasksCreated FollowUpTask[] @relation("FollowUpTaskCreator")
+  socialAccounts SocialAccount[] @relation("SocialAccountConnector")
+  socialOAuthStates SocialOAuthState[] @relation("SocialOAuthUser")
+  scheduledPosts ScheduledPost[] @relation("ScheduledPostCreator")
 }
 
 model Session {
@@ -203,6 +225,9 @@ model Organization {
   nurtureSequences NurtureSequence[]
   nurtureEnrollments NurtureEnrollment[]
   followUpTasks FollowUpTask[]
+  socialAccounts SocialAccount[]
+  socialOAuthStates SocialOAuthState[]
+  scheduledPosts ScheduledPost[]
 }
 
 model Membership {
@@ -789,6 +814,7 @@ model GrowthProject {
   leads               Lead[]
   conversionEvents    GrowthConversionEvent[]
   campaigns            GrowthCampaign[]
+  scheduledPosts        ScheduledPost[]
   nurtureSequences     NurtureSequence[]
   createdAt           DateTime            @default(now())
   updatedAt           DateTime            @updatedAt
@@ -846,6 +872,7 @@ model GrowthCampaign {
   createdBy      User                 @relation("GrowthCampaignCreator", fields: [createdById], references: [id], onDelete: Cascade)
   growthProject  GrowthProject        @relation(fields: [growthProjectId], references: [id], onDelete: Cascade)
   assets         GrowthCampaignAsset[]
+  scheduledPosts ScheduledPost[]
   @@index([organizationId, growthProjectId, status, updatedAt])
 }
 
@@ -870,6 +897,79 @@ model GrowthCampaignAsset {
   createdBy      User             @relation("GrowthCampaignAssetCreator", fields: [createdById], references: [id], onDelete: Cascade)
   campaign      GrowthCampaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
   @@index([organizationId, campaignId, status, scheduledFor])
+}
+
+  scheduledPosts ScheduledPost[]
+}
+
+model SocialAccount {
+  id String @id @default(cuid())
+  organizationId String
+  connectedById String
+  provider SocialProvider
+  externalAccountId String
+  handle String
+  displayName String?
+  accessTokenEncrypted String @db.Text
+  refreshTokenEncrypted String? @db.Text
+  scopes String
+  expiresAt DateTime?
+  status SocialConnectionStatus @default(CONNECTED)
+  lastError String? @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Cascade)
+  connectedBy User @relation("SocialAccountConnector",fields:[connectedById],references:[id],onDelete:Cascade)
+  scheduledPosts ScheduledPost[]
+  @@unique([organizationId,provider,externalAccountId])
+  @@index([organizationId,provider,status])
+}
+
+model SocialOAuthState {
+  id String @id @default(cuid())
+  stateHash String @unique
+  provider SocialProvider
+  organizationId String
+  userId String
+  projectId String
+  verifierEncrypted String? @db.Text
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Cascade)
+  user User @relation("SocialOAuthUser",fields:[userId],references:[id],onDelete:Cascade)
+  @@index([expiresAt])
+}
+
+model ScheduledPost {
+  id String @id @default(cuid())
+  organizationId String
+  growthProjectId String
+  campaignId String
+  assetId String
+  socialAccountId String
+  createdById String
+  provider SocialProvider
+  content String @db.Text
+  scheduledAt DateTime
+  timezone String
+  status ScheduledPostStatus @default(SCHEDULED)
+  idempotencyKey String @unique
+  providerPostId String?
+  publishedAt DateTime?
+  attempts Int @default(0)
+  lockedAt DateTime?
+  lastError String? @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Cascade)
+  growthProject GrowthProject @relation(fields:[growthProjectId],references:[id],onDelete:Cascade)
+  campaign GrowthCampaign @relation(fields:[campaignId],references:[id],onDelete:Cascade)
+  asset GrowthCampaignAsset @relation(fields:[assetId],references:[id],onDelete:Cascade)
+  socialAccount SocialAccount @relation(fields:[socialAccountId],references:[id],onDelete:Cascade)
+  createdBy User @relation("ScheduledPostCreator",fields:[createdById],references:[id],onDelete:Cascade)
+  @@index([status,scheduledAt])
+  @@index([organizationId,growthProjectId,status,scheduledAt])
+  @@index([socialAccountId,status,scheduledAt])
 }
 
 
