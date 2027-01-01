@@ -4,6 +4,7 @@ import {db} from "@/lib/db";
 import {getOrganizationAccess} from "@/lib/auth/organization";
 import {generateWithAI,AIProviderError} from "@/lib/ai/provider";
 import {growthObjectiveLabels} from "@/lib/validation/growth";
+import {hasCompleteAidaCoverage} from "@/lib/growth/aida";
 type Context={params:Promise<{slug:string;projectId:string;campaignId:string}>};
 const outputSchema=z.object({campaignSummary:z.string().min(20).max(1200),assets:z.array(z.object({
  aidaStage:z.enum(["ATTENTION","INTEREST","DESIRE","ACTION"]),
@@ -34,6 +35,7 @@ export async function POST(_request:Request,context:Context){
   try{raw=JSON.parse(generated.content);}catch{return NextResponse.json({error:"The AI returned an invalid campaign format. Please try again."},{status:502});}
   const parsed=outputSchema.safeParse(raw);
   if(!parsed.success)return NextResponse.json({error:"The generated campaign did not meet the required structure. Please try again."},{status:502});
+  if(!hasCompleteAidaCoverage(parsed.data.assets))return NextResponse.json({error:"The generated campaign must include at least one asset for Attention, Interest, Desire and Action. Please try again."},{status:502});
   const base=campaign.startsAt||new Date();
   const saved=await db.$transaction(async tx=>{
    const assets=await Promise.all(parsed.data.assets.map(asset=>tx.growthCampaignAsset.create({data:{
