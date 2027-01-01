@@ -202,3 +202,13 @@ Last updated: 2027-01-01
 - [ ] Evaluate thresholds against real project cohorts and complete PostgreSQL-backed integration, tenant-isolation and browser E2E tests.
 - [ ] Conversational agent, draft-plan/asset proposals and separately approved execution queue remain future enhancements.
 
+
+
+## AIDA marketing framework — Campaign Studio enhancement
+- [x] AI campaign generation now labels every asset as Attention, Interest, Desire or Action.
+- [x] Generation is rejected unless all four stages are represented, preventing an incomplete funnel from being treated as a complete AIDA campaign.
+- [x] Campaign Studio displays the AIDA stage on each asset and explains the full journey.
+- [x] Added nullable `aidaStage` to campaign assets so existing historical assets remain valid and visibly unclassified.
+- [x] Added migration `20270101133000_aida_campaign_stages` and unit tests for stage coverage.
+- [ ] Apply the new migration in the target database and verify PostgreSQL-backed generation/editing flows.
+- [ ] Validate stage quality with real campaigns; stage presence alone does not prove message quality or conversion effectiveness.
