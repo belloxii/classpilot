@@ -883,6 +883,7 @@ model GrowthCampaignAsset {
   createdById    String
   channel        GrowthChannel
   format         String
+  aidaStage      String?
   title          String
   content        String           @db.Text
   callToAction   String?
